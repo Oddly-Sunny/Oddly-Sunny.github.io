@@ -1,3 +1,8 @@
+## 2026-11-14 FAA claims: exam count (branch faa-claims-2026-11, worktree, committed, NOT pushed; push to main = deploy)
+- "Thirteen FAA exams" changed to "Fifteen" (Aviator IQ offers 15 live exams) in build.py, stories.py, generated pages (home, about, work/*, ai-instructions) and llms.txt; the exam list paragraph on /work/aviator-iq/ now names all 15.
+- Private Pilot bank count fixed: /work/aviator-iq/ said 985, the real served bank is 945 (unique ids in app/data/generated/exams/private-pilot.json, identical to the app bundle; 15 exams sum to 15,731). Rebuilt with _build/build.py (needs Pillow; venv in scratchpad). Committed on branch, NOT pushed.
+- NEXT STEP (owner): review, then push main to deploy.
+
 ## 2026-11-11 Logo menu + /brand + /ai-instructions + llms.txt (DEPLOYED, fd17b9e)
 Live on oddlysunny.com. Logo right-click menu (copy logo, copy wordmark as SVG, brand guidelines), `/brand/`, `/ai-instructions/`, `/llms.txt`, `assets/brand/` files, footer links, sitemap. Next: optionally request indexing for /brand/ and /ai-instructions/ in Search Console; update `ai_page()`/`llms_txt()` in build.py (and AI_UPDATED) when products or store links change.
 

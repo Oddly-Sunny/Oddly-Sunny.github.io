@@ -3,11 +3,11 @@ Each story: headline, dek, caption, body = list of ("p", text) | ("h", subhead) 
 STORIES = {
 "aviator-iq": dict(
  headline="FAA test prep with an AI coach that answers from the handbooks.",
- dek="Aviator IQ pairs thirteen FAA knowledge exams with Sunny, our AI study coach, which explains the rules, quizzes you on what you miss and shows the source it used.",
+ dek="Aviator IQ pairs fifteen FAA knowledge exams with Sunny, our AI study coach, which explains the rules, quizzes you on what you miss and shows the source it used.",
  caption="Aviator IQ, the place we built to study for the FAA knowledge tests.",
  body=[
   ("p","Ask almost any pilot about ground school and you will hear the same story: enormous handbooks, charts that look like riddles, and practice tools that seem to have been designed in 2004. The knowledge test is a real hurdle, and for years the way to prepare for it has been to endure it."),
-  ("p","We thought that was a fixable problem. Aviator IQ is our answer: one place to study for thirteen FAA knowledge exams, from Private Pilot all the way up to Airline Transport Pilot, built to feel as calm as the cabin of a well-flown airplane."),
+  ("p","We thought that was a fixable problem. Aviator IQ is our answer: one place to study for fifteen FAA knowledge exams, from Private Pilot all the way up to Airline Transport Pilot, built to feel as calm as the cabin of a well-flown airplane."),
   ("h","Every answer has an address"),
   ("p","The principle behind the product is simple. A question is only useful if you can see where it came from. So each one is mapped to the source it is drawn from: the FAA's own handbooks, the Airman Certification Standards, and the official testing figures. When you get something wrong, the explanation points you back to the chapter, so a single missed question becomes a single solid lesson."),
   ("q","A missed question should turn into a lesson, not a reason to memorize and move on."),
@@ -25,7 +25,7 @@ STORIES = {
   ('h','Who it is for'),
   ('p','Aviator IQ is for anyone with an FAA knowledge test ahead of them: student pilots working toward a first certificate, instrument and commercial candidates, aspiring flight and ground instructors, aircraft mechanics, and remote pilots getting ready for the Part 107 drone exam.'),
   ('h','What is inside'),
-  ('p','Thirteen exams in all: Private Pilot, Sport Pilot, Instrument, Commercial and Airline Transport Pilot; Flight Instructor, Instrument Flight Instructor, Fundamentals of Instructing and Ground Instructor; Mechanic General, Airframe and Powerplant; and Remote Pilot for small drones. Each exam has its own question bank, practice runs and a full simulator, matched to the real test. The Private Pilot test, for example, is 60 questions with a 70 percent passing score, and the bank behind it holds 985 questions.'),
+  ('p','Fifteen exams in all: Private Pilot, Sport Pilot, Instrument, Commercial and Airline Transport Pilot; Flight Instructor, Instrument Flight Instructor, Fundamentals of Instructing, and Advanced, Basic and Instrument Ground Instructor; Mechanic General, Airframe and Powerplant; and Remote Pilot for small drones. Each exam has its own question bank, practice runs and a full simulator, matched to the real test. The Private Pilot test, for example, is 60 questions with a 70 percent passing score, and the bank behind it holds 945 questions.'),
  ]),
 "citizen-pass": dict(
  headline="Becoming a citizen is one of life's biggest days. The study material should not be a PDF.",
