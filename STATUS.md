@@ -1,3 +1,6 @@
+## 2026-11-15 DEPLOYED: Aviator IQ counts (main 3ebb2f4)
+- Pushed to main (GitHub Pages deploy): Aviator IQ shows Fifteen FAA exams and 945 Private Pilot questions across the home, about, ai-instructions, llms.txt and work pages. Checked live on oddlysunny.com (Fifteen present, Thirteen and 985 gone).
+
 ## 2026-11-14 FAA claims: exam count (branch faa-claims-2026-11, worktree, committed, NOT pushed; push to main = deploy)
 - "Thirteen FAA exams" changed to "Fifteen" (Aviator IQ offers 15 live exams) in build.py, stories.py, generated pages (home, about, work/*, ai-instructions) and llms.txt; the exam list paragraph on /work/aviator-iq/ now names all 15.
 - Private Pilot bank count fixed: /work/aviator-iq/ said 985, the real served bank is 945 (unique ids in app/data/generated/exams/private-pilot.json, identical to the app bundle; 15 exams sum to 15,731). Rebuilt with _build/build.py (needs Pillow; venv in scratchpad). Committed on branch, NOT pushed.
