@@ -39,6 +39,8 @@ h3, h4 { font-weight: 400; }
 .topbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px;
           padding: 10px 16px; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--rule); font: 13px var(--sans); }
 .topbar .brand { color: var(--ink2); } .topbar .brand b { color: var(--navy); }
+.dl{font:400 13px/1.5 var(--sans);color:var(--ink2);margin:8px 0 0} .dl a{color:var(--green);font-weight:600;text-decoration:none;margin-right:6px;border-bottom:1px solid rgba(45,106,79,.3)} .dl a:hover{border-bottom-color:currentColor} .dl span{margin:0 4px}
+@media print { .dl { display: none; } }
 @media screen { .cover .coverhead, .aboutpage .who, .aboutpage > .coverhead, .aboutpage .pdf-only { display: none; } .aboutpage .minis + * { margin-top: 0; } }   /* web: the top bar carries the logo; the PDF cover keeps it */
 .tools { display: flex; align-items: center; gap: 14px; } .share { display: flex; gap: 4px; }
 .ib { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; border: 0; background: transparent; color: var(--ink2); cursor: pointer; }
