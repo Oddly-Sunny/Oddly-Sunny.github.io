@@ -1,3 +1,9 @@
+## 2026-11-27 DEPLOYED: /research (AI Licensing Benchmark) + launch bar (branch research-benchmark-2026-11, merged to main)
+- New /research/: hub (index.html), main report HTML + PDF, six edition HTML + PDFs, share images (og/), chart downloads (charts/, verticals/charts/: PNG, 2400px PNG, SVG with title + source). Source of all research files: ~/Projects/ai-licensing-benchmark (runner/report_public, whitepaper, verticals_public, research_web); rebuild there and copy into research/, never hand-edit.
+- Site template (_build/build.py): ANNOUNCE launch bar on every page (slide-in, close hides 30 days via localStorage osBenchBarClosed; set ANNOUNCE = "" to retire), Research link in nav + footer, research URLs in sitemap.xml, study line in llms.txt. Legal pages (privacy, cookie-settings, terms) and brand/index.html deliberately not rebuilt.
+- On-site links home have no UTM (internal); PDFs and brand blogs keep UTM tags (utm_campaign=ai_licensing_benchmark_2026).
+- Next step: confirm GitHub Pages build, spot-check live URLs, then remove worktree ~/Projects/.worktrees/oddlysunny-website--research and its STREAMS.md row.
+
 ## 2026-11-27 /verification/ hub (committed on branch verification-hub-2026-11, NOT pushed)
 - New page oddlysunny.com/verification/ from each brand's public /verification.json: DMV IQ, Drive IQ Canada, Aviator IQ (Insurance Pass, Mariner IQ, Airwaves IQ 404; citizen-pass.com answers HTML). Brand table (sources, monitored weekly, checked by hand, out of reach) + last 10 changes. Footer link "Verification", sitemap entry, CSS `?v=215`.
 - Next step: main session reviews, merges to main, runs `python3 _build/verification.py` again right before the push, then pushes. Add new brands to the page automatically once their site serves /verification.json.
