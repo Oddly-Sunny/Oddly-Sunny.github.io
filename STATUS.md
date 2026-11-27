@@ -1,3 +1,7 @@
+## 2026-11-27 /verification/ hub (committed on branch verification-hub-2026-11, NOT pushed)
+- New page oddlysunny.com/verification/ from each brand's public /verification.json: DMV IQ, Drive IQ Canada, Aviator IQ (Insurance Pass, Mariner IQ, Airwaves IQ 404; citizen-pass.com answers HTML). Brand table (sources, monitored weekly, checked by hand, out of reach) + last 10 changes. Footer link "Verification", sitemap entry, CSS `?v=215`.
+- Next step: main session reviews, merges to main, runs `python3 _build/verification.py` again right before the push, then pushes. Add new brands to the page automatically once their site serves /verification.json.
+
 ## 2026-11-15 DEPLOYED: Aviator IQ counts (main 3ebb2f4)
 - Pushed to main (GitHub Pages deploy): Aviator IQ shows Fifteen FAA exams and 945 Private Pilot questions across the home, about, ai-instructions, llms.txt and work pages. Checked live on oddlysunny.com (Fifteen present, Thirteen and 985 gone).
 

@@ -1,0 +1,276 @@
+{
+ "fetchedAt": "2026-11-27",
+ "brands": [
+  {
+   "slug": "dmv-iq",
+   "name": "DMV IQ",
+   "host": "dmv-iq.com",
+   "updatedAt": "2026-11-27",
+   "total": 192,
+   "counts": {
+    "weekly": 137,
+    "manual": 43,
+    "blind": 12
+   },
+   "changes": [
+    {
+     "date": "2026-11-27",
+     "order": 0,
+     "source": "Alaska Commercial Driver License Manual",
+     "kind": "correction",
+     "summary": "Fixed an air brake explanation to match the manual's 55 psi warning level",
+     "questions": 1,
+     "href": "https://dmv-iq.com/changes/#2026-11-27-AK-cdl-en-correction"
+    },
+    {
+     "date": "2026-11-27",
+     "order": 1,
+     "source": "Alabama Commercial Driver License Manual",
+     "kind": "correction",
+     "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
+     "questions": 1,
+     "href": "https://dmv-iq.com/changes/#2026-11-27-AL-cdl-en-correction"
+    },
+    {
+     "date": "2026-11-27",
+     "order": 2,
+     "source": "Arizona Commercial Driver License Manual",
+     "kind": "correction",
+     "summary": "Corrected the low air pressure warning answer to 55 psi, the test-day figure",
+     "questions": 1,
+     "href": "https://dmv-iq.com/changes/#2026-11-27-AZ-cdl-en-correction"
+    },
+    {
+     "date": "2026-11-27",
+     "order": 3,
+     "source": "California Commercial Driver Handbook (DL 650)",
+     "kind": "correction",
+     "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
+     "questions": 1,
+     "href": "https://dmv-iq.com/changes/#2026-11-27-CA-cdl-en-correction"
+    },
+    {
+     "date": "2026-11-27",
+     "order": 4,
+     "source": "Connecticut Commercial Driver License Manual",
+     "kind": "correction",
+     "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
+     "questions": 1,
+     "href": "https://dmv-iq.com/changes/#2026-11-27-CT-cdl-en-correction"
+    },
+    {
+     "date": "2026-11-27",
+     "order": 5,
+     "source": "Delaware Commercial Driver License Manual",
+     "kind": "correction",
+     "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
+     "questions": 1,
+     "href": "https://dmv-iq.com/changes/#2026-11-27-DE-cdl-en-correction"
+    },
+    {
+     "date": "2026-11-27",
+     "order": 6,
+     "source": "Florida CDL Handbook",
+     "kind": "correction",
+     "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
+     "questions": 1,
+     "href": "https://dmv-iq.com/changes/#2026-11-27-FL-cdl-en-correction"
+    },
+    {
+     "date": "2026-11-27",
+     "order": 7,
+     "source": "Georgia Commercial Driver's Manual",
+     "kind": "correction",
+     "summary": "Corrected the low air pressure warning answer to 55 psi, the test-day figure",
+     "questions": 1,
+     "href": "https://dmv-iq.com/changes/#2026-11-27-GA-cdl-en-correction"
+    },
+    {
+     "date": "2026-11-27",
+     "order": 8,
+     "source": "Hawaii Commercial Driver License Manual",
+     "kind": "correction",
+     "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
+     "questions": 1,
+     "href": "https://dmv-iq.com/changes/#2026-11-27-HI-cdl-en-correction"
+    },
+    {
+     "date": "2026-11-27",
+     "order": 9,
+     "source": "Iowa Commercial Driver's License Manual",
+     "kind": "correction",
+     "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
+     "questions": 1,
+     "href": "https://dmv-iq.com/changes/#2026-11-27-IA-cdl-en-correction"
+    }
+   ]
+  },
+  {
+   "slug": "drive-iq-canada",
+   "name": "Drive IQ Canada",
+   "host": "driveiqcanada.com",
+   "updatedAt": "2026-11-13",
+   "total": 85,
+   "counts": {
+    "weekly": 61,
+    "manual": 7,
+    "blind": 17
+   },
+   "changes": [
+    {
+     "date": "2026-11-13",
+     "order": 0,
+     "source": "Driving Commercial Vehicles",
+     "kind": "source-update",
+     "summary": "ICBC reissued Driving Commercial Vehicles: 5 questions added, none changed",
+     "questions": 5,
+     "href": "https://driveiqcanada.com/changes/"
+    },
+    {
+     "date": "2026-11-13",
+     "order": 1,
+     "source": "Learn to Ride Smart",
+     "kind": "source-update",
+     "summary": "ICBC reissued Learn to Ride Smart: 1 question added, none changed",
+     "questions": 1,
+     "href": "https://driveiqcanada.com/changes/"
+    },
+    {
+     "date": "2026-11-13",
+     "order": 2,
+     "source": "Learn to Drive Smart",
+     "kind": "source-update",
+     "summary": "ICBC reissued Learn to Drive Smart: new graduated licensing rules",
+     "questions": 16,
+     "href": "https://driveiqcanada.com/changes/"
+    },
+    {
+     "date": "2026-11-13",
+     "order": 3,
+     "source": "Professional Driver's Manual",
+     "kind": "source-update",
+     "summary": "Manitoba reissued its Professional Driver's Handbook, no answers changed",
+     "questions": 0,
+     "href": "https://driveiqcanada.com/changes/"
+    },
+    {
+     "date": "2026-11-13",
+     "order": 4,
+     "source": "Motorcycle Handbook",
+     "kind": "source-update",
+     "summary": "Manitoba reissued its Motorcycle Handbook, 2 questions revised",
+     "questions": 2,
+     "href": "https://driveiqcanada.com/changes/"
+    },
+    {
+     "date": "2026-11-13",
+     "order": 5,
+     "source": "Driver's Handbook",
+     "kind": "source-update",
+     "summary": "Manitoba reissued its Driver's Handbook, 1 question revised",
+     "questions": 1,
+     "href": "https://driveiqcanada.com/changes/"
+    },
+    {
+     "date": "2026-10-19",
+     "order": 6,
+     "source": "Air Brake Manual",
+     "kind": "source-update",
+     "summary": "Manitoba reissued its Air Brake Manual, no answers changed",
+     "questions": 0,
+     "href": "https://driveiqcanada.com/changes/"
+    },
+    {
+     "date": "2026-10-19",
+     "order": 7,
+     "source": "Trucking Rules & Regulations Guidebook (Professional Driver's Edition)",
+     "kind": "retired",
+     "summary": "Retired 2 Nova Scotia questions the reissued guide dropped",
+     "questions": 2,
+     "href": "https://driveiqcanada.com/changes/"
+    },
+    {
+     "date": "2026-10-19",
+     "order": 8,
+     "source": "Trucking Rules & Regulations Guidebook (Professional Driver's Edition)",
+     "kind": "source-update",
+     "summary": "Nova Scotia reissued its Trucking Rules guide",
+     "questions": 11,
+     "href": "https://driveiqcanada.com/changes/"
+    },
+    {
+     "date": "2026-10-18",
+     "order": 9,
+     "source": "Part 8: What every motorcyclist must know",
+     "kind": "correction",
+     "summary": "Corrected 6 New Brunswick motorcycle answer keys",
+     "questions": 6,
+     "href": "https://driveiqcanada.com/changes/"
+    }
+   ]
+  },
+  {
+   "slug": "aviator-iq",
+   "name": "Aviator IQ",
+   "host": "aviator-iq.com",
+   "updatedAt": "2026-10-20",
+   "total": 25,
+   "counts": {
+    "weekly": 21,
+    "manual": 4,
+    "blind": 0
+   },
+   "changes": [
+    {
+     "date": "2026-10-01",
+     "order": 0,
+     "source": "Question pools for 9 exams",
+     "kind": "retired",
+     "summary": "Narrowed 9 exam question pools to about 15 times the real sitting size. The questions taken out of the live pools are hidden, not deleted.",
+     "questions": 4380,
+     "href": "https://aviator-iq.com/changes/#2026-10-01-pool-trim"
+    },
+    {
+     "date": "2026-09-24",
+     "order": 1,
+     "source": "Question pools for 2 exams",
+     "kind": "retired",
+     "summary": "Retired 3 scenario questions that could not be fixed: one with an ungroundable airline takeover, one near-duplicate, and one outside its exam's scope.",
+     "questions": 3,
+     "href": "https://aviator-iq.com/changes/#2026-09-24-retired-scenarios"
+    },
+    {
+     "date": "2026-09-23",
+     "order": 2,
+     "source": "Question pools for 2 exams",
+     "kind": "correction",
+     "summary": "Corrected 51 scenario questions after an audit: one answer key changed, and the rest had an unsafe premise, a false distractor explanation or a wrong ACS code fixed.",
+     "questions": 51,
+     "href": "https://aviator-iq.com/changes/#2026-09-23-scenario-audit"
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "Insurance Pass",
+   "host": "insurance-pass.com",
+   "reason": "not served (404)"
+  },
+  {
+   "name": "Citizen Pass",
+   "host": "citizen-pass.com",
+   "reason": "not served (answers text/html, not JSON)"
+  },
+  {
+   "name": "Mariner IQ",
+   "host": "mariner-iq.com",
+   "reason": "not served (404)"
+  },
+  {
+   "name": "Airwaves IQ",
+   "host": "airwaves-iq.com",
+   "reason": "not served (404)"
+  }
+ ]
+}
