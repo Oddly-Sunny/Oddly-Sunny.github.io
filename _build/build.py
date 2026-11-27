@@ -319,10 +319,16 @@ ANNOUNCE = """<div id="os-bench-bar" role="region" aria-label="New research" hid
   <button class="osb-x" type="button" aria-label="Close announcement">&times;</button>
 </div>
 <style>
-#os-bench-bar{position:fixed;top:0;left:0;right:0;z-index:120;height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#1F4D39;color:#F4F1EA;font:500 14px/1.3 Inter,system-ui,sans-serif;padding:0 52px 0 16px}
+#os-bench-bar{position:fixed;top:0;left:0;right:0;z-index:120;height:44px;transform:translateY(-100%);transition:transform .55s cubic-bezier(.22,.61,.36,1);box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#1F4D39;color:#F4F1EA;font:500 14px/1.3 Inter,system-ui,sans-serif;padding:0 52px 0 16px}
 #os-bench-bar[hidden]{display:none}
+#os-bench-bar.in{transform:none}
+html body{transition:padding-top .55s cubic-bezier(.22,.61,.36,1)} .hdr{transition:top .55s cubic-bezier(.22,.61,.36,1),transform .45s ease,opacity .45s ease,background-color .3s}
 #os-bench-bar .osb-link{color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;min-width:0}
-#os-bench-bar .osb-tag{background:#D4A63C;color:#141C17;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+#os-bench-bar .osb-tag{position:relative;overflow:hidden;background:#D4A63C;color:#141C17;border:0!important;outline:0;box-shadow:none!important;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600;white-space:nowrap;animation:osbPop .6s .5s cubic-bezier(.34,1.56,.64,1) both}
+#os-bench-bar .osb-tag::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:osbShine 3.2s 1.2s ease-in-out infinite}
+@keyframes osbPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes osbShine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){#os-bench-bar,html body,.hdr{transition:none}#os-bench-bar .osb-tag,#os-bench-bar .osb-tag::after{animation:none}}
 #os-bench-bar .osb-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #os-bench-bar .osb-cta{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 #os-bench-bar .osb-x{position:absolute;right:10px;top:6px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}
@@ -332,8 +338,8 @@ html.osb-on body{padding-top:44px} html.osb-on .hdr{top:44px}
 </style>
 <script>(function(){var b=document.getElementById("os-bench-bar"),K="osBenchBarClosed",t=0;if(!b)return;
 try{t=Number(localStorage.getItem(K)||0)}catch(e){}
-if(!t||Date.now()-t>30*864e5){b.hidden=false;document.documentElement.classList.add("osb-on")}
-b.querySelector(".osb-x").addEventListener("click",function(){b.hidden=true;document.documentElement.classList.remove("osb-on");try{localStorage.setItem(K,String(Date.now()))}catch(e){}})})();</script>
+if(!t||Date.now()-t>30*864e5){b.hidden=false;setTimeout(function(){b.classList.add("in");document.documentElement.classList.add("osb-on")},350)}
+b.querySelector(".osb-x").addEventListener("click",function(){b.classList.remove("in");document.documentElement.classList.remove("osb-on");setTimeout(function(){b.hidden=true},560);try{localStorage.setItem(K,String(Date.now()))}catch(e){}})})();</script>
 """
 
 def header():
