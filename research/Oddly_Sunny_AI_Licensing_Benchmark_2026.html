@@ -73,6 +73,7 @@ h3, h4 { font-weight: 400; }
 .rail-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); margin-bottom: 10px; }
 .rail ol { list-style: none; margin: 0; padding: 0; }
 .rail li a { display: flex; gap: 10px; padding: 6px 0 6px 12px; color: var(--ink); text-decoration: none; border-left: 2px solid transparent; transition: color .2s, border-color .2s; }
+@media screen and (max-width: 860px) { .rail { display: none !important; } }
 .rail li a.active { color: var(--green); border-left-color: var(--green); font-weight: 600; }
 html { scroll-behavior: smooth; } article h2[id] { scroll-margin-top: 84px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -23425,6 +23426,7 @@ addEventListener("beforeprint",function(){charts.forEach(go)});setTimeout(functi
 var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
 var hs=[].slice.call(document.querySelectorAll("article h2[id]")).filter(function(h){return map[h.id]});var cur=null;
 var set=function(id){if(cur===id)return;cur=id;links.forEach(function(a){a.classList.toggle("active",a===map[id])})};
-var upd=function(){var y=innerHeight*.3,best=hs[0];hs.forEach(function(h){if(h.getBoundingClientRect().top<y)best=h});if(best)set(best.id)};
+var box=function(h){return h.offsetParent?h:(h.closest("section,.aboutpage")||h)};
+var upd=function(){var y=innerHeight*.3,best=hs[0];hs.forEach(function(h){var b=box(h);if(b.offsetParent!==null&&b.getBoundingClientRect().top<y)best=h});if(best)set(best.id)};
 addEventListener("scroll",upd,{passive:true});upd()})();</script>
 </body></html>
