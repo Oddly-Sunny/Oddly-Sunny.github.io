@@ -311,15 +311,41 @@ def live_mark():
             '<g class="sh" data-s="heart"><path class="f" d="M0 20 C-26 2 -22 -19 -9 -18 C-3 -17.5 0 -13 0 -10 C0 -13 3 -17.5 9 -18 C22 -19 26 2 0 20 Z"/></g>'
             '</g></g></svg>')
 
+# Site-wide launch bar for the AI Licensing Benchmark (owner 2026-11-27). Fixed above the fixed header; closing it hides it
+# for 30 days (localStorage, try/catch). Remove ANNOUNCE (set to "") to retire it.
+ANNOUNCE = """<div id="os-bench-bar" role="region" aria-label="New research" hidden>
+  <a class="osb-link" href="/research/?utm_source=oddlysunny_site&amp;utm_medium=announcement_bar&amp;utm_campaign=ai_licensing_benchmark_2026&amp;utm_content=top_bar">
+    <span class="osb-tag">New research</span><span class="osb-text">When AI Fails at Exam Prep: we tested six leading AI models on real licensing exam questions.</span><span class="osb-cta">Read the study &rarr;</span></a>
+  <button class="osb-x" type="button" aria-label="Close announcement">&times;</button>
+</div>
+<style>
+#os-bench-bar{position:fixed;top:0;left:0;right:0;z-index:120;height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#1F4D39;color:#F4F1EA;font:500 14px/1.3 Inter,system-ui,sans-serif;padding:0 52px 0 16px}
+#os-bench-bar[hidden]{display:none}
+#os-bench-bar .osb-link{color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;min-width:0}
+#os-bench-bar .osb-tag{background:#D4A63C;color:#141C17;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+#os-bench-bar .osb-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#os-bench-bar .osb-cta{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#os-bench-bar .osb-x{position:absolute;right:10px;top:6px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}
+#os-bench-bar .osb-x:hover,#os-bench-bar .osb-x:focus-visible{background:rgba(255,255,255,.14);outline:none}
+html.osb-on body{padding-top:44px} html.osb-on .hdr{top:44px}
+@media (max-width:700px){#os-bench-bar .osb-text{display:none}}
+</style>
+<script>(function(){var b=document.getElementById("os-bench-bar"),K="osBenchBarClosed",t=0;if(!b)return;
+try{t=Number(localStorage.getItem(K)||0)}catch(e){}
+if(!t||Date.now()-t>30*864e5){b.hidden=false;document.documentElement.classList.add("osb-on")}
+b.querySelector(".osb-x").addEventListener("click",function(){b.hidden=true;document.documentElement.classList.remove("osb-on");try{localStorage.setItem(K,String(Date.now()))}catch(e){}})})();</script>
+"""
+
 def header():
     return f"""<body>
-<header class="hdr hdr-ent" data-scheme="white" data-fixed>
+{ANNOUNCE}<header class="hdr hdr-ent" data-scheme="white" data-fixed>
   <div class="wrap">
     <a href="/" class="brand" aria-label="oddly sunny home">{live_mark()}<span>oddly <b>sunny</b></span></a>
     <nav class="nav" aria-label="Main">
       <a href="/#platform">Architecture<span class="nav-go">{ARROW_R}</span></a>
       <a href="/#verticals">Verticals<span class="nav-go">{ARROW_R}</span></a>
       <a href="/sunny/">Sunny AI<span class="nav-go">{ARROW_R}</span></a>
+      <a href="/research/">Research<span class="nav-go">{ARROW_R}</span></a>
       <a href="/about/">About<span class="nav-go">{ARROW_R}</span></a>
       <a class="btn" href="/contact/">Contact</a>
     </nav>
@@ -332,7 +358,7 @@ def footer(scheme="ember"):
     return f"""<footer class="ftr s" data-scheme="{scheme}">
   <div class="wrap ftr-row">
     <div class="l">{mark("xs")}<span>&copy; 2026 Oddly Sunny LLC. All rights reserved. AI EdTech for licensing and certification exam prep.</span></div>
-    <div class="r"><a href="/about/">About</a><a href="/brand/">Brand</a><a href="/ai-instructions/">AI Instructions</a><a href="/verification/">Verification</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookie-settings/">Cookies</a><a class="soc" href="https://www.linkedin.com/company/oddly-sunny/" target="_blank" rel="noopener" aria-label="Oddly Sunny on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a class="soc" href="https://x.com/OddlySunnyAI" target="_blank" rel="noopener" aria-label="Oddly Sunny on X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.6 22H2.5l7.7-8.8L1.9 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.8L7.4 3.9H5.5L17.7 20z"/></svg></a><a class="soc" href="https://www.facebook.com/oddlysunnyai" target="_blank" rel="noopener" aria-label="Oddly Sunny on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a></div>
+    <div class="r"><a href="/about/">About</a><a href="/research/">Research</a><a href="/brand/">Brand</a><a href="/ai-instructions/">AI Instructions</a><a href="/verification/">Verification</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookie-settings/">Cookies</a><a class="soc" href="https://www.linkedin.com/company/oddly-sunny/" target="_blank" rel="noopener" aria-label="Oddly Sunny on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a class="soc" href="https://x.com/OddlySunnyAI" target="_blank" rel="noopener" aria-label="Oddly Sunny on X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.6 22H2.5l7.7-8.8L1.9 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.8L7.4 3.9H5.5L17.7 20z"/></svg></a><a class="soc" href="https://www.facebook.com/oddlysunnyai" target="_blank" rel="noopener" aria-label="Oddly Sunny on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a></div>
   </div>
 </footer>
 <script src="/assets/site.js?v=72"></script>
@@ -936,6 +962,7 @@ def llms_txt():
       f"- [About]({SITE}/about/): what we build and how the content engine works",
       f"- [Sunny, the AI study coach]({SITE}/sunny/): answers come from the official manual",
       f"- [Brand guidelines]({SITE}/brand/): logo, colors and usage rules",
+      f"- [Research: When AI Fails at Exam Prep]({SITE}/research/): our pre-registered study of six AI models on licensing exam questions, with six exam editions",
       f"- [Contact]({SITE}/contact/)", "", "## Products", ""]
     lines += [f"- [{p['name']}]({p['url']}): {p['short']}" for p in PRODUCTS]
     return "\n".join(lines) + "\n"
@@ -1303,7 +1330,9 @@ if __name__ == "__main__":
     import verification  # /verification/ from the committed snapshot; refresh it with python3 _build/verification.py
     _vs = verification.load_snapshot()
     if _vs: verification.write_page(_vs)
-    urls = ["/", "/sunny/", "/about/", "/brand/", "/ai-instructions/", "/verification/", "/contact/"] + [f"/work/{p['slug']}/" for p in PRODUCTS] + ["/privacy/", "/terms/"]
+    RESEARCH = ["/research/", "/research/Oddly_Sunny_AI_Licensing_Benchmark_2026.html"] + [
+        f"/research/verticals/Oddly_Sunny_AI_Licensing_Benchmark_{v}_2026.html" for v in ("Driving", "Aviation", "Mariner", "Amateur_Radio", "Citizenship", "Insurance")]
+    urls = ["/", "/sunny/", "/about/", "/brand/", "/ai-instructions/", "/verification/", "/contact/"] + RESEARCH + [f"/work/{p['slug']}/" for p in PRODUCTS] + ["/privacy/", "/terms/"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     print("built", 2 + len(PRODUCTS), "pages")

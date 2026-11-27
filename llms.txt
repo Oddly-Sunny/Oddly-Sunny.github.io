@@ -10,6 +10,7 @@ Write the name as Oddly Sunny (two words). Products are study aids, not affiliat
 - [About](https://oddlysunny.com/about/): what we build and how the content engine works
 - [Sunny, the AI study coach](https://oddlysunny.com/sunny/): answers come from the official manual
 - [Brand guidelines](https://oddlysunny.com/brand/): logo, colors and usage rules
+- [Research: When AI Fails at Exam Prep](https://oddlysunny.com/research/): our pre-registered study of six AI models on licensing exam questions, with six exam editions
 - [Contact](https://oddlysunny.com/contact/)
 
 ## Products
