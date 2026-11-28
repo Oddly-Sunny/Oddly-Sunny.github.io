@@ -33,7 +33,7 @@
 <body>
 <div id="os-bench-bar" role="region" aria-label="New research" hidden>
   <a class="osb-link" href="/research/?utm_source=oddlysunny_site&amp;utm_medium=announcement_bar&amp;utm_campaign=ai_licensing_benchmark_2026&amp;utm_content=top_bar">
-    <span class="osb-tag">New research</span><span class="osb-text">When AI Fails at Exam Prep: we tested six leading AI models on real licensing exam questions.</span><span class="osb-cta">Read the study &rarr;</span></a>
+    <span class="osb-tag">New research</span><span class="osb-text">When AI Fails at Exam Prep: we tested six leading AI models on real licensing exam questions.</span><span class="osb-cta">Read the study &rarr;</span><span class="osb-short">When AI fails at exam prep &rarr;</span></a>
   <button class="osb-x" type="button" aria-label="Close announcement">&times;</button>
 </div>
 <style>
@@ -51,7 +51,8 @@ html body{transition:padding-top .55s cubic-bezier(.22,.61,.36,1)} .hdr{transiti
 #os-bench-bar .osb-x{position:absolute;right:10px;top:6px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}
 #os-bench-bar .osb-x:hover,#os-bench-bar .osb-x:focus-visible{background:rgba(255,255,255,.14);outline:none}
 html.osb-on body{padding-top:44px} html.osb-on .hdr{top:44px}
-@media (max-width:700px){#os-bench-bar .osb-text{display:none}}
+#os-bench-bar .osb-short{display:none;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){#os-bench-bar{font-size:13px;padding:0 46px 0 12px}#os-bench-bar .osb-link{gap:9px}#os-bench-bar .osb-text,#os-bench-bar .osb-cta{display:none}#os-bench-bar .osb-short{display:inline}}
 </style>
 <script>(function(){var b=document.getElementById("os-bench-bar"),K="osBenchBarClosed",t=0;if(!b)return;
 try{t=Number(localStorage.getItem(K)||0)}catch(e){}

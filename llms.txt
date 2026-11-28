@@ -13,6 +13,16 @@ Write the name as Oddly Sunny (two words). Products are study aids, not affiliat
 - [Research: When AI Fails at Exam Prep](https://oddlysunny.com/research/): our pre-registered study of six AI models on licensing exam questions, with six exam editions
 - [Contact](https://oddlysunny.com/contact/)
 
+## Research
+
+- [When AI Fails at Exam Prep](https://oddlysunny.com/research/when-ai-fails-at-exam-prep/): the full report on six AI models from Anthropic, Google and OpenAI tested on licensing exam questions
+- [When AI Fails at Driving Exam Prep](https://oddlysunny.com/research/when-ai-fails-at-driving-exam-prep/): driver's license knowledge test edition
+- [When AI Fails at Pilot Exam Prep](https://oddlysunny.com/research/when-ai-fails-at-pilot-exam-prep/): FAA knowledge test edition
+- [When AI Fails at Coast Guard Exam Prep](https://oddlysunny.com/research/when-ai-fails-at-coast-guard-exam-prep/): US Coast Guard mariner exam edition
+- [When AI Fails at Ham Radio Exam Prep](https://oddlysunny.com/research/when-ai-fails-at-ham-radio-exam-prep/): FCC amateur radio exam edition
+- [When AI Fails at Citizenship Exam Prep](https://oddlysunny.com/research/when-ai-fails-at-citizenship-exam-prep/): Canadian and Australian citizenship test edition
+- [When AI Fails at Insurance Exam Prep](https://oddlysunny.com/research/when-ai-fails-at-insurance-exam-prep/): insurance licensing exam edition, on Oddly Sunny's own questions
+
 ## Products
 
 - [Aviator IQ](https://aviator-iq.com): Fifteen FAA exams, one calm place to study. Questions tied to the official handbooks, with the real testing figures.

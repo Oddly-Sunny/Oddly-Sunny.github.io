@@ -315,7 +315,7 @@ def live_mark():
 # for 30 days (localStorage, try/catch). Remove ANNOUNCE (set to "") to retire it.
 ANNOUNCE = """<div id="os-bench-bar" role="region" aria-label="New research" hidden>
   <a class="osb-link" href="/research/?utm_source=oddlysunny_site&amp;utm_medium=announcement_bar&amp;utm_campaign=ai_licensing_benchmark_2026&amp;utm_content=top_bar">
-    <span class="osb-tag">New research</span><span class="osb-text">When AI Fails at Exam Prep: we tested six leading AI models on real licensing exam questions.</span><span class="osb-cta">Read the study &rarr;</span></a>
+    <span class="osb-tag">New research</span><span class="osb-text">When AI Fails at Exam Prep: we tested six leading AI models on real licensing exam questions.</span><span class="osb-cta">Read the study &rarr;</span><span class="osb-short">When AI fails at exam prep &rarr;</span></a>
   <button class="osb-x" type="button" aria-label="Close announcement">&times;</button>
 </div>
 <style>
@@ -333,7 +333,8 @@ html body{transition:padding-top .55s cubic-bezier(.22,.61,.36,1)} .hdr{transiti
 #os-bench-bar .osb-x{position:absolute;right:10px;top:6px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}
 #os-bench-bar .osb-x:hover,#os-bench-bar .osb-x:focus-visible{background:rgba(255,255,255,.14);outline:none}
 html.osb-on body{padding-top:44px} html.osb-on .hdr{top:44px}
-@media (max-width:700px){#os-bench-bar .osb-text{display:none}}
+#os-bench-bar .osb-short{display:none;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){#os-bench-bar{font-size:13px;padding:0 46px 0 12px}#os-bench-bar .osb-link{gap:9px}#os-bench-bar .osb-text,#os-bench-bar .osb-cta{display:none}#os-bench-bar .osb-short{display:inline}}
 </style>
 <script>(function(){var b=document.getElementById("os-bench-bar"),K="osBenchBarClosed",t=0;if(!b)return;
 try{t=Number(localStorage.getItem(K)||0)}catch(e){}
@@ -958,6 +959,34 @@ def ai_page():
         "Official information about Oddly Sunny for AI assistants and search tools: what we build, our products, and how to describe us accurately.",
         "/ai-instructions/", "home.jpg", [crumbs]) + header() + body + footer("paper")
 
+# AI Licensing Benchmark pages (2026-11-27): short URLs; the old .html URLs are redirect stubs (see research_redirects below)
+RESEARCH_PAGES = [
+ ("when-ai-fails-at-exam-prep", "When AI Fails at Exam Prep", "the full report on six AI models from Anthropic, Google and OpenAI tested on licensing exam questions"),
+ ("when-ai-fails-at-driving-exam-prep", "When AI Fails at Driving Exam Prep", "driver's license knowledge test edition"),
+ ("when-ai-fails-at-pilot-exam-prep", "When AI Fails at Pilot Exam Prep", "FAA knowledge test edition"),
+ ("when-ai-fails-at-coast-guard-exam-prep", "When AI Fails at Coast Guard Exam Prep", "US Coast Guard mariner exam edition"),
+ ("when-ai-fails-at-ham-radio-exam-prep", "When AI Fails at Ham Radio Exam Prep", "FCC amateur radio exam edition"),
+ ("when-ai-fails-at-citizenship-exam-prep", "When AI Fails at Citizenship Exam Prep", "Canadian and Australian citizenship test edition"),
+ ("when-ai-fails-at-insurance-exam-prep", "When AI Fails at Insurance Exam Prep", "insurance licensing exam edition, on Oddly Sunny's own questions"),
+]
+OLD_RESEARCH = {"Oddly_Sunny_AI_Licensing_Benchmark_2026.html": "when-ai-fails-at-exam-prep",
+ **{f"verticals/Oddly_Sunny_AI_Licensing_Benchmark_{v}_2026.html": s for v, s in (
+   ("Driving", "when-ai-fails-at-driving-exam-prep"), ("Aviation", "when-ai-fails-at-pilot-exam-prep"),
+   ("Mariner", "when-ai-fails-at-coast-guard-exam-prep"), ("Amateur_Radio", "when-ai-fails-at-ham-radio-exam-prep"),
+   ("Citizenship", "when-ai-fails-at-citizenship-exam-prep"), ("Insurance", "when-ai-fails-at-insurance-exam-prep"))}}
+
+
+def research_redirects():
+    """GitHub Pages cannot send a 301, so each old URL gets a stub: canonical + noindex + instant refresh to the new URL.
+    Real 301s for these paths are a Cloudflare redirect rule (owner step)."""
+    for old, slug in OLD_RESEARCH.items():
+        new = f"{SITE}/research/{slug}/"
+        write(f"research/{old}", f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<link rel="canonical" href="{new}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url={new}">
+<script>location.replace("{new}"+location.hash)</script></head><body><p>This page moved to <a href="{new}">{new}</a>.</p></body></html>
+''')
+
+
 def llms_txt():
     lines = ["# Oddly Sunny", "",
       "> Oddly Sunny is an AI-native EdTech company that builds exam prep for licensing and certification (driving, aviation, insurance, radio, maritime, citizenship). Every question is traced to an official source.", "",
@@ -968,7 +997,9 @@ def llms_txt():
       f"- [Sunny, the AI study coach]({SITE}/sunny/): answers come from the official manual",
       f"- [Brand guidelines]({SITE}/brand/): logo, colors and usage rules",
       f"- [Research: When AI Fails at Exam Prep]({SITE}/research/): our pre-registered study of six AI models on licensing exam questions, with six exam editions",
-      f"- [Contact]({SITE}/contact/)", "", "## Products", ""]
+      f"- [Contact]({SITE}/contact/)", "", "## Research", ""]
+    lines += [f"- [{t}]({SITE}/research/{s}/): {d}" for s, t, d in RESEARCH_PAGES]
+    lines += ["", "## Products", ""]
     lines += [f"- [{p['name']}]({p['url']}): {p['short']}" for p in PRODUCTS]
     return "\n".join(lines) + "\n"
 
@@ -1335,8 +1366,8 @@ if __name__ == "__main__":
     import verification  # /verification/ from the committed snapshot; refresh it with python3 _build/verification.py
     _vs = verification.load_snapshot()
     if _vs: verification.write_page(_vs)
-    RESEARCH = ["/research/", "/research/Oddly_Sunny_AI_Licensing_Benchmark_2026.html"] + [
-        f"/research/verticals/Oddly_Sunny_AI_Licensing_Benchmark_{v}_2026.html" for v in ("Driving", "Aviation", "Mariner", "Amateur_Radio", "Citizenship", "Insurance")]
+    research_redirects()
+    RESEARCH = ["/research/"] + [f"/research/{s}/" for s, _t, _d in RESEARCH_PAGES]
     urls = ["/", "/sunny/", "/about/", "/brand/", "/ai-instructions/", "/verification/", "/contact/"] + RESEARCH + [f"/work/{p['slug']}/" for p in PRODUCTS] + ["/privacy/", "/terms/"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
