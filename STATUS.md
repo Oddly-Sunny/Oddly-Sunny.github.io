@@ -2,7 +2,7 @@
 - Report pages moved to /research/<slug>/ (when-ai-fails-at-exam-prep, ...-driving/-pilot/-coast-guard/-ham-radio/-citizenship/-insurance-exam-prep). PDFs, charts and share images keep their paths. Old .html URLs are redirect stubs (canonical + noindex + instant refresh) built by research_redirects() in _build/build.py; sitemap and llms.txt (new ## Research section) list the new URLs.
 - Real 301s need a Cloudflare redirect (owner step): import _build/research-redirects.csv as a Bulk Redirect list.
 - Content: no dataset/transcript claims, answer-key wording per edition, softened headline, Fig 4/5/7 labels, chart download subtitles fixed, hub card photos (research/img/), mobile launch bar shows "When AI fails at exam prep".
-- Live URLs checked 200, old-URL stubs forward. Next step (owner): purge Cloudflare, import the Bulk Redirect list.
+- Live URLs checked 200. Cloudflare purged. Bulk Redirect list research_short_urls (7 rows, 301, query string kept) + rule "Research short URLs" enabled 2026-11-27; all 7 old URLs verified 301 live. DONE.
 
 ## 2026-11-27 DEPLOYED: /research (AI Licensing Benchmark) + launch bar (branch research-benchmark-2026-11, merged to main)
 - New /research/: hub (index.html), main report HTML + PDF, six edition HTML + PDFs, share images (og/), chart downloads (charts/, verticals/charts/: PNG, 2400px PNG, SVG with title + source). Source of all research files: ~/Projects/ai-licensing-benchmark (runner/report_public, whitepaper, verticals_public, research_web); rebuild there and copy into research/, never hand-edit.
