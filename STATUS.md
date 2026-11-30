@@ -1,3 +1,8 @@
+## 2026-11-30 /verification/: all seven brands from live feeds (pushed; push = deploy)
+- Insurance Pass (00147-9k6), Mariner IQ (00097-r5k), Airwaves IQ (00109-dgz) and Citizen Pass (00159-xdw) now publish /verification.json; deployed today, each live-checked (200, application/json). Hub snapshot: 7 brands, 1,627 sources.
+- Hub: brands without /changes/ link to their own pages; zero question counts hidden; statute titles read as "<State> law" / "Federal rules". Homepage diagram cards now have an "Updated" date for every brand.
+- Weekly upkeep: oddly-sunny-ops changelog-targets (digest checklist) and the source-change protocol list each brand's verification steps; refresh this hub with `python3 _build/verification.py` after a brand's entry is live.
+
 ## 2026-11-30 DEPLOYED (main 07fdc8f, GitHub Pages build "built")
 - Shipped the 29 commits of 2026-11-30: /sunny research tie-in, site header on research pages + sticky report bar under the hero, one organized footer everywhere (incl. legal pages, owner OK), /ai-instructions + llms.txt research/languages, home engine diagram industry hover (desktop only) with study figures, Sunny section sparkle + contact buttons, /verification/ with all seven brands, research blurb fix (Aviator IQ 15 FAA exams; benchmark repo 07951f3 pushed).
 - Live checks: 15 pages + assets 200; home has the diagram facts, new footer and contact buttons; /verification/ 7 brand rows; research report + both PDFs say 15 FAA exams; llms.txt has the findings.

@@ -416,6 +416,127 @@
    ]
   },
   {
+   "slug": "citizen-pass",
+   "name": "Citizen Pass",
+   "host": "citizen-pass.com",
+   "updatedAt": "2026-11-27",
+   "changesPage": true,
+   "total": 18,
+   "counts": {
+    "weekly": 13,
+    "manual": 4,
+    "blind": 1
+   },
+   "changesTotal": 13,
+   "changes90": 13,
+   "questionsUpdated": 11,
+   "lastChange": "2026-11-09",
+   "changesOnLastDay": 5,
+   "questionsOnLastDay": 5,
+   "changes": [
+    {
+     "date": "2026-11-09",
+     "order": 0,
+     "source": "Several sources",
+     "kind": "correction",
+     "summary": "Checked 11 New Zealand sample questions against official sources and reworded 5 to match them",
+     "questions": 5,
+     "href": "https://citizen-pass.com/changes/#2026-11-09-nz-bank-sources",
+     "site": false
+    },
+    {
+     "date": "2026-11-09",
+     "order": 1,
+     "source": "Citizenship test (govt.nz)",
+     "kind": "source-update",
+     "summary": "Updated the New Zealand pages to the govt.nz citizenship test page of 7 October 2026",
+     "questions": 0,
+     "href": "https://citizen-pass.com/changes/#2026-11-09-nz-test-page",
+     "site": false
+    },
+    {
+     "date": "2026-11-09",
+     "order": 2,
+     "source": "Life in the UK Test (GOV.UK)",
+     "kind": "correction",
+     "summary": "Matched the UK test pages to GOV.UK on ID, booking and resits, and removed two unsupported claims",
+     "questions": 0,
+     "href": "https://citizen-pass.com/changes/#2026-11-09-uk-test-facts",
+     "site": false
+    },
+    {
+     "date": "2026-11-09",
+     "order": 3,
+     "source": "Our Common Bond (testable section)",
+     "kind": "correction",
+     "summary": "Made clear that the 5 Australian Values questions are part of the 20 test questions, not extra ones",
+     "questions": 0,
+     "href": "https://citizen-pass.com/changes/#2026-11-09-au-values-wording",
+     "site": false
+    },
+    {
+     "date": "2026-11-09",
+     "order": 4,
+     "source": "Discover Canada: The Rights and Responsibilities of Citizenship",
+     "kind": "correction",
+     "summary": "The Canada study sheet now flags four places where Discover Canada is out of date",
+     "questions": 0,
+     "href": "https://citizen-pass.com/changes/#2026-11-09-ca-study-sheet-outdated-guide",
+     "site": false
+    },
+    {
+     "date": "2026-10-15",
+     "order": 5,
+     "source": "U.S. Senators by state",
+     "kind": "source-update",
+     "summary": "Updated one of Oklahoma's U.S. Senators from Markwayne Mullin to Alan Armstrong",
+     "questions": 1,
+     "href": "https://citizen-pass.com/changes/#2026-10-15-us-senator-oklahoma",
+     "site": false
+    },
+    {
+     "date": "2026-10-15",
+     "order": 6,
+     "source": "USCIS civics test study materials",
+     "kind": "correction",
+     "summary": "Fixed an explanation that put the Speaker of the House third in line for the presidency",
+     "questions": 1,
+     "href": "https://citizen-pass.com/changes/#2026-10-15-us-speaker-succession",
+     "site": false
+    },
+    {
+     "date": "2026-10-15",
+     "order": 7,
+     "source": "Premiers of the 13 provinces and territories",
+     "kind": "source-update",
+     "summary": "Updated Quebec's Premier to Paul St-Pierre Plamondon of the Parti Québécois",
+     "questions": 1,
+     "href": "https://citizen-pass.com/changes/#2026-10-15-ca-quebec-premier",
+     "site": false
+    },
+    {
+     "date": "2026-10-15",
+     "order": 8,
+     "source": "Lieutenant Governors and territorial Commissioners",
+     "kind": "source-update",
+     "summary": "Updated Nunavut's Commissioner and gave British Columbia's Lieutenant Governor her full name",
+     "questions": 1,
+     "href": "https://citizen-pass.com/changes/#2026-10-15-ca-lieutenant-governors",
+     "site": false
+    },
+    {
+     "date": "2026-10-15",
+     "order": 9,
+     "source": "Several sources",
+     "kind": "correction",
+     "summary": "Corrected what happens if you fail the Canadian citizenship test: up to 3 tries, then a hearing",
+     "questions": 0,
+     "href": "https://citizen-pass.com/changes/#2026-10-15-ca-retake-rule",
+     "site": false
+    }
+   ]
+  },
+  {
    "slug": "mariner-iq",
    "name": "Mariner IQ",
    "host": "mariner-iq.com",
@@ -608,11 +729,5 @@
    ]
   }
  ],
- "excluded": [
-  {
-   "name": "Citizen Pass",
-   "host": "citizen-pass.com",
-   "reason": "not served (answers text/html, not JSON)"
-  }
- ]
+ "excluded": []
 }

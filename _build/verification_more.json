@@ -1,16 +1,7 @@
 {
  "_about": "Brands that do not publish /verification.json yet, shown on /verification/ under More brands. Hand-kept: update after each weekly source monitor (Fridays, oddly-sunny-ops monitors.mjs; log ~/Library/Logs/sunny-os-monitor-weekly.log). Every fact names where it came from in 'from'. Remove a brand from here once its site serves /verification.json. 'published' holds the what-we-track line and last-checked date for brands that do publish /verification.json (their counts and changes come from the snapshot).",
  "asOf": "2026-11-30",
- "brands": [
-  {
-   "slug": "citizen-pass",
-   "host": "citizen-pass.com",
-   "tracks": "Official citizenship tests and study guides for the US, Canada, Australia and the UK, and the office-holders learners are asked to name",
-   "lastChecked": "2026-11-27",
-   "from": "citizen-pass-website data/editions-baseline.json and scripts/check-officials.ts; weekly editions and officeholders checks 2026-11-27 (1 page flagged, facts unchanged)",
-   "changes": []
-  }
- ],
+ "brands": [],
  "published": {
   "dmv-iq": {
    "tracks": "Driver, motorcycle and CDL manuals for all 50 states and DC",
@@ -41,6 +32,11 @@
    "tracks": "The official amateur radio question pools (Technician, General, Extra), the FCC commercial exam pools and the FCC radio rules",
    "lastChecked": "2026-11-27",
    "from": "airwaves-iq.com/verification.json (live 2026-11-30, revision 00109-dgz); weekly pool monitor 2026-11-27 ok"
+  },
+  "citizen-pass": {
+   "tracks": "Official citizenship tests and study guides for the US, Canada, Australia and the UK, and the office-holders learners are asked to name",
+   "lastChecked": "2026-11-27",
+   "from": "citizen-pass.com/verification.json (live 2026-11-30, revision 00159-xdw); weekly editions + officeholders checks 2026-11-27"
   }
  }
 }
