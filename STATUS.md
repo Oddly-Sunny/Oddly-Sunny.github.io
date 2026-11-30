@@ -1,3 +1,7 @@
+## 2026-11-30 Research: Aviator IQ exam count fixed (committed, NOT pushed)
+- Owner OK: the report's company blurb said "13 FAA knowledge exams"; correct is 15. Fixed at the source (ai-licensing-benchmark runner/brand_copy.py), rebuilt there, copied the main report + pilot edition HTML and both PDFs into research/, reran build.py (site header/footer re-applied). Only that blurb changed.
+- Owner decision: legal pages (privacy, terms, cookie-settings) keep the new site footer.
+
 ## 2026-11-30 Home engine diagram: industry hover (committed on main, NOT pushed)
 - Default = the original ambient demo plus a hint line. Hover (or tap / keyboard focus) a source or product row: that industry's path lights, the engine steps tick through, other rows dim, and a card shows live figures from the brand's /verification.json: official sources tracked, checked every week, updates in the last 90 days, last update + change log link. Mariner IQ and Insurance Pass publish no file yet, so their card shows what the engine does (no numbers): FLOW_NOTES in build.py.
 - Data: flow_facts() in build.py reads _build/verification_snapshot.json; verification.py now also stores changesTotal, changes90, lastChange. Refresh with `python3 _build/verification.py` before each push so the numbers stay current. Today every logged change is under 90 days old, so "last 90 days" = total.
