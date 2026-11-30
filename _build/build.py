@@ -403,7 +403,7 @@ def site_footer():
 
 def footer(scheme=None):
     # scheme is ignored: one footer, same look on every page
-    return site_footer() + """<script src="/assets/site.js?v=77"></script>
+    return site_footer() + """<script src="/assets/site.js?v=78"></script>
 </body>
 </html>
 """

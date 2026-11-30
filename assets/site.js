@@ -1016,6 +1016,10 @@
     r.addEventListener('click', function () { show(k); });          // touch screens
     r.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hide(); r.blur(); } });
   });
-  fig.querySelector('.fl-stage').addEventListener('mouseleave', function () { if (!fig.contains(document.activeElement)) hide(); });
+  // keep the card while the pointer is anywhere on the figure (so its links can be clicked); clear it shortly after the
+  // pointer leaves the whole figure, unless it comes back
+  var leaveT = 0;
+  fig.addEventListener('mouseleave', function () { leaveT = setTimeout(function () { if (!fig.contains(document.activeElement)) hide(); }, 500); });
+  fig.addEventListener('mouseenter', function () { clearTimeout(leaveT); });
   fig.addEventListener('focusout', function (e) { if (!fig.contains(e.relatedTarget)) hide(); });
 })();
