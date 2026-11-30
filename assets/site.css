@@ -2135,3 +2135,8 @@ body:has(.story.lg){background:#F6F3EA}
 .fl-card-l span{font-size:11.5px;color:#6B7A72}
 .fl-card-l span a{margin:0;font-weight:500;color:#2D6A4F;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:960px){.fl-why{grid-template-columns:1fr;padding:0;border-left:0}.fl-card-l{align-items:flex-start;text-align:left}}
+/* keep the product column narrow so the study line gets the width (long labels like Drive IQ Canada wrap instead) */
+@media(min-width:701px){
+  .fl-card{grid-template-columns:minmax(0,190px) minmax(0,1fr) auto}
+  .fl-card-h span{line-height:1.45}
+}
