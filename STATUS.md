@@ -1,3 +1,9 @@
+## 2026-11-30 Research pages use the site header (committed on main, NOT pushed; push = deploy)
+- All 8 research pages (hub + main report + 6 editions) now show the same header as /about and /sunny (Research active, same phone menu). The report bar (All editions, share, Download PDF) stays as a sticky bar under it, aligned to the header grid. Print hides the header.
+- How: `_build/research_chrome.py`, called from build.py; generated `assets/hdr.css` + `assets/hdr.js`. Checked desktop + 390px + burger menu on localhost, no console errors.
+- Not changed: research page footers still use the report's own footer, not the site footer.
+- Next step: owner review, then `git push` together with the /sunny research tie-in below.
+
 ## 2026-11-30 /sunny research tie-in (committed on main, NOT pushed; push = deploy)
 - "The antidote to AI hallucinations" intro on /sunny now cites our study: six models, 63% of answers on recently changed rules graded incorrect, nearly three in four wrong answers to official questions with no hedge (72.5%). Links to /research/when-ai-fails-at-exam-prep/. Numbers taken from the published report; no claim that Sunny was tested.
 - Next step: owner review, then `git push` (batch with the next site change if one is coming).

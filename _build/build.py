@@ -1367,6 +1367,8 @@ if __name__ == "__main__":
     _vs = verification.load_snapshot()
     if _vs: verification.write_page(_vs)
     research_redirects()
+    import research_chrome  # site header on the standalone /research/ pages (rerun after copying new pages in)
+    print('research header:', len(research_chrome.apply(header())), 'pages')
     RESEARCH = ["/research/"] + [f"/research/{s}/" for s, _t, _d in RESEARCH_PAGES]
     urls = ["/", "/sunny/", "/about/", "/brand/", "/ai-instructions/", "/verification/", "/contact/"] + RESEARCH + [f"/work/{p['slug']}/" for p in PRODUCTS] + ["/privacy/", "/terms/"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
