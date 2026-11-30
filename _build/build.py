@@ -292,6 +292,7 @@ def head_html(title, desc, path, og_img, ld=None, robots=None):
 {ld_tag}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=215">
+<link rel="stylesheet" href="/assets/footer.css?v={FOOTER_V}">
 </head>
 """
 
@@ -360,14 +361,47 @@ def header():
 </header>
 """
 
-def footer(scheme="ember"):
-    return f"""<footer class="ftr s" data-scheme="{scheme}">
-  <div class="wrap ftr-row">
-    <div class="l">{mark("xs")}<span>&copy; 2026 Oddly Sunny LLC. All rights reserved. AI EdTech for licensing and certification exam prep.</span></div>
-    <div class="r"><a href="/about/">About</a><a href="/research/">Research</a><a href="/brand/">Brand</a><a href="/ai-instructions/">AI Instructions</a><a href="/verification/">Verification</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookie-settings/">Cookies</a><a class="soc" href="https://www.linkedin.com/company/oddly-sunny/" target="_blank" rel="noopener" aria-label="Oddly Sunny on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a class="soc" href="https://x.com/OddlySunnyAI" target="_blank" rel="noopener" aria-label="Oddly Sunny on X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.6 22H2.5l7.7-8.8L1.9 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.8L7.4 3.9H5.5L17.7 20z"/></svg></a><a class="soc" href="https://www.facebook.com/oddlysunnyai" target="_blank" rel="noopener" aria-label="Oddly Sunny on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a></div>
+FOOTER_V = __import__('hashlib').sha1(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets/footer.css'), 'rb').read()).hexdigest()[:8]
+FOOTER_SOCIAL = [('https://www.linkedin.com/company/oddly-sunny/', 'Oddly Sunny on LinkedIn', '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>'), ('https://x.com/OddlySunnyAI', 'Oddly Sunny on X', '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.6 22H2.5l7.7-8.8L1.9 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.8L7.4 3.9H5.5L17.7 20z"/></svg>'), ('https://www.facebook.com/oddlysunnyai', 'Oddly Sunny on Facebook', '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>')]
+
+FOOTER_COLS = (
+    ("Company", (("About", "/about/"), ("Sunny AI", "/sunny/"), ("Research", "/research/"), ("Contact", "/contact/"))),
+    ("Products", tuple((n, f"/work/{s}/") for n, s in (("DMV IQ", "dmv-iq"), ("Drive IQ Canada", "drive-iq-canada"),
+        ("Aviator IQ", "aviator-iq"), ("Mariner IQ", "mariner-iq"), ("Airwaves IQ", "airwaves-iq"),
+        ("Insurance Pass", "insurance-pass"), ("Citizen Pass", "citizen-pass")))),
+    ("Resources", (("Verification", "/verification/"), ("AI Instructions", "/ai-instructions/"), ("Brand", "/brand/"))),
+)
+FOOTER_LEGAL = (("Privacy", "/privacy/"), ("Terms", "/terms/"), ("Cookies", "/cookie-settings/"))
+FOOTER_MARK = ('<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="46" height="46" rx="12" fill="#40916C"/>'
+    '<rect x="52" y="2" width="46" height="46" rx="12" fill="#6AB58E"/><rect x="52" y="52" width="46" height="46" rx="12" fill="#2D6A4F"/>'
+    '<rect x="8" y="58" width="34" height="34" rx="8" transform="rotate(45 25 75)" fill="#D4A63C"/></svg>')
+
+
+def site_footer():
+    """The one site footer (same on every page, including /research/ via research_chrome.py). Styles: assets/footer.css."""
+    cols = "".join(f'<div><p class="sf-h">{h}</p><ul>' + "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in links) + "</ul></div>"
+                   for h, links in FOOTER_COLS)
+    soc = "".join(f'<a href="{h}" target="_blank" rel="noopener" aria-label="{l}">{svg}</a>' for h, l, svg in FOOTER_SOCIAL)
+    legal = "".join(f'<a href="{u}">{n}</a>' for n, u in FOOTER_LEGAL)
+    return f"""<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <a href="/" class="sf-logo" aria-label="oddly sunny home">{FOOTER_MARK}<span>oddly <b>sunny</b></span></a>
+        <p class="sf-tag">AI EdTech for licensing and certification exam prep. Every question traced to an official source.</p>
+        <div class="sf-soc">{soc}</div>
+      </div>
+      <nav class="sf-cols" aria-label="Footer">{cols}</nav>
+    </div>
+    <div class="sf-bot"><span>&copy; 2026 Oddly Sunny LLC. All rights reserved.</span><nav class="sf-legal" aria-label="Legal">{legal}</nav></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=72"></script>
+"""
+
+
+def footer(scheme=None):
+    # scheme is ignored: one footer, same look on every page
+    return site_footer() + """<script src="/assets/site.js?v=72"></script>
 </body>
 </html>
 """
@@ -840,6 +874,12 @@ def brand_page():
   </div>
 
   <div class="sn-wrap">
+    <h2 class="sn-h2">Stacked logo</h2>
+    <p class="sn-sub">The mark above the name, for square and portrait spaces such as social avatars, slides and posters. Use the color version on light backgrounds, the color-on-dark version on deep green or black, white on photos and black for single-color print.</p>
+    <div class="bg-grid bg-grid4"><div class="bg-card"><div class="bg-stage light"><img src="/assets/brand/stacked-color.svg" alt="Stacked logo, color" height=120></div><div class="bg-meta"><b>Stacked, color</b><span><a href="/assets/brand/stacked-color.svg" download>SVG</a><a href="/assets/brand/stacked-color.png" download>PNG</a></span></div></div><div class="bg-card"><div class="bg-stage dark"><img src="/assets/brand/stacked-color-dark.svg" alt="Stacked logo, color on dark" height=120></div><div class="bg-meta"><b>Stacked, color on dark</b><span><a href="/assets/brand/stacked-color-dark.svg" download>SVG</a><a href="/assets/brand/stacked-color-dark.png" download>PNG</a></span></div></div><div class="bg-card"><div class="bg-stage dark"><img src="/assets/brand/stacked-white.svg" alt="Stacked logo, white" height=120></div><div class="bg-meta"><b>Stacked, white</b><span><a href="/assets/brand/stacked-white.svg" download>SVG</a><a href="/assets/brand/stacked-white.png" download>PNG</a></span></div></div><div class="bg-card"><div class="bg-stage white"><img src="/assets/brand/stacked-black.svg" alt="Stacked logo, black" height=120></div><div class="bg-meta"><b>Stacked, black</b><span><a href="/assets/brand/stacked-black.svg" download>SVG</a><a href="/assets/brand/stacked-black.png" download>PNG</a></span></div></div></div>
+  </div>
+
+  <div class="sn-wrap">
     <h2 class="sn-h2">Color</h2>
     <p class="sn-sub">Greens carry the brand and gold is the one spark of warmth. Keep gold small.</p>
     <div class="bg-cols">{colors}</div>
@@ -857,7 +897,7 @@ def brand_page():
 
   <div class="sn-wrap">
     <h2 class="sn-h2">Clear space and size</h2>
-    <p class="sn-sub">Keep free space around the logo equal to the height of one cell. The wordmark should be at least 80 px wide on screen, and the mark at least 16 px.</p>
+    <p class="sn-sub">Keep free space around the logo equal to the height of one cell. The wordmark should be at least 80 px wide on screen, the stacked logo at least 64 px wide, and the mark at least 16 px.</p>
     <div class="bg-clear"><div><img src="{A}wordmark-color.svg" alt="Oddly Sunny wordmark with clear space"></div></div>
   </div>
 
@@ -1368,7 +1408,7 @@ if __name__ == "__main__":
     if _vs: verification.write_page(_vs)
     research_redirects()
     import research_chrome  # site header on the standalone /research/ pages (rerun after copying new pages in)
-    print('research header:', len(research_chrome.apply(header())), 'pages')
+    print('research header:', len(research_chrome.apply(header(), site_footer(), FOOTER_V)), 'pages')
     RESEARCH = ["/research/"] + [f"/research/{s}/" for s, _t, _d in RESEARCH_PAGES]
     urls = ["/", "/sunny/", "/about/", "/brand/", "/ai-instructions/", "/verification/", "/contact/"] + RESEARCH + [f"/work/{p['slug']}/" for p in PRODUCTS] + ["/privacy/", "/terms/"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")

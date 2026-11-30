@@ -1,3 +1,10 @@
+## 2026-11-30 One site footer everywhere (committed on main, NOT pushed; push = deploy)
+- New organized footer on all 26 pages (18 site pages + 8 research pages): logo, tagline and social icons; Company (About, Sunny AI, Research, Contact), Products (all 7 story pages), Resources (Verification, AI Instructions, Brand); bottom row with copyright and Privacy / Terms / Cookies. Same dark forest look on every page (was green on home/about, paper elsewhere, a small separate footer on research).
+- `site_footer()` + `FOOTER_COLS` in build.py, `assets/footer.css`. Research pages via research_chrome.py.
+- brand_page() now includes the stacked-logo section, so brand/index.html is rebuilt again (it also gains the Research nav link and announcement bar it was missing). Legal pages rebuilt: only header/footer chrome changed, legal text identical.
+- Checked on localhost: desktop (sunny, about, home, research) and 390px (contact, research hub); all footer links 200.
+- Next step: owner review, then `git push` with the research header and /sunny commits; purge Cloudflare after.
+
 ## 2026-11-30 Research pages use the site header (committed on main, NOT pushed; push = deploy)
 - All 8 research pages (hub + main report + 6 editions) now show the same header as /about and /sunny (Research active, same phone menu). The header scrolls away; the report bar (All editions, share, Download PDF; hub: Full report, Editions, Download PDF) sits between the hero and the white content, aligned to the header grid, solid white, and sticks to the top once reached (owner request). Print hides the header.
 - How: `_build/research_chrome.py`, called from build.py; generated `assets/hdr.css` + `assets/hdr.js`. Checked desktop + 390px + burger menu on localhost, no console errors.

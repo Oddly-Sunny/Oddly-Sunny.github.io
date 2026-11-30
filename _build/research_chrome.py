@@ -8,7 +8,8 @@ and copied into research/. site.css cannot be loaded there (global resets and sh
      research layout block (fixed header offset, sticky report bar under it, print);
   2. writes assets/hdr.js: header behaviour from site.js (tuck on scroll, burger menu, logo life), no analytics;
   3. rewrites each research/<page>/index.html in place: the site header (Research active) replaces the report's
-     logo, the report's own bar (All editions, share, Download PDF) stays as a sticky sub-bar.
+     logo, the report's own bar (All editions, share, Download PDF) moves under the hero and sticks, and the site
+     footer (assets/footer.css) replaces the report's small footer.
 
 Idempotent: run on every build, and again after copying fresh pages from the benchmark repo.
 """
@@ -160,6 +161,7 @@ CONTENT_START = ('<div class="layout"', '<main class="single"', '<main class="hm
 START, END = '<!--os:hdr-->', '<!--/os:hdr-->'
 HEAD_START, HEAD_END = '<!--os:hdr-head-->', '<!--/os:hdr-head-->'
 JS_START, JS_END = '<!--os:hdr-js-->', '<!--/os:hdr-js-->'
+FOOT_START, FOOT_END = '<!--os:ftr-->', '<!--/os:ftr-->'
 
 
 def _put(t, start, end, block, anchor, before=True):
@@ -171,7 +173,7 @@ def _put(t, start, end, block, anchor, before=True):
     return t[:i] + wrapped + t[i:] if before else t[:i + len(anchor)] + wrapped + t[i + len(anchor):]
 
 
-def apply(header_html):
+def apply(header_html, footer_html, footer_v):
     with open(os.path.join(ROOT, 'assets/site.css')) as f:
         css = header_css(f.read())
     with open(os.path.join(ROOT, 'assets/site.js')) as f:
@@ -198,7 +200,11 @@ def apply(header_html):
             continue
         # the site header carries the logo now; the report bar keeps only its tools
         t = re.sub(r'(<header class="topbar">)<span class="brand">.*?</span></a></span>\s*', r'\1', t, count=1, flags=re.S)
-        t = _put(t, HEAD_START, HEAD_END, f'<link rel="stylesheet" href="/assets/hdr.css?v={v}">', '</head>')
+        t = _put(t, HEAD_START, HEAD_END, f'<link rel="stylesheet" href="/assets/hdr.css?v={v}">'
+                 f'<link rel="stylesheet" href="/assets/footer.css?v={footer_v}">', '</head>')
+        # site footer replaces the report's own small footer
+        t = re.sub(r'<footer class="rfoot">.*?</footer>', lambda _m: FOOT_START + footer_html.strip() + FOOT_END, t, count=1, flags=re.S)
+        t = _put(t, FOOT_START, FOOT_END, footer_html.strip(), JS_START if JS_START in t else '</body>')
         # report bar: lift it out and put it between the hero and the white content (sticky from there)
         bar = re.search(r'<header class="topbar">.*?</header>', t, flags=re.S).group(0)
         t = t.replace(bar, '', 1)

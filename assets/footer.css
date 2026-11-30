@@ -1,0 +1,35 @@
+/* oddly sunny: site footer. Self-contained (own colors, no site.css vars) so the standalone /research/ pages can use it
+   too. Markup comes from footer() in _build/build.py; research pages get it from _build/research_chrome.py. */
+.sf{--sf-bg:#091A12;--sf-text:#EDF5F0;--sf-muted:#9CBFAD;--sf-line:rgba(106,181,142,.22);--sf-gold:#D4A63C;
+  background:var(--sf-bg);color:var(--sf-text);border-top:1px solid var(--sf-line);font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-align:left;letter-spacing:normal}
+.sf *{box-sizing:border-box;margin:0;padding:0}
+.sf a{color:inherit;text-decoration:none}
+.sf-in{max-width:1120px;margin:0 auto;padding:72px 40px 32px}
+.sf-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:64px}
+.sf-logo{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:400;letter-spacing:-.005em;color:var(--sf-text)}
+.sf-logo svg{width:28px;height:28px;flex:none}
+.sf-logo b{font-weight:400;color:#6AB58E}
+.sf-tag{margin-top:16px;max-width:300px;color:var(--sf-muted);font-size:14px;font-weight:300;line-height:1.65}
+.sf-soc{display:flex;gap:10px;margin-top:26px}
+.sf-soc a{width:38px;height:38px;border:1px solid var(--sf-line);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--sf-muted);transition:color .2s,border-color .2s}
+.sf-soc a:hover{color:var(--sf-gold);border-color:var(--sf-gold)}
+.sf-soc svg{width:16px;height:16px}
+.sf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.sf-h{font-size:11px;font-weight:500;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:var(--sf-muted);margin-bottom:18px}
+.sf-cols ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.sf-cols a{font-size:14px;color:var(--sf-text);opacity:.86;transition:opacity .2s,color .2s}
+.sf-cols a:hover{opacity:1;color:var(--sf-gold)}
+.sf-bot{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:64px;padding-top:24px;border-top:1px solid var(--sf-line);font-size:12.5px;color:var(--sf-muted)}
+.sf-legal{display:flex;gap:22px;flex-wrap:wrap}
+.sf-legal a{transition:color .2s}
+.sf-legal a:hover{color:var(--sf-text)}
+@media(max-width:900px){.sf-top{grid-template-columns:1fr;gap:44px}}
+@media(max-width:600px){
+  .sf-in{padding:56px 24px 28px}
+  .sf-cols{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .sf-cols>div:nth-child(2){grid-column:2;grid-row:1 / span 2}
+  .sf-cols>div:nth-child(3){grid-column:1;grid-row:2}
+  .sf-bot{margin-top:48px;flex-direction:column;align-items:flex-start}
+}
+@media print{.sf{display:none}}
