@@ -22,8 +22,8 @@
    "slug": "mariner-iq",
    "host": "mariner-iq.com",
    "tracks": "Coast Guard exam question pools and reference library, the Navigation Rules and federal maritime regulations",
-   "lastChecked": "2026-11-13",
-   "from": "mariner-iq reports/source-registry.md; last successful weekly monitor 2026-11-13 (11-20 and 11-27 runs failed); STATUS 2026-11-13 RELEASED (main b65d034)",
+   "lastChecked": "2026-11-30",
+   "from": "mariner-iq reports/source-registry.md; monitor run by hand 2026-11-30 (354 sources checked, 6 changes flagged for review; 11-20 and 11-27 scheduled runs failed on a pipe bug fixed in oddly-sunny-ops 1f50da7); STATUS 2026-11-13 RELEASED (main b65d034)",
    "changes": [
     {
      "date": "2026-11-13",
