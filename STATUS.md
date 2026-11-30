@@ -1,5 +1,5 @@
 ## 2026-11-30 Research pages use the site header (committed on main, NOT pushed; push = deploy)
-- All 8 research pages (hub + main report + 6 editions) now show the same header as /about and /sunny (Research active, same phone menu). The report bar (All editions, share, Download PDF) stays as a sticky bar under it, aligned to the header grid. Print hides the header.
+- All 8 research pages (hub + main report + 6 editions) now show the same header as /about and /sunny (Research active, same phone menu). The header scrolls away; the report bar (All editions, share, Download PDF; hub: Full report, Editions, Download PDF) sits between the hero and the white content, aligned to the header grid, solid white, and sticks to the top once reached (owner request). Print hides the header.
 - How: `_build/research_chrome.py`, called from build.py; generated `assets/hdr.css` + `assets/hdr.js`. Checked desktop + 390px + burger menu on localhost, no console errors.
 - Not changed: research page footers still use the report's own footer, not the site footer.
 - Next step: owner review, then `git push` together with the /sunny research tie-in below.

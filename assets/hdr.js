@@ -2,11 +2,7 @@
 (function () {
   var hdr = document.querySelector('.hdr'); if (!hdr) return;
   var root = document.documentElement, lastY = window.scrollY;
-  function sync() {
-    // measure where the header really is: the site keeps .hdr-ent pinned even when .tuck is set
-    root.style.setProperty('--hdr-full', hdr.offsetHeight + 'px');
-    root.style.setProperty('--hdr-h', Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) + 'px');
-  }
+  function sync() { root.style.setProperty('--hdr-full', hdr.offsetHeight + 'px'); }
   function onScroll() {
     var y = window.scrollY;
     if (!document.body.classList.contains('menu-open')) hdr.classList.toggle('tuck', y > 320 && y > lastY + 4 ? true : (y < lastY - 4 || y <= 320) ? false : hdr.classList.contains('tuck'));
@@ -16,7 +12,6 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', sync);
-  hdr.addEventListener('transitionend', sync);
   onScroll();
   var burger = hdr.querySelector('.burger');
   if (burger) burger.addEventListener('click', function () {

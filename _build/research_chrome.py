@@ -110,13 +110,14 @@ def header_css(site_css):
         + base + "\n" + "\n".join(rules + frames) + "\n" + RESEARCH_LAYOUT
 
 
-# Research pages: header is fixed (same as the rest of the site); the report bar sits under it and moves up when the
-# header tucks away. hdr.js keeps --hdr-h (visible header height) and --hdr-full (its full height) current.
+# Research pages: the site header sits at the top and scrolls away with the page; the report bar (All editions,
+# share, Download PDF) sits between the hero and the white content and sticks to the top once reached.
+# hdr.js keeps --hdr-full (the header height) current so the hero starts below the header.
 RESEARCH_LAYOUT = """/* research layout */
-body{padding-top:var(--hdr-full,74px)}
-.topbar{top:var(--hdr-h,74px);justify-content:flex-end;transition:top .45s ease;padding-left:max(40px,calc((100% - 1120px) / 2 + 40px));padding-right:max(40px,calc((100% - 1120px) / 2 + 40px))}
+.hdr{position:absolute}
+body{padding-top:var(--hdr-full,68px)}
+.topbar{top:0;background:#fff;justify-content:flex-end;padding-left:max(40px,calc((100% - 1120px) / 2 + 40px));padding-right:max(40px,calc((100% - 1120px) / 2 + 40px))}
 @media(max-width:960px){.topbar{padding-left:24px;padding-right:24px}}
-.rail{top:calc(var(--hdr-h,74px) + 64px);transition:top .45s ease}
 .menu-open .topbar{visibility:hidden}
 @media print{.hdr{display:none!important}body{padding-top:0!important}}
 """
@@ -130,11 +131,7 @@ def header_js(site_js):
 (function () {
   var hdr = document.querySelector('.hdr'); if (!hdr) return;
   var root = document.documentElement, lastY = window.scrollY;
-  function sync() {
-    // measure where the header really is: the site keeps .hdr-ent pinned even when .tuck is set
-    root.style.setProperty('--hdr-full', hdr.offsetHeight + 'px');
-    root.style.setProperty('--hdr-h', Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) + 'px');
-  }
+  function sync() { root.style.setProperty('--hdr-full', hdr.offsetHeight + 'px'); }
   function onScroll() {
     var y = window.scrollY;
     if (!document.body.classList.contains('menu-open')) hdr.classList.toggle('tuck', y > 320 && y > lastY + 4 ? true : (y < lastY - 4 || y <= 320) ? false : hdr.classList.contains('tuck'));
@@ -144,7 +141,6 @@ def header_js(site_js):
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', sync);
-  hdr.addEventListener('transitionend', sync);
   onScroll();
   var burger = hdr.querySelector('.burger');
   if (burger) burger.addEventListener('click', function () {
@@ -159,6 +155,8 @@ def header_js(site_js):
 """ + logo + "\n"
 
 
+# where the white content starts (main report, editions, hub): the report bar goes right before it
+CONTENT_START = ('<div class="layout"', '<main class="single"', '<main class="hm"')
 START, END = '<!--os:hdr-->', '<!--/os:hdr-->'
 HEAD_START, HEAD_END = '<!--os:hdr-head-->', '<!--/os:hdr-head-->'
 JS_START, JS_END = '<!--os:hdr-js-->', '<!--/os:hdr-js-->'
@@ -201,7 +199,12 @@ def apply(header_html):
         # the site header carries the logo now; the report bar keeps only its tools
         t = re.sub(r'(<header class="topbar">)<span class="brand">.*?</span></a></span>\s*', r'\1', t, count=1, flags=re.S)
         t = _put(t, HEAD_START, HEAD_END, f'<link rel="stylesheet" href="/assets/hdr.css?v={v}">', '</head>')
-        t = _put(t, START, END, hdr, '<header class="topbar">')
+        # report bar: lift it out and put it between the hero and the white content (sticky from there)
+        bar = re.search(r'<header class="topbar">.*?</header>', t, flags=re.S).group(0)
+        t = t.replace(bar, '', 1)
+        anchor = next(a for a in CONTENT_START if a in t)
+        t = t.replace(anchor, bar + anchor, 1)
+        t = _put(t, START, END, hdr, '<body>', before=False)
         t = _put(t, JS_START, JS_END, f'<script src="/assets/hdr.js?v={v}" defer></script>', '</body>')
         with open(path, 'w') as f:
             f.write(t)
