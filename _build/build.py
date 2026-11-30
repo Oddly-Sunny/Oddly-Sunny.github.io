@@ -291,7 +291,7 @@ def head_html(title, desc, path, og_img, ld=None, robots=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {ld_tag}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=220">
+<link rel="stylesheet" href="/assets/site.css?v=221">
 <link rel="stylesheet" href="/assets/footer.css?v={FOOTER_V}">
 </head>
 """
@@ -503,8 +503,8 @@ def flow():
     """Platform figure (Oct 2026 brand pass): an editorial diagram on a forest plate. Sources are typeset (agency in
     small caps over a serif title), the engine carries the real brand mark and numbered steps, products sit as app
     icons with names. Hairline curves join them on desktop; phones read it top to bottom along one gold rail."""
-    H = 440                                       # stage is 1000 x H
-    ys = [62, 167, 272, 377]                      # row centres of the four drawn rows
+    H = 380                                       # stage is 1000 x H (was 440; shorter so diagram + card fit one screen)
+    ys = [52, 144, 236, 328]                      # row centres of the four drawn rows
     din = lambda y: f"M303 {y} C 356 {y}, 346 {H // 2}, 392 {H // 2}"
     dout = lambda y: f"M608 {H // 2} C 654 {H // 2}, 644 {y}, 697 {y}"
     curves = "".join(f'<path class="fl-c in" d="{din(y)}"/><path class="fl-c out" d="{dout(y)}"/>' for y in ys)

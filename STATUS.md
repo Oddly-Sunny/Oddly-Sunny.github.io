@@ -4,6 +4,7 @@
 - CSS/JS: end of site.css (?v=217) and site.js (?v=73). Checked desktop hover (left + right), phone tap at 390px.
 - The story-by-story preview (_preview/flow-update.html) was dropped by the owner as too specific; file deleted.
 - Round 2 (owner): all seven rows was too busy, so back to four drawn rows; the names in the "+" lines (USCIS, IRCC / FCC / provincial agencies; Citizen Pass / Drive IQ Canada / Airwaves IQ) are hover targets that show their card. Each card now ends with "Why it matters": the matching figure from our AI study (FLOW_RESEARCH in build.py, report wording; Drive IQ Canada uses the main report's 45.1% state-or-provincial-rules figure, Citizen Pass the 50.0% time-sensitive-facts figure). CSS ?v=220, JS ?v=75.
+- Round 3: fits one laptop screen with a card open (owner): stage 1000x380 (was 440), tighter engine card and hover card, bottom tag row hidden while a card shows. Measured at 1280x723: diagram 566 px idle, 587 px with a card (was 754). CSS ?v=221.
 
 ## 2026-11-30 /ai-instructions + footer copy + verification refresh (committed on main, NOT pushed)
 - /ai-instructions/: new Research section (study summary, five headline figures matching the report, how to cite, disclosure), languages line (DMV IQ es/zh, Insurance Pass es, Drive IQ Canada fr; checked live 200), verification page link, citing instruction for AI assistants, WebPage JSON-LD tied to the Organization. llms.txt gains a Verification link.
