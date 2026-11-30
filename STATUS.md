@@ -1,3 +1,9 @@
+## 2026-11-30 DEPLOYED (main 07fdc8f, GitHub Pages build "built")
+- Shipped the 29 commits of 2026-11-30: /sunny research tie-in, site header on research pages + sticky report bar under the hero, one organized footer everywhere (incl. legal pages, owner OK), /ai-instructions + llms.txt research/languages, home engine diagram industry hover (desktop only) with study figures, Sunny section sparkle + contact buttons, /verification/ with all seven brands, research blurb fix (Aviator IQ 15 FAA exams; benchmark repo 07951f3 pushed).
+- Live checks: 15 pages + assets 200; home has the diagram facts, new footer and contact buttons; /verification/ 7 brand rows; research report + both PDFs say 15 FAA exams; llms.txt has the findings.
+- Cloudflare: HTML is DYNAMIC (not cached); versioned CSS/JS are new URLs. PDFs keep their URLs (cache 4 h per edge): owner runs `~/bin/purge-cache oddly-sunny` (owner-only script).
+- Rollback: `git revert` the commits and push main.
+
 ## 2026-11-30 /verification/ shows all seven brands (committed, NOT pushed)
 - Owner: one table, not two. "Sources by brand" now lists all seven: what each tracks, last checked, latest update (newest day of changes: "N updates covering M questions"). Source-count breakdown and its key removed. what-we-track lines for the three publishing brands are in verification_more.json `published`; snapshot stores changesOnLastDay / questionsOnLastDay.
 - (superseded) New "More brands" table for Insurance Pass, Mariner IQ, Airwaves IQ and Citizen Pass (they do not publish /verification.json yet): what each tracks, last checked (weekly monitor), latest update. Facts from each repo (verification_more.json `from`): IP Nov 20 Kansas law change (13 questions), Mariner Nov 13 882 NMC 2026 questions, Airwaves + Citizen Pass checked Nov 27, no change needed.
