@@ -61,7 +61,17 @@ def source_title(c, by_id, by_slot):
     return c.get("source") or "Several sources"
 
 
-def normalize(slug, host, data):
+def has_changes_page(host):
+    """True if the brand site serves a /changes/ page (HTML, 200). Brands without one get links to their home page."""
+    req = urllib.request.Request(f"https://{host}/changes/", headers={"User-Agent": "oddlysunny-build/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status == 200 and "html" in r.headers.get("Content-Type", "")
+    except Exception:
+        return False
+
+
+def normalize(slug, host, data, changes_page=True):
     sources = data["sources"]
     by_id = {s.get("id"): s for s in sources}
     by_slot = {}
@@ -74,12 +84,17 @@ def normalize(slug, host, data):
     for i, c in enumerate(data.get("changes") or []):
         if not c.get("date") or not c.get("summary"): continue
         anchor = f"#{c['id']}" if c.get("id") else ""
+        if changes_page:
+            href, site = f"https://{host}/changes/{anchor}", False
+        else:   # no /changes/ page: link the change's own page on the brand site, else its home page
+            rel = c.get("href") if isinstance(c.get("href"), str) and c["href"].startswith("/") else "/"
+            href, site = f"https://{host}{rel}", True
         changes.append({"date": c["date"], "order": i, "source": source_title(c, by_id, by_slot),
                         "kind": c.get("kind"), "summary": c["summary"], "questions": c.get("questions"),
-                        "href": f"https://{host}/changes/{anchor}"})
+                        "href": href, "site": site})
     changes.sort(key=lambda x: (x["date"], -x["order"]), reverse=True)
     since = (datetime.date.today() - datetime.timedelta(days=90)).isoformat()
-    return {"slug": slug, "name": B.BY[slug]["name"], "host": host, "updatedAt": data.get("updatedAt"),
+    return {"slug": slug, "name": B.BY[slug]["name"], "host": host, "updatedAt": data.get("updatedAt"), "changesPage": changes_page,
             "total": len(sources), "counts": counts,
             # every logged change entry, and those dated in the 90 days before the fetch (homepage diagram hover card)
             "changesTotal": len(changes), "changes90": sum(1 for c in changes if c["date"] >= since),
@@ -99,7 +114,7 @@ def fetch_all():
             excluded.append({"name": B.BY[slug]["name"], "host": host, "reason": why})
             print(f"  skip {host}: {why}")
             continue
-        n = normalize(slug, host, data)
+        n = normalize(slug, host, data, has_changes_page(host))
         print(f"  ok   {host}: {n['total']} sources {n['counts']}, {len(data.get('changes') or [])} changes, updated {n['updatedAt']}")
         brands.append(n)
     return {"fetchedAt": datetime.date.today().isoformat(), "brands": brands, "excluded": excluded}
@@ -148,7 +163,7 @@ def page_html(snap):
         if n_all > 1:
             return f'{fmt_date(ch[0]["date"])}: {n_all} updates covering {q:,} questions. Latest: {esc(ch[0]["summary"])}'
         return f'{fmt_date(ch[0]["date"])}: {esc(ch[0]["summary"])}'
-    all_rows = [(b["slug"], b["name"], b["host"], notes.get(b["slug"], {}).get("tracks", ""), notes.get(b["slug"], {}).get("lastChecked") or b["updatedAt"], latest(b), f"https://{b['host']}/changes/") for b in brands]
+    all_rows = [(b["slug"], b["name"], b["host"], notes.get(b["slug"], {}).get("tracks", ""), notes.get(b["slug"], {}).get("lastChecked") or b["updatedAt"], latest(b), f"https://{b['host']}/changes/" if b.get("changesPage", True) else f"https://{b['host']}/") for b in brands]
     all_rows += [(m["slug"], m["name"], m["host"], m["tracks"], m["lastChecked"], latest(m), f"https://{m['host']}/") for m in more]
     all_rows.sort(key=lambda r: B.PRODUCTS.index(B.BY[r[0]]))
     brand_rows = "".join(
