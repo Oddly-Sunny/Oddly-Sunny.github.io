@@ -1,3 +1,9 @@
+## 2026-11-30 /ai-instructions + footer copy + verification refresh (committed on main, NOT pushed)
+- /ai-instructions/: new Research section (study summary, five headline figures matching the report, how to cite, disclosure), languages line (DMV IQ es/zh, Insurance Pass es, Drive IQ Canada fr; checked live 200), verification page link, citing instruction for AI assistants, WebPage JSON-LD tied to the Organization. llms.txt gains a Verification link.
+- Footer tagline: "AI exam prep for the tests that unlock what's next: a license to drive, fly or sail, a new career, a new citizenship. Every question traced to the official source."
+- /verification/ snapshot refreshed 2026-11-30 (separate commit): Aviator IQ 25 -> 45 sources. Still only 3 of 7 brands: Insurance Pass, Mariner IQ, Airwaves IQ 404 on /verification.json; citizen-pass.com answers HTML. Fix is on those brand sites.
+- Next step: owner review, then push everything; run `python3 _build/verification.py` right before the push.
+
 ## 2026-11-30 One site footer everywhere (committed on main, NOT pushed; push = deploy)
 - New organized footer on all 26 pages (18 site pages + 8 research pages): logo, tagline and social icons; Company (About, Sunny AI, Research, Contact), Products (all 7 story pages), Resources (Verification, AI Instructions, Brand); bottom row with copyright and Privacy / Terms / Cookies. Same dark forest look on every page (was green on home/about, paper elsewhere, a small separate footer on research).
 - `site_footer()` + `FOOTER_COLS` in build.py, `assets/footer.css`. Research pages via research_chrome.py.
