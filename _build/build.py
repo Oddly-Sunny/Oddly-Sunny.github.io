@@ -488,9 +488,9 @@ def flow_facts():
     for (slug, label), (_s, agency, _i) in zip(MESH_OUT, MESH_SRC):
         b = snap.get(slug)
         f = {"name": BY[slug]["name"], "agency": agency, "label": label}
-        if b and b.get("changesTotal") is not None:
+        if b and b.get("questionsUpdated") is not None:
             f["stats"] = [[f"{b['total']:,}", "official sources tracked"], [f"{b['counts']['weekly']:,}", "checked every week"],
-                          [f"{b['changes90']:,}", "updates in the last 90 days"]]
+                          [f"{b['questionsUpdated']:,}", "questions corrected or updated"]]
             if b.get("lastChange"):
                 f["last"] = verification.fmt_date(b["lastChange"])
             f["href"] = f"https://{b['host']}/changes/"

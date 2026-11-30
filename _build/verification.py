@@ -83,6 +83,8 @@ def normalize(slug, host, data):
             "total": len(sources), "counts": counts,
             # every logged change entry, and those dated in the 90 days before the fetch (homepage diagram hover card)
             "changesTotal": len(changes), "changes90": sum(1 for c in changes if c["date"] >= since),
+            # questions touched by corrections and new-edition updates (retired questions are not counted)
+            "questionsUpdated": sum(c.get("questions") or 0 for c in changes if c.get("kind") in ("correction", "source-update")),
             "lastChange": changes[0]["date"] if changes else None, "changes": changes[:LAST_N]}
 
 
