@@ -1,3 +1,10 @@
+## 2026-11-30 /verification/ shows all seven brands (committed, NOT pushed)
+- New "More brands" table for Insurance Pass, Mariner IQ, Airwaves IQ and Citizen Pass (they do not publish /verification.json yet): what each tracks, last checked (weekly monitor), latest update. Facts from each repo (verification_more.json `from`): IP Nov 20 Kansas law change (13 questions), Mariner Nov 13 882 NMC 2026 questions, Airwaves + Citizen Pass checked Nov 27, no change needed.
+- Latest changes: up to 3 per brand (was 10 DMV IQ entries of one fix). Intro no longer says every brand has a public changes page.
+- Diagram cards for these four link to /verification/#<slug> too.
+- FLAG for owner: the Mariner IQ weekly source monitor FAILED on 2026-11-20 and 2026-11-27 (exit 1, no output); last good run 2026-11-13, so the page shows Mariner last checked Nov 13.
+- Next: full option = each of the four sites publishes /verification.json (4 repos, 4 deploys), then remove them from verification_more.json.
+
 ## 2026-11-30 Home: Sunny section sparkle + buttons, diagram off on phones (committed, NOT pushed)
 - Sunny section ("An AI agent built for learners."): the gold sparkle pops in with the heading (spin + spring), then twinkles every ~4 s (off with reduced motion).
 - The three gold card buttons (Ask Sunny, Generate quiz, Build my plan) are now links to /contact/ with a hover lift, lighter gold, glow ring and a sparkle spin.

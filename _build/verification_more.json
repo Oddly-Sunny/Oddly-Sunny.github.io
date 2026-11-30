@@ -1,0 +1,34 @@
+{
+ "_about": "Brands that do not publish /verification.json yet, shown on /verification/ under More brands. Hand-kept: update after each weekly source monitor (Fridays, oddly-sunny-ops monitors.mjs; log ~/Library/Logs/sunny-os-monitor-weekly.log). Every fact names where it came from in 'from'. Remove a brand from here once its site serves /verification.json.",
+ "asOf": "2026-11-30",
+ "brands": [
+  {"slug": "insurance-pass", "host": "insurance-pass.com",
+   "tracks": "Insurance laws, regulations and licensing exam outlines for all 50 states and DC",
+   "lastChecked": "2026-11-27",
+   "from": "insurance-pass corpus/manifest.json (1,942 docs, 50 states + DC + federal); weekly monitor run 2026-11-27; STATUS 2026-11-20 DEPLOYED (main 636abe78b)",
+   "changes": [
+    {"date": "2026-11-20", "kind": "source-update", "source": "Kansas insurance statutes, 2026 amendments",
+     "summary": "Kansas amended its insurance law. 12 questions were updated to the new text and 1 question was added on the new assignment-of-benefits ban.",
+     "questions": 13}
+   ]},
+  {"slug": "mariner-iq", "host": "mariner-iq.com",
+   "tracks": "Coast Guard exam question pools and reference library, the Navigation Rules and federal maritime regulations",
+   "lastChecked": "2026-11-13",
+   "from": "mariner-iq reports/source-registry.md; last successful weekly monitor 2026-11-13 (11-20 and 11-27 runs failed); STATUS 2026-11-13 RELEASED (main b65d034)",
+   "changes": [
+    {"date": "2026-11-13", "kind": "added", "source": "Coast Guard 2026 exam question release",
+     "summary": "882 new official questions added from the Coast Guard's 2026 question release.",
+     "questions": 882}
+   ]},
+  {"slug": "airwaves-iq", "host": "airwaves-iq.com",
+   "tracks": "The official amateur radio question pools (Technician, General, Extra), the FCC commercial exam pools and the FCC radio rules",
+   "lastChecked": "2026-11-27",
+   "from": "airwaves-iq reports/source-registry.md; weekly question pool monitor 2026-11-27 ok, 0 changed",
+   "changes": []},
+  {"slug": "citizen-pass", "host": "citizen-pass.com",
+   "tracks": "Official citizenship tests and study guides for the US, Canada, Australia and the UK, and the office-holders learners are asked to name",
+   "lastChecked": "2026-11-27",
+   "from": "citizen-pass-website data/editions-baseline.json and scripts/check-officials.ts; weekly editions and officeholders checks 2026-11-27 (1 page flagged, facts unchanged)",
+   "changes": []}
+ ]
+}

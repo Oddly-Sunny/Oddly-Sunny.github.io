@@ -291,7 +291,7 @@ def head_html(title, desc, path, og_img, ld=None, robots=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {ld_tag}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=227">
+<link rel="stylesheet" href="/assets/site.css?v=229">
 <link rel="stylesheet" href="/assets/footer.css?v={FOOTER_V}">
 </head>
 """
@@ -478,10 +478,16 @@ FLOW_RESEARCH = {   # after "In our study, the AI models behind ChatGPT, Gemini 
 def flow_facts():
     import verification
     snap = {b["slug"]: b for b in (verification.load_snapshot() or {}).get("brands", [])}
+    more = {m["slug"]: m for m in verification.load_more()}
     out = []
     for (slug, label), (_s, agency, _i) in zip(MESH_OUT, MESH_SRC):
         f = {"name": BY[slug]["name"], "agency": agency, "label": label, "ai": FLOW_RESEARCH[slug]}
         b = snap.get(slug)
+        m = more.get(slug)
+        if m:   # brands listed under More brands on /verification/ (no public change log yet)
+            if m["changes"]:
+                f["last"] = verification.fmt_date(m["changes"][0]["date"])
+            f["href"] = f"/verification/#{slug}"
         if b:   # brands with a public change log: show its date and link, no counts
             if b.get("lastChange"):
                 f["last"] = verification.fmt_date(b["lastChange"])

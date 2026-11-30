@@ -107,10 +107,26 @@ def fmt_date(d):
     except (ValueError, TypeError): return B.esc(str(d or ""))
 
 
+MORE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "verification_more.json")
+PER_BRAND = 3   # latest-changes list: at most this many entries per brand, so the list shows the whole portfolio
+
+
+def load_more():
+    """Brands without a public /verification.json yet (hand-kept file, see its _about)."""
+    if not os.path.exists(MORE_FILE): return []
+    with open(MORE_FILE, encoding="utf-8") as f: more = json.load(f)["brands"]
+    for m in more:
+        m["name"] = B.BY[m["slug"]]["name"]
+        for i, c in enumerate(m["changes"]):
+            c.setdefault("order", i); c["href"] = f"https://{m['host']}/"; c["site"] = True
+    return more
+
+
 def page_html(snap):
     esc = B.esc
     brands = snap["brands"]
-    order = {b["slug"]: i for i, b in enumerate(brands)}
+    more = [m for m in load_more() if m["slug"] not in {b["slug"] for b in brands}]
+    order = {b["slug"]: i for i, b in enumerate(brands + more)}
     rows = "".join(
         f'<tr id="{b["slug"]}"><th scope="row"><a href="https://{b["host"]}/changes/">{esc(b["name"])}</a><span>{esc(b["host"])}</span></th>'
         f'<td>{b["total"]:,}</td><td>{b["counts"]["weekly"]:,}</td><td>{b["counts"]["manual"]:,}</td><td>{b["counts"]["blind"]:,}</td>'
@@ -118,8 +134,20 @@ def page_html(snap):
     tot = lambda k: sum(b["counts"][k] for b in brands)
     total_row = (f'<tr class="vh-tot"><th scope="row">All brands</th><td>{sum(b["total"] for b in brands):,}</td>'
                  f'<td>{tot("weekly"):,}</td><td>{tot("manual"):,}</td><td>{tot("blind"):,}</td><td></td></tr>') if len(brands) > 1 else ""
-    merged = sorted(((c, b) for b in brands for c in b["changes"]),
+    merged = sorted(((c, b) for b in brands + more for c in b["changes"][:PER_BRAND]),
                     key=lambda cb: (cb[0]["date"], -order[cb[1]["slug"]], -cb[0]["order"]), reverse=True)[:LAST_N]
+    more_rows = "".join(
+        f'<tr id="{m["slug"]}"><th scope="row"><a href="https://{m["host"]}/">{esc(m["name"])}</a><span>{esc(m["host"])}</span></th>'
+        f'<td class="vh-tw-txt">{esc(m["tracks"])}</td><td>{fmt_date(m["lastChecked"])}</td>'
+        f'<td class="vh-tw-txt">{(fmt_date(m["changes"][0]["date"]) + ": " + esc(m["changes"][0]["summary"])) if m["changes"] else "No change needed"}</td></tr>'
+        for m in more)
+    more_block = f"""
+    <h3 class="vh-h3">More brands</h3>
+    <p class="sn-sub">These brands are watched by the same weekly checks. Their own public change logs are not published yet, so here is what each one tracks and its latest update.</p>
+    <div class="vh-tw"><table class="vh-table vh-more">
+      <thead><tr><th scope="col">Brand</th><th scope="col">What we track</th><th scope="col">Last checked</th><th scope="col">Latest update</th></tr></thead>
+      <tbody>{more_rows}</tbody>
+    </table></div>""" if more else ""
     def qn(n):
         if n is None: return ""
         return f'<span>{n:,} question{"s" if n != 1 else ""}</span>'
@@ -127,13 +155,14 @@ def page_html(snap):
         f'<li class="vh-ch"><div class="vh-meta"><time datetime="{esc(c["date"])}">{fmt_date(c["date"])}</time>'
         f'<span class="vh-brand">{esc(b["name"])}</span><span class="vh-kind">{esc(KIND.get(c["kind"], (c["kind"] or "Change").capitalize()))}</span>{qn(c["questions"])}</div>'
         f'<p class="vh-src">{esc(c["source"])}</p><p class="vh-sum">{esc(c["summary"])}</p>'
-        f'<a class="vh-link" href="{esc(c["href"])}">See it on {esc(b["host"])}/changes{B.ARROW_R}</a></li>' for c, b in merged)
+        + (f'<a class="vh-link" href="{esc(c["href"])}">Visit {esc(b["host"])}{B.ARROW_R}</a></li>' if c.get("site") else
+           f'<a class="vh-link" href="{esc(c["href"])}">See it on {esc(b["host"])}/changes{B.ARROW_R}</a></li>') for c, b in merged)
     body = f"""
 <section class="story sn vh" data-scheme="paper">
   <header class="s-head sn-head">
     <div class="s-label">Verification</div>
     <h1 class="s-title">Every question, checked against its source.</h1>
-    <p class="s-dek">Our brands check every question against the official handbook, manual or rule it comes from, and log each change they make on a public changes page.</p>
+    <p class="s-dek">Our brands check every question against the official handbook, manual or rule it comes from, and keep watching those sources for new editions.</p>
   </header>
 
   <div class="sn-wrap">
@@ -147,14 +176,14 @@ def page_html(snap):
       <li><strong>Checked by hand:</strong> a person checks the source. There is no automated check for it yet.</li>
       <li><strong>Out of reach, checked by hand:</strong> the source site blocks automated checks or cannot be read by one, so a person checks it by hand.</li>
     </ul>
-    <p class="sn-sub">Other Oddly Sunny brands are added here when their sites start publishing a change log.</p>
+{more_block}
   </div>
 
   <div class="sn-wrap">
     <h2 class="sn-h2">Latest changes</h2>
-    <p class="sn-sub">The {len(merged)} most recent entries across the portfolio. Corrections to answer keys are published like any other change.</p>
+    <p class="sn-sub">The most recent updates across the portfolio, up to {PER_BRAND} per brand. Corrections to answer keys are published like any other change.</p>
     <ol class="vh-list">{items}</ol>
-    <p class="sn-sub">Built from each brand's public verification file on {fmt_date(snap["fetchedAt"])}.</p>
+    <p class="sn-sub">Built from each brand's public verification file on {fmt_date(snap["fetchedAt"])}, and for the brands under More brands, from their own records.</p>
   </div>
 </section>
 """
