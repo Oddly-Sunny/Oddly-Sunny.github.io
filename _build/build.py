@@ -291,7 +291,7 @@ def head_html(title, desc, path, og_img, ld=None, robots=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {ld_tag}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=221">
+<link rel="stylesheet" href="/assets/site.css?v=222">
 <link rel="stylesheet" href="/assets/footer.css?v={FOOTER_V}">
 </head>
 """
@@ -403,7 +403,7 @@ def site_footer():
 
 def footer(scheme=None):
     # scheme is ignored: one footer, same look on every page
-    return site_footer() + """<script src="/assets/site.js?v=78"></script>
+    return site_footer() + """<script src="/assets/site.js?v=79"></script>
 </body>
 </html>
 """
@@ -470,13 +470,14 @@ FLOW_NOTES = {
 # worded as in the report. Drive IQ Canada has no edition of its own (the driving edition is US states), so it uses
 # the main report's state-or-provincial-rules figure; Citizen Pass uses the main report's time-sensitive-facts figure.
 R = "/research/"
-FLOW_RESEARCH = {   # plain-English line after "In our study, six leading AI models missed <figure>"
-    "aviator-iq": ("10.9%", "of FAA sample questions without answer choices to pick from (3.7% with multiple choice).", R + "when-ai-fails-at-pilot-exam-prep/", "Pilot edition"),
-    "mariner-iq": ("20.4%", "of official Coast Guard questions without answer choices to pick from (8.6% with multiple choice).", R + "when-ai-fails-at-coast-guard-exam-prep/", "Coast Guard edition"),
-    "dmv-iq": ("17.1%", "of official DMV test questions without answer choices to pick from (4.6% with multiple choice).", R + "when-ai-fails-at-driving-exam-prep/", "Driving edition"),
-    "insurance-pass": ("28.3%", "of insurance questions without answer choices to pick from (11.0% with multiple choice).", R + "when-ai-fails-at-insurance-exam-prep/", "Insurance edition"),
+FLOW_RESEARCH = {   # after "In our study, six leading AI models missed <figure>"; every figure is from open answers (no choices),
+                    # which the card's label says: "Why it matters / Without multiple choice"
+    "aviator-iq": ("10.9%", "of FAA sample questions.", R + "when-ai-fails-at-pilot-exam-prep/", "Pilot edition"),
+    "mariner-iq": ("20.4%", "of official Coast Guard questions.", R + "when-ai-fails-at-coast-guard-exam-prep/", "Coast Guard edition"),
+    "dmv-iq": ("17.1%", "of official DMV test questions.", R + "when-ai-fails-at-driving-exam-prep/", "Driving edition"),
+    "insurance-pass": ("28.3%", "of insurance questions.", R + "when-ai-fails-at-insurance-exam-prep/", "Insurance edition"),
     "drive-iq-canada": ("45.1%", "of questions about state and provincial rules.", R + "when-ai-fails-at-exam-prep/", "Full report"),
-    "airwaves-iq": ("15.3%", "of official ham radio exam questions without answer choices to pick from (2.2% with multiple choice).", R + "when-ai-fails-at-ham-radio-exam-prep/", "Ham radio edition"),
+    "airwaves-iq": ("15.3%", "of official ham radio exam questions.", R + "when-ai-fails-at-ham-radio-exam-prep/", "Ham radio edition"),
     "citizen-pass": ("50.0%", "of questions about facts that change, like fees and who holds office.", R + "when-ai-fails-at-exam-prep/", "Full report"),
 }
 
