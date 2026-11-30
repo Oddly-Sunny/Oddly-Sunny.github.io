@@ -11,7 +11,7 @@ Only brands whose site serves a JSON file with a sources list are included. Noth
 counts come from sources[].monitor, changes from changes[]. Wording rule: "manual" and "blind"
 sources are "checked by hand"; only "weekly" sources are called monitored weekly.
 """
-import os, sys, json, datetime, urllib.request
+import os, re, sys, json, datetime, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -46,6 +46,11 @@ def fetch(host):
     if not isinstance(data.get("sources"), list):
         return None, "JSON has no sources list"
     return data, None
+
+
+def plain(title):
+    """Owner rule: no legal citations in copy. A regulation-style title (\"46 CFR Subchapter T\", \"14 CFR Part 61\") reads as Federal rules."""
+    return "Federal rules" if title and re.search(r"\b\d+\s*CFR\b|\bC\.F\.R\.", title) else title
 
 
 def source_title(c, by_id, by_slot):
@@ -89,7 +94,7 @@ def normalize(slug, host, data, changes_page=True):
         else:   # no /changes/ page: link the change's own page on the brand site, else its home page
             rel = c.get("href") if isinstance(c.get("href"), str) and c["href"].startswith("/") else "/"
             href, site = f"https://{host}{rel}", True
-        changes.append({"date": c["date"], "order": i, "source": source_title(c, by_id, by_slot),
+        changes.append({"date": c["date"], "order": i, "source": plain(source_title(c, by_id, by_slot)),
                         "kind": c.get("kind"), "summary": c["summary"], "questions": c.get("questions"),
                         "href": href, "site": site})
     changes.sort(key=lambda x: (x["date"], -x["order"]), reverse=True)
