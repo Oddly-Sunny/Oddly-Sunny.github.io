@@ -48,9 +48,27 @@ def fetch(host):
     return data, None
 
 
-def plain(title):
-    """Owner rule: no legal citations in copy. A regulation-style title (\"46 CFR Subchapter T\", \"14 CFR Part 61\") reads as Federal rules."""
-    return "Federal rules" if title and re.search(r"\b\d+\s*CFR\b|\bC\.F\.R\.", title) else title
+STATES = {"Alabama":"Ala.","Alaska":"Alaska","Arizona":"Ariz.","Arkansas":"Ark.","California":"Cal.","Colorado":"Colo.","Connecticut":"Conn.",
+          "Delaware":"Del.","District of Columbia":"D.C.","Florida":"Fla.","Georgia":"Ga.","Hawaii":"Haw.","Idaho":"Idaho","Illinois":"Ill.",
+          "Indiana":"Ind.","Iowa":"Iowa","Kansas":"Kan.","Kentucky":"Ky.","Louisiana":"La.","Maine":"Me.","Maryland":"Md.","Massachusetts":"Mass.",
+          "Michigan":"Mich.","Minnesota":"Minn.","Mississippi":"Miss.","Missouri":"Mo.","Montana":"Mont.","Nebraska":"Neb.","Nevada":"Nev.",
+          "New Hampshire":"N.H.","New Jersey":"N.J.","New Mexico":"N.M.","New York":"N.Y.","North Carolina":"N.C.","North Dakota":"N.D.",
+          "Ohio":"Ohio","Oklahoma":"Okla.","Oregon":"Or.","Pennsylvania":"Pa.","Rhode Island":"R.I.","South Carolina":"S.C.","South Dakota":"S.D.",
+          "Tennessee":"Tenn.","Texas":"Tex.","Utah":"Utah","Vermont":"Vt.","Virginia":"Va.","Washington":"Wash.","West Virginia":"W. Va.",
+          "Wisconsin":"Wis.","Wyoming":"Wyo."}
+LEGAL = re.compile(r"\b\d+\s*CFR\b|C\.F\.R\.|\bU\.?S\.?C\b|\bStat(s|utes)?\b|\bAnn\.|\bCode\b|\bRev\.|§|\bs\.\s*\d|\bTitle\s+\d|\bChapter\s+\d|\bAdmin(istrative)?\b|\bWAC\b|\bNRS\b|\bK\.S\.A\.")
+
+
+def plain(title, agency=""):
+    """Owner rule: no legal citations in copy. A statute or regulation title reads as "<State> law" or "Federal rules";
+    anything else (a manual, a question pool, an outline) is shown as written."""
+    if not title or not LEGAL.search(title): return title
+    if re.search(r"\bCFR\b|C\.F\.R\.|\bU\.?S\.?C\b", title): return "Federal rules"
+    for name in sorted(STATES, key=len, reverse=True):   # "West Virginia" before "Virginia"
+        abbr = STATES[name]
+        if re.search(r"\b" + re.escape(name) + r"\b", title + " " + (agency or "")) or title.startswith(abbr + " "):
+            return f"{name} law"
+    return "State law"
 
 
 def source_title(c, by_id, by_slot):
@@ -94,7 +112,7 @@ def normalize(slug, host, data, changes_page=True):
         else:   # no /changes/ page: link the change's own page on the brand site, else its home page
             rel = c.get("href") if isinstance(c.get("href"), str) and c["href"].startswith("/") else "/"
             href, site = f"https://{host}{rel}", True
-        changes.append({"date": c["date"], "order": i, "source": plain(source_title(c, by_id, by_slot)),
+        changes.append({"date": c["date"], "order": i, "source": plain(source_title(c, by_id, by_slot), (by_id.get(c.get("source")) or {}).get("agency", "")),
                         "kind": c.get("kind"), "summary": c["summary"], "questions": c.get("questions"),
                         "href": href, "site": site})
     changes.sort(key=lambda x: (x["date"], -x["order"]), reverse=True)
