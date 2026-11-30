@@ -293,23 +293,235 @@
      "site": false
     }
    ]
+  },
+  {
+   "slug": "insurance-pass",
+   "name": "Insurance Pass",
+   "host": "insurance-pass.com",
+   "updatedAt": "2026-11-30",
+   "changesPage": false,
+   "total": 845,
+   "counts": {
+    "weekly": 722,
+    "manual": 1,
+    "blind": 122
+   },
+   "changesTotal": 12,
+   "changes90": 12,
+   "questionsUpdated": 37,
+   "lastChange": "2026-11-20",
+   "changesOnLastDay": 4,
+   "questionsOnLastDay": 24,
+   "changes": [
+    {
+     "date": "2026-11-20",
+     "order": 0,
+     "source": "Kansas law",
+     "kind": "source-update",
+     "summary": "Updated the quoted law on 3 Kansas questions after Kansas amended its unfair trade practices law. No answers changed.",
+     "questions": 3,
+     "href": "https://insurance-pass.com/kansas-life-health-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-11-20",
+     "order": 1,
+     "source": "Kansas law",
+     "kind": "source-update",
+     "summary": "Updated 8 Kansas questions to the amended agent licensing law, including the new 14 calendar day deadline to answer a complaint inquiry.",
+     "questions": 8,
+     "href": "https://insurance-pass.com/kansas-property-casualty-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-11-20",
+     "order": 2,
+     "source": "Kansas law",
+     "kind": "added",
+     "summary": "Added a question on the new Kansas ban on signing home insurance claim benefits over to a contractor.",
+     "questions": 1,
+     "href": "https://insurance-pass.com/kansas-property-casualty-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-11-20",
+     "order": 3,
+     "source": "Nevada Insurance Content Outlines",
+     "kind": "source-update",
+     "summary": "Moved 12 Nevada questions to the exam outline that took effect November 14, 2026. No wording or answers changed.",
+     "questions": 12,
+     "href": "https://insurance-pass.com/nevada-property-casualty-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-11-13",
+     "order": 4,
+     "source": "Alaska law",
+     "kind": "correction",
+     "summary": "Corrected an Alaska health policy explanation: notice that a policy will not be renewed must go out at least 45 days before the premium is due, not 30.",
+     "questions": 1,
+     "href": "https://insurance-pass.com/alaska-life-health-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-11-13",
+     "order": 5,
+     "source": "Alaska law",
+     "kind": "correction",
+     "summary": "Rewrote an Alaska group life question to match the current law on when the director must approve a group.",
+     "questions": 1,
+     "href": "https://insurance-pass.com/alaska-life-health-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-11-13",
+     "order": 6,
+     "source": "Alaska law",
+     "kind": "correction",
+     "summary": "Updated 4 Alaska licensing questions to quote the current law. No answers changed.",
+     "questions": 4,
+     "href": "https://insurance-pass.com/alaska-life-health-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-11-13",
+     "order": 7,
+     "source": "Alaska law",
+     "kind": "retired",
+     "summary": "Removed an Alaska question on keeping a place of business open to the public; that section is no longer in Alaska law.",
+     "questions": 1,
+     "href": "https://insurance-pass.com/alaska-life-health-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-11-13",
+     "order": 8,
+     "source": "Minnesota law",
+     "kind": "added",
+     "summary": "Added a Minnesota question on untrue or misleading insurance advertising, including online ads.",
+     "questions": 1,
+     "href": "https://insurance-pass.com/minnesota-life-health-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-11-13",
+     "order": 9,
+     "source": "Minnesota law",
+     "kind": "source-update",
+     "summary": "Updated a Minnesota advertising question: the law now names email, online ads and electronic posts. The answer did not change.",
+     "questions": 1,
+     "href": "https://insurance-pass.com/minnesota-life-health-insurance-practice-test/",
+     "site": true
+    }
+   ]
+  },
+  {
+   "slug": "mariner-iq",
+   "name": "Mariner IQ",
+   "host": "mariner-iq.com",
+   "updatedAt": "2026-11-30",
+   "changesPage": false,
+   "total": 429,
+   "counts": {
+    "weekly": 153,
+    "manual": 276,
+    "blind": 0
+   },
+   "changesTotal": 8,
+   "changes90": 8,
+   "questionsUpdated": 24,
+   "lastChange": "2026-11-30",
+   "changesOnLastDay": 4,
+   "questionsOnLastDay": 0,
+   "changes": [
+    {
+     "date": "2026-11-30",
+     "order": 0,
+     "source": "Federal rules",
+     "kind": "source-update",
+     "summary": "Checked the federal rule change on passenger ship training that took effect on October 26, 2026. No question relied on the changed text.",
+     "questions": 0,
+     "href": "https://mariner-iq.com/exams/",
+     "site": true
+    },
+    {
+     "date": "2026-11-30",
+     "order": 1,
+     "source": "Federal rules",
+     "kind": "source-update",
+     "summary": "Checked the same October 26, 2026 rule change for ratings. No question relied on the changed text.",
+     "questions": 0,
+     "href": "https://mariner-iq.com/exams/",
+     "site": true
+    },
+    {
+     "date": "2026-11-30",
+     "order": 2,
+     "source": "Federal rules",
+     "kind": "source-update",
+     "summary": "Checked the January 2025 federal rule change on certificates of discharge. Our questions already follow the current rule.",
+     "questions": 0,
+     "href": "https://mariner-iq.com/exams/",
+     "site": true
+    },
+    {
+     "date": "2026-11-30",
+     "order": 3,
+     "source": "Deck Reference Library",
+     "kind": "source-update",
+     "summary": "The Coast Guard posted an October 2026 edition of its exam reference book list. We checked it; no question depends on it.",
+     "questions": 0,
+     "href": "https://mariner-iq.com/exams/",
+     "site": true
+    },
+    {
+     "date": "2026-11-13",
+     "order": 4,
+     "source": "Question pools for 21 exams",
+     "kind": "added",
+     "summary": "Added 882 official questions from the Coast Guard's August 2026 sample exams, word for word with the official answer keys, after a blind check of each.",
+     "questions": 882,
+     "href": "https://mariner-iq.com/exams/",
+     "site": true
+    },
+    {
+     "date": "2026-11-13",
+     "order": 5,
+     "source": "Federal rules",
+     "kind": "correction",
+     "summary": "Fixed the source label on 24 small passenger vessel questions: it named the wrong part of the federal maritime rules. The quoted rule text and the answers did not change.",
+     "questions": 24,
+     "href": "https://mariner-iq.com/exams/",
+     "site": true
+    },
+    {
+     "date": "2026-10-31",
+     "order": 6,
+     "source": "Question pools for 7 exams",
+     "kind": "retired",
+     "summary": "Removed 4 questions that asked the same fact as another question in the same exam, after each pair was read in full.",
+     "questions": 4,
+     "href": "https://mariner-iq.com/exams/",
+     "site": true
+    },
+    {
+     "date": "2026-10-27",
+     "order": 7,
+     "source": "Question pools for 11 exams",
+     "kind": "retired",
+     "summary": "Removed 111 duplicate copies of questions that were filed twice within the same exam. No question left the bank.",
+     "questions": 111,
+     "href": "https://mariner-iq.com/exams/",
+     "site": true
+    }
+   ]
   }
  ],
  "excluded": [
   {
-   "name": "Insurance Pass",
-   "host": "insurance-pass.com",
-   "reason": "not served (404)"
-  },
-  {
    "name": "Citizen Pass",
    "host": "citizen-pass.com",
    "reason": "not served (answers text/html, not JSON)"
-  },
-  {
-   "name": "Mariner IQ",
-   "host": "mariner-iq.com",
-   "reason": "not served (404)"
   },
   {
    "name": "Airwaves IQ",

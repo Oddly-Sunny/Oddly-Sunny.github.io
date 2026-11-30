@@ -3,38 +3,6 @@
  "asOf": "2026-11-30",
  "brands": [
   {
-   "slug": "insurance-pass",
-   "host": "insurance-pass.com",
-   "tracks": "Insurance laws, regulations and licensing exam outlines for all 50 states and DC",
-   "lastChecked": "2026-11-27",
-   "from": "insurance-pass corpus/manifest.json (1,942 docs, 50 states + DC + federal); weekly monitor run 2026-11-27; STATUS 2026-11-20 DEPLOYED (main 636abe78b)",
-   "changes": [
-    {
-     "date": "2026-11-20",
-     "kind": "source-update",
-     "source": "Kansas insurance statutes, 2026 amendments",
-     "summary": "Kansas amended its insurance law. 12 questions were updated to the new text and 1 question was added on the new assignment-of-benefits ban.",
-     "questions": 13
-    }
-   ]
-  },
-  {
-   "slug": "mariner-iq",
-   "host": "mariner-iq.com",
-   "tracks": "Coast Guard exam question pools and reference library, the Navigation Rules and federal maritime regulations",
-   "lastChecked": "2026-11-30",
-   "from": "mariner-iq reports/source-registry.md; monitor run by hand 2026-11-30 (354 sources checked, 6 changes flagged for review; 11-20 and 11-27 scheduled runs failed on a pipe bug fixed in oddly-sunny-ops 1f50da7); STATUS 2026-11-13 RELEASED (main b65d034)",
-   "changes": [
-    {
-     "date": "2026-11-13",
-     "kind": "added",
-     "source": "Coast Guard 2026 exam question release",
-     "summary": "882 new official questions added from the Coast Guard's 2026 question release.",
-     "questions": 882
-    }
-   ]
-  },
-  {
    "slug": "airwaves-iq",
    "host": "airwaves-iq.com",
    "tracks": "The official amateur radio question pools (Technician, General, Extra), the FCC commercial exam pools and the FCC radio rules",
@@ -66,6 +34,16 @@
    "tracks": "FAA handbooks, testing standards and federal aviation regulations",
    "lastChecked": "2026-11-27",
    "from": "aviator-iq.com/verification.json sources (14 CFR parts, handbooks); weekly monitor 2026-11-27 ran (4 amendments flagged for review)"
+  },
+  "insurance-pass": {
+   "tracks": "Insurance laws, regulations and licensing exam outlines for all 50 states and DC",
+   "lastChecked": "2026-11-27",
+   "from": "insurance-pass.com/verification.json (live 2026-11-30, revision 00147-9k6); weekly corpus monitor 2026-11-27"
+  },
+  "mariner-iq": {
+   "tracks": "Coast Guard exam question pools and reference library, the Navigation Rules and federal maritime regulations",
+   "lastChecked": "2026-11-30",
+   "from": "mariner-iq.com/verification.json (live 2026-11-30, revision 00097-r5k); monitor run and baseline 2026-11-30, 0 changes"
   }
  }
 }
