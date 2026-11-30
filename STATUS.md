@@ -1,6 +1,7 @@
 ## 2026-11-30 Home: Sunny section sparkle + buttons, diagram off on phones (committed, NOT pushed)
 - Sunny section ("An AI agent built for learners."): the gold sparkle pops in with the heading (spin + spring), then twinkles every ~4 s (off with reduced motion).
 - The three gold card buttons (Ask Sunny, Generate quiz, Build my plan) are now links to /contact/ with a hover lift, lighter gold, glow ring and a sparkle spin.
+- Engine diagram card "Change log" now goes to our /verification/#<slug> (brand rows have ids; the row you land on is tinted), same tab, not the brand site. CSS ?v=227, JS ?v=85.
 - Engine diagram: industry hover cards are desktop/tablet only; at <=700px the list reads on its own (no card, no underline on the + names). CSS ?v=226, JS ?v=82.
 
 ## 2026-11-30 Research: Aviator IQ exam count fixed (committed, NOT pushed)

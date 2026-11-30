@@ -112,7 +112,7 @@ def page_html(snap):
     brands = snap["brands"]
     order = {b["slug"]: i for i, b in enumerate(brands)}
     rows = "".join(
-        f'<tr><th scope="row"><a href="https://{b["host"]}/changes/">{esc(b["name"])}</a><span>{esc(b["host"])}</span></th>'
+        f'<tr id="{b["slug"]}"><th scope="row"><a href="https://{b["host"]}/changes/">{esc(b["name"])}</a><span>{esc(b["host"])}</span></th>'
         f'<td>{b["total"]:,}</td><td>{b["counts"]["weekly"]:,}</td><td>{b["counts"]["manual"]:,}</td><td>{b["counts"]["blind"]:,}</td>'
         f'<td>{fmt_date(b["updatedAt"])}</td></tr>' for b in brands)
     tot = lambda k: sum(b["counts"][k] for b in brands)

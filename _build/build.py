@@ -291,7 +291,7 @@ def head_html(title, desc, path, og_img, ld=None, robots=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {ld_tag}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=226">
+<link rel="stylesheet" href="/assets/site.css?v=227">
 <link rel="stylesheet" href="/assets/footer.css?v={FOOTER_V}">
 </head>
 """
@@ -403,7 +403,7 @@ def site_footer():
 
 def footer(scheme=None):
     # scheme is ignored: one footer, same look on every page
-    return site_footer() + """<script src="/assets/site.js?v=82"></script>
+    return site_footer() + """<script src="/assets/site.js?v=85"></script>
 </body>
 </html>
 """
@@ -485,7 +485,7 @@ def flow_facts():
         if b:   # brands with a public change log: show its date and link, no counts
             if b.get("lastChange"):
                 f["last"] = verification.fmt_date(b["lastChange"])
-            f["href"] = f"https://{b['host']}/changes/"
+            f["href"] = f"/verification/#{slug}"   # our own page (anchored to the brand's row), not the brand site
         out.append(f)
     return out
 

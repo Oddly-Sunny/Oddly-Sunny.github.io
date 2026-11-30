@@ -2161,3 +2161,6 @@ a.ai-btn{text-decoration:none;cursor:pointer}
 .ai-card.visible a.ai-btn:hover svg{animation:aiBtnSpin .6s cubic-bezier(.34,1.56,.64,1)}
 .ai-card.visible a.ai-btn:active{transform:translateY(0) scale(.97)}
 @keyframes aiBtnSpin{from{transform:rotate(-90deg) scale(.6)}to{transform:none}}
+/* /verification/: the brand row a link points to (#dmv-iq etc.) */
+.vh-table tr[id]{scroll-margin-top:140px}
+.vh-table tr:target>*{background:rgba(212,166,60,.14)}
