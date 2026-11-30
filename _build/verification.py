@@ -85,7 +85,10 @@ def normalize(slug, host, data):
             "changesTotal": len(changes), "changes90": sum(1 for c in changes if c["date"] >= since),
             # questions touched by corrections and new-edition updates (retired questions are not counted)
             "questionsUpdated": sum(c.get("questions") or 0 for c in changes if c.get("kind") in ("correction", "source-update")),
-            "lastChange": changes[0]["date"] if changes else None, "changes": changes[:LAST_N]}
+            "lastChange": changes[0]["date"] if changes else None,
+            "changesOnLastDay": sum(1 for c in changes if changes and c["date"] == changes[0]["date"]),
+            "questionsOnLastDay": sum(c.get("questions") or 0 for c in changes if changes and c["date"] == changes[0]["date"]),
+            "changes": changes[:LAST_N]}
 
 
 def fetch_all():
@@ -111,6 +114,12 @@ MORE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "verificati
 PER_BRAND = 3   # latest-changes list: at most this many entries per brand, so the list shows the whole portfolio
 
 
+def load_published_notes():
+    """What-we-track line + last-checked date for brands that publish /verification.json (hand-kept)."""
+    if not os.path.exists(MORE_FILE): return {}
+    with open(MORE_FILE, encoding="utf-8") as f: return json.load(f).get("published", {})
+
+
 def load_more():
     """Brands without a public /verification.json yet (hand-kept file, see its _about)."""
     if not os.path.exists(MORE_FILE): return []
@@ -127,27 +136,25 @@ def page_html(snap):
     brands = snap["brands"]
     more = [m for m in load_more() if m["slug"] not in {b["slug"] for b in brands}]
     order = {b["slug"]: i for i, b in enumerate(brands + more)}
-    rows = "".join(
-        f'<tr id="{b["slug"]}"><th scope="row"><a href="https://{b["host"]}/changes/">{esc(b["name"])}</a><span>{esc(b["host"])}</span></th>'
-        f'<td>{b["total"]:,}</td><td>{b["counts"]["weekly"]:,}</td><td>{b["counts"]["manual"]:,}</td><td>{b["counts"]["blind"]:,}</td>'
-        f'<td>{fmt_date(b["updatedAt"])}</td></tr>' for b in brands)
-    tot = lambda k: sum(b["counts"][k] for b in brands)
-    total_row = (f'<tr class="vh-tot"><th scope="row">All brands</th><td>{sum(b["total"] for b in brands):,}</td>'
-                 f'<td>{tot("weekly"):,}</td><td>{tot("manual"):,}</td><td>{tot("blind"):,}</td><td></td></tr>') if len(brands) > 1 else ""
+    notes = load_published_notes()
     merged = sorted(((c, b) for b in brands + more for c in b["changes"][:PER_BRAND]),
                     key=lambda cb: (cb[0]["date"], -order[cb[1]["slug"]], -cb[0]["order"]), reverse=True)[:LAST_N]
-    more_rows = "".join(
-        f'<tr id="{m["slug"]}"><th scope="row"><a href="https://{m["host"]}/">{esc(m["name"])}</a><span>{esc(m["host"])}</span></th>'
-        f'<td class="vh-tw-txt">{esc(m["tracks"])}</td><td>{fmt_date(m["lastChecked"])}</td>'
-        f'<td class="vh-tw-txt">{(fmt_date(m["changes"][0]["date"]) + ": " + esc(m["changes"][0]["summary"])) if m["changes"] else "No change needed"}</td></tr>'
-        for m in more)
-    more_block = f"""
-    <h3 class="vh-h3">More brands</h3>
-    <p class="sn-sub">These brands are watched by the same weekly checks. Their own public change logs are not published yet, so here is what each one tracks and its latest update.</p>
-    <div class="vh-tw"><table class="vh-table vh-more">
-      <thead><tr><th scope="col">Brand</th><th scope="col">What we track</th><th scope="col">Last checked</th><th scope="col">Latest update</th></tr></thead>
-      <tbody>{more_rows}</tbody>
-    </table></div>""" if more else ""
+    def latest(b):
+        """'Nov 27, 2026: 40 updates covering 56 questions. Latest: ...' from the brand's newest day of changes."""
+        ch = b["changes"]
+        if not ch: return "No change needed"
+        day = [c for c in ch if c["date"] == ch[0]["date"]]
+        n_all = b.get("changesOnLastDay", len(day)); q = b.get("questionsOnLastDay", sum(c.get("questions") or 0 for c in day))
+        if n_all > 1:
+            return f'{fmt_date(ch[0]["date"])}: {n_all} updates covering {q:,} questions. Latest: {esc(ch[0]["summary"])}'
+        return f'{fmt_date(ch[0]["date"])}: {esc(ch[0]["summary"])}'
+    all_rows = [(b["slug"], b["name"], b["host"], notes.get(b["slug"], {}).get("tracks", ""), notes.get(b["slug"], {}).get("lastChecked") or b["updatedAt"], latest(b), f"https://{b['host']}/changes/") for b in brands]
+    all_rows += [(m["slug"], m["name"], m["host"], m["tracks"], m["lastChecked"], latest(m), f"https://{m['host']}/") for m in more]
+    all_rows.sort(key=lambda r: B.PRODUCTS.index(B.BY[r[0]]))
+    brand_rows = "".join(
+        f'<tr id="{slug}"><th scope="row"><a href="{href}">{esc(name)}</a><span>{esc(host)}</span></th>'
+        f'<td class="vh-tw-txt">{esc(tracks)}</td><td>{fmt_date(checked)}</td><td class="vh-tw-txt">{upd}</td></tr>'
+        for slug, name, host, tracks, checked, upd, href in all_rows)
     def qn(n):
         if n is None: return ""
         return f'<span>{n:,} question{"s" if n != 1 else ""}</span>'
@@ -167,16 +174,12 @@ def page_html(snap):
 
   <div class="sn-wrap">
     <h2 class="sn-h2">Sources by brand</h2>
-    <div class="vh-tw"><table class="vh-table">
-      <thead><tr><th scope="col">Brand</th><th scope="col">Official sources</th><th scope="col">Monitored weekly</th><th scope="col">Checked by hand</th><th scope="col">Out of reach, checked by hand</th><th scope="col">Last updated</th></tr></thead>
-      <tbody>{rows}{total_row}</tbody>
+    <p class="sn-sub">A weekly check watches each brand's official sources, and a person reviews every change it finds. Here is what each brand tracks and its latest update.</p>
+    <div class="vh-tw"><table class="vh-table vh-more">
+      <thead><tr><th scope="col">Brand</th><th scope="col">What we track</th><th scope="col">Last checked</th><th scope="col">Latest update</th></tr></thead>
+      <tbody>{brand_rows}</tbody>
     </table></div>
-    <ul class="ai-ul vh-key">
-      <li><strong>Monitored weekly:</strong> an automated check compares the official source with the version we verified, and a person reviews any change it finds.</li>
-      <li><strong>Checked by hand:</strong> a person checks the source. There is no automated check for it yet.</li>
-      <li><strong>Out of reach, checked by hand:</strong> the source site blocks automated checks or cannot be read by one, so a person checks it by hand.</li>
-    </ul>
-{more_block}
+
   </div>
 
   <div class="sn-wrap">
