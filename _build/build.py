@@ -458,11 +458,14 @@ HUB_STEPS = ["Unify sources", "Cross-reference rules", "Verify every answer", "W
 MESH_OUT = [("aviator-iq","Aviation"),("mariner-iq","Maritime"),("dmv-iq","Driving"),("insurance-pass","Insurance"),
             ("drive-iq-canada","Driving, Canada"),("airwaves-iq","Radio"),("citizen-pass","Citizenship")]
 MESH_Y = [62, 154, 246, 338]
-# hover card per industry row: live figures from the brand's public verification file (verification_snapshot.json),
-# or what the engine does for that industry where the brand does not publish one yet (no numbers then)
-FLOW_NOTES = {
+# hover card per industry row: three plain lines on what the engine does, plus the last-update date and change log link
+# for brands that publish /verification.json (verification_snapshot.json), plus the matching study figure
+FLOW_NOTES = {   # what the engine does for each industry (no counts: partial numbers raised more questions than they answered)
+    "aviator-iq": ["Built on FAA handbooks and testing standards", "Watched for new editions", "Every change approved by a person"],
     "mariner-iq": ["Built on the Coast Guard exam question pools", "Watched for new editions", "Every change approved by a person"],
+    "dmv-iq": ["Built on each state's official driver handbook", "Watched for new editions", "Every change approved by a person"],
     "insurance-pass": ["Every answer quotes the state statute behind it", "Watched for new editions", "Every change approved by a person"],
+    "drive-iq-canada": ["Built on each province's official driver handbook", "Watched for new editions", "Every change approved by a person"],
     "airwaves-iq": ["Built on the official FCC exam question pools", "Watched for new pool editions", "Every change approved by a person"],
     "citizen-pass": ["Built on each country's official study guide", "Watched for new editions", "Every change approved by a person"],
 }
@@ -486,17 +489,12 @@ def flow_facts():
     snap = {b["slug"]: b for b in (verification.load_snapshot() or {}).get("brands", [])}
     out = []
     for (slug, label), (_s, agency, _i) in zip(MESH_OUT, MESH_SRC):
+        f = {"name": BY[slug]["name"], "agency": agency, "label": label, "notes": FLOW_NOTES[slug], "ai": FLOW_RESEARCH[slug]}
         b = snap.get(slug)
-        f = {"name": BY[slug]["name"], "agency": agency, "label": label}
-        if b and b.get("questionsUpdated") is not None:
-            f["stats"] = [[f"{b['total']:,}", "official sources tracked"], [f"{b['counts']['weekly']:,}", "checked every week"],
-                          [f"{b['questionsUpdated']:,}", "questions corrected or updated"]]
+        if b:   # brands with a public change log: show its date and link, no counts
             if b.get("lastChange"):
                 f["last"] = verification.fmt_date(b["lastChange"])
             f["href"] = f"https://{b['host']}/changes/"
-        else:
-            f["notes"] = FLOW_NOTES[slug]
-        f["ai"] = FLOW_RESEARCH[slug]
         out.append(f)
     return out
 
