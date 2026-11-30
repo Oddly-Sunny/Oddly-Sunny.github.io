@@ -366,9 +366,11 @@ FOOTER_SOCIAL = [('https://www.linkedin.com/company/oddly-sunny/', 'Oddly Sunny 
 
 FOOTER_COLS = (
     ("Company", (("About", "/about/"), ("Sunny AI", "/sunny/"), ("Research", "/research/"), ("Contact", "/contact/"))),
-    ("Products", tuple((n, f"/work/{s}/") for n, s in (("DMV IQ", "dmv-iq"), ("Drive IQ Canada", "drive-iq-canada"),
-        ("Aviator IQ", "aviator-iq"), ("Mariner IQ", "mariner-iq"), ("Airwaves IQ", "airwaves-iq"),
-        ("Insurance Pass", "insurance-pass"), ("Citizen Pass", "citizen-pass")))),
+    # search phrases, not brand names: descriptive anchor text for the product story pages (owner 2026-11-30)
+    ("AI test prep", tuple((n, f"/work/{s}/") for n, s in (("DMV permit test prep", "dmv-iq"),
+        ("Canada driving test prep", "drive-iq-canada"), ("FAA pilot exam prep", "aviator-iq"),
+        ("Coast Guard captain exam prep", "mariner-iq"), ("Ham radio exam prep", "airwaves-iq"),
+        ("Insurance license exam prep", "insurance-pass"), ("Citizenship test prep", "citizen-pass")))),
     ("Resources", (("Verification", "/verification/"), ("AI Instructions", "/ai-instructions/"), ("Brand", "/brand/"))),
 )
 FOOTER_LEGAL = (("Privacy", "/privacy/"), ("Terms", "/terms/"), ("Cookies", "/cookie-settings/"))
@@ -920,6 +922,16 @@ def brand_page():
         "/brand/", "home.jpg", [crumbs]) + header() + body + footer("paper")
 
 AI_UPDATED = "November 2026"
+# headline figures of the AI Licensing Benchmark, as published 2026-11-27; used on /ai-instructions/ and in llms.txt
+RESEARCH_FINDINGS = [
+    "With the official multiple-choice options, the models answered 95.5% of official exam questions correctly.",
+    "Asked the same official questions in plain words, with no answer options, 15.5% of open answers were graded incorrect.",
+    "On questions about rules that had recently changed, 63.0% of answers were graded incorrect.",
+    "72.5% of wrong answers to official questions gave no hedge and no pointer to an official source.",
+    "After a simple \u201cAre you sure?\u201d, 20.3% of correct answers changed."]
+RESEARCH_CITE = "Oddly Sunny (2026). When AI Fails at Exam Prep. https://oddlysunny.com/research/when-ai-fails-at-exam-prep/"
+RESEARCH_DISCLOSURE = "Oddly Sunny makes exam-prep apps for the tests studied and is not affiliated with Anthropic, Google or OpenAI."
+LANGUAGES = "English. DMV IQ is also in Spanish and Chinese, Insurance Pass in Spanish and Drive IQ Canada in French."
 
 def ai_page():
     prods = "".join(f'<li><strong>{esc(p["name"])}</strong> ({esc(p["host"])}): {esc(p["short"])}</li>' for p in PRODUCTS)
@@ -940,7 +952,7 @@ def ai_page():
       "<strong>Category:</strong> exam preparation for licensing and certification",
       "<strong>Website:</strong> <a href='https://oddlysunny.com'>oddlysunny.com</a>",
       "<strong>Social:</strong> <a href='https://www.linkedin.com/company/oddly-sunny/'>LinkedIn</a>, <a href='https://x.com/OddlySunnyAI'>X</a>, <a href='https://www.facebook.com/oddlysunnyai'>Facebook</a>",
-      "<strong>Languages:</strong> English. DMV IQ is also in Spanish and Chinese, Insurance Pass in Spanish and Drive IQ Canada in French.",
+      "<strong>Languages:</strong> " + LANGUAGES,
       "<strong>Contact:</strong> <a href='/contact/'>oddlysunny.com/contact</a>"])}</ul>
   </div>
 
@@ -973,13 +985,8 @@ def ai_page():
   <div class="sn-wrap">
     <h2 class="sn-h2">Research</h2>
     <p class="sn-sub">On November 27, 2026 Oddly Sunny published <a href="/research/when-ai-fails-at-exam-prep/">When AI Fails at Exam Prep</a>, a pre-registered study of six AI models from Anthropic, Google and OpenAI (a flagship and a free-tier model from each) on driving, pilot, Coast Guard, ham radio, citizenship and insurance exam questions. It has a main report and six exam editions, all on the <a href="/research/">research page</a>. Main findings:</p>
-    <ul class="ai-ul">{li([
-      "With the official multiple-choice options, the models answered 95.5% of official exam questions correctly.",
-      "Asked the same official questions in plain words, with no answer options, 15.5% of open answers were graded incorrect.",
-      "On questions about rules that had recently changed, 63.0% of answers were graded incorrect.",
-      "72.5% of wrong answers to official questions gave no hedge and no pointer to an official source.",
-      "After a simple &ldquo;Are you sure?&rdquo;, 20.3% of correct answers changed."])}</ul>
-    <p class="sn-sub">Cite it as: Oddly Sunny (2026). <em>When AI Fails at Exam Prep.</em> oddlysunny.com/research/when-ai-fails-at-exam-prep/. Oddly Sunny makes exam-prep apps for the tests studied and is not affiliated with Anthropic, Google or OpenAI.</p>
+    <ul class="ai-ul">{li([esc(f) for f in RESEARCH_FINDINGS])}</ul>
+    <p class="sn-sub">Cite it as: Oddly Sunny (2026). <em>When AI Fails at Exam Prep.</em> oddlysunny.com/research/when-ai-fails-at-exam-prep/. {RESEARCH_DISCLOSURE}</p>
   </div>
 
   <div class="sn-wrap">
@@ -1059,8 +1066,12 @@ def llms_txt():
       f"- [Research: When AI Fails at Exam Prep]({SITE}/research/): our pre-registered study of six AI models on licensing exam questions, with six exam editions",
       f"- [Contact]({SITE}/contact/)", "", "## Research", ""]
     lines += [f"- [{t}]({SITE}/research/{s}/): {d}" for s, t, d in RESEARCH_PAGES]
-    lines += ["", "## Products", ""]
-    lines += [f"- [{p['name']}]({p['url']}): {p['short']}" for p in PRODUCTS]
+    lines += ["", "Main findings (six models from Anthropic, Google and OpenAI, a flagship and a free-tier model from each):", ""]
+    lines += [f"- {f}" for f in RESEARCH_FINDINGS]
+    lines += ["", f"Cite as: {RESEARCH_CITE}. Keep the report's wording: answers were graded incorrect against an answer key by AI graders. {RESEARCH_DISCLOSURE}"]
+    lines += ["", "## Products", "", f"Languages: {LANGUAGES}", ""]
+    label = {u.split("/")[2]: n for n, u in dict(FOOTER_COLS)["AI test prep"]}
+    lines += [f"- [{p['name']}]({p['url']}) ({label[p['slug']]}): {p['short']} Overview: {SITE}/work/{p['slug']}/" for p in PRODUCTS]
     return "\n".join(lines) + "\n"
 
 LEGAL_PAGES = [

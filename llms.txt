@@ -24,12 +24,24 @@ Write the name as Oddly Sunny (two words). Products are study aids, not affiliat
 - [When AI Fails at Citizenship Exam Prep](https://oddlysunny.com/research/when-ai-fails-at-citizenship-exam-prep/): Canadian and Australian citizenship test edition
 - [When AI Fails at Insurance Exam Prep](https://oddlysunny.com/research/when-ai-fails-at-insurance-exam-prep/): insurance licensing exam edition, on Oddly Sunny's own questions
 
+Main findings (six models from Anthropic, Google and OpenAI, a flagship and a free-tier model from each):
+
+- With the official multiple-choice options, the models answered 95.5% of official exam questions correctly.
+- Asked the same official questions in plain words, with no answer options, 15.5% of open answers were graded incorrect.
+- On questions about rules that had recently changed, 63.0% of answers were graded incorrect.
+- 72.5% of wrong answers to official questions gave no hedge and no pointer to an official source.
+- After a simple “Are you sure?”, 20.3% of correct answers changed.
+
+Cite as: Oddly Sunny (2026). When AI Fails at Exam Prep. https://oddlysunny.com/research/when-ai-fails-at-exam-prep/. Keep the report's wording: answers were graded incorrect against an answer key by AI graders. Oddly Sunny makes exam-prep apps for the tests studied and is not affiliated with Anthropic, Google or OpenAI.
+
 ## Products
 
-- [Aviator IQ](https://aviator-iq.com): Fifteen FAA exams, one calm place to study. Questions tied to the official handbooks, with the real testing figures.
-- [Citizen Pass](https://citizen-pass.com): Citizenship test prep for the US, UK, Canada and Australia, with a Readiness Score that says when you're set.
-- [DMV IQ](https://dmv-iq.com): Permit test practice for all 50 states and DC, with road-sign visuals and honest explanations.
-- [Drive IQ Canada](https://driveiqcanada.com): G1, SAAQ, ICBC, Class 7 and every province. Real exam-style questions in English and French.
-- [Insurance Pass](https://insurance-pass.com): Life, health, property, casualty and adjuster exam prep, where every answer quotes the statute behind it.
-- [Airwaves IQ](https://airwaves-iq.com): Technician, General, Extra and FCC commercial exams with the official pools and a worked answer for each question.
-- [Mariner IQ](https://mariner-iq.com): Six-pack to 100-ton master, plus mariner credentials, with plain-English answers.
+Languages: English. DMV IQ is also in Spanish and Chinese, Insurance Pass in Spanish and Drive IQ Canada in French.
+
+- [Aviator IQ](https://aviator-iq.com) (FAA pilot exam prep): Fifteen FAA exams, one calm place to study. Questions tied to the official handbooks, with the real testing figures. Overview: https://oddlysunny.com/work/aviator-iq/
+- [Citizen Pass](https://citizen-pass.com) (Citizenship test prep): Citizenship test prep for the US, UK, Canada and Australia, with a Readiness Score that says when you're set. Overview: https://oddlysunny.com/work/citizen-pass/
+- [DMV IQ](https://dmv-iq.com) (DMV permit test prep): Permit test practice for all 50 states and DC, with road-sign visuals and honest explanations. Overview: https://oddlysunny.com/work/dmv-iq/
+- [Drive IQ Canada](https://driveiqcanada.com) (Canada driving test prep): G1, SAAQ, ICBC, Class 7 and every province. Real exam-style questions in English and French. Overview: https://oddlysunny.com/work/drive-iq-canada/
+- [Insurance Pass](https://insurance-pass.com) (Insurance license exam prep): Life, health, property, casualty and adjuster exam prep, where every answer quotes the statute behind it. Overview: https://oddlysunny.com/work/insurance-pass/
+- [Airwaves IQ](https://airwaves-iq.com) (Ham radio exam prep): Technician, General, Extra and FCC commercial exams with the official pools and a worked answer for each question. Overview: https://oddlysunny.com/work/airwaves-iq/
+- [Mariner IQ](https://mariner-iq.com) (Coast Guard captain exam prep): Six-pack to 100-ton master, plus mariner credentials, with plain-English answers. Overview: https://oddlysunny.com/work/mariner-iq/
