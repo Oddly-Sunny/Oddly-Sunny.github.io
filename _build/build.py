@@ -395,7 +395,7 @@ def site_footer():
       </div>
       <nav class="sf-cols" aria-label="Footer">{cols}</nav>
     </div>
-    <div class="sf-bot"><span>&copy; 2026 Oddly Sunny LLC. All rights reserved.</span><nav class="sf-legal" aria-label="Legal">{legal}</nav></div>
+    <div class="sf-bot"><span>&copy; 2026 Oddly Sunny. All rights reserved.</span><nav class="sf-legal" aria-label="Legal">{legal}</nav></div>
   </div>
 </footer>
 """
