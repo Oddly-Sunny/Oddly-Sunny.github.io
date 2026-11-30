@@ -1,7 +1,7 @@
 ## 2026-11-30 DEPLOYED (main 07fdc8f, GitHub Pages build "built")
 - Shipped the 29 commits of 2026-11-30: /sunny research tie-in, site header on research pages + sticky report bar under the hero, one organized footer everywhere (incl. legal pages, owner OK), /ai-instructions + llms.txt research/languages, home engine diagram industry hover (desktop only) with study figures, Sunny section sparkle + contact buttons, /verification/ with all seven brands, research blurb fix (Aviator IQ 15 FAA exams; benchmark repo 07951f3 pushed).
 - Live checks: 15 pages + assets 200; home has the diagram facts, new footer and contact buttons; /verification/ 7 brand rows; research report + both PDFs say 15 FAA exams; llms.txt has the findings.
-- Cloudflare: HTML is DYNAMIC (not cached); versioned CSS/JS are new URLs. PDFs keep their URLs (cache 4 h per edge): owner runs `~/bin/purge-cache oddly-sunny` (owner-only script).
+- Cloudflare purged by owner (`purge-cache oddly-sunny` -> True); verified: both research PDFs MISS then HIT, serving the 15 FAA exams version. IndexNow skipped (no key file in this repo). DONE.
 - Rollback: `git revert` the commits and push main.
 
 ## 2026-11-30 /verification/ shows all seven brands (committed, NOT pushed)
