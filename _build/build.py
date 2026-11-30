@@ -291,7 +291,7 @@ def head_html(title, desc, path, og_img, ld=None, robots=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {ld_tag}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=223">
+<link rel="stylesheet" href="/assets/site.css?v=224">
 <link rel="stylesheet" href="/assets/footer.css?v={FOOTER_V}">
 </head>
 """
@@ -403,7 +403,7 @@ def site_footer():
 
 def footer(scheme=None):
     # scheme is ignored: one footer, same look on every page
-    return site_footer() + """<script src="/assets/site.js?v=79"></script>
+    return site_footer() + """<script src="/assets/site.js?v=81"></script>
 </body>
 </html>
 """
@@ -458,22 +458,13 @@ HUB_STEPS = ["Unify sources", "Cross-reference rules", "Verify every answer", "W
 MESH_OUT = [("aviator-iq","Aviation"),("mariner-iq","Maritime"),("dmv-iq","Driving"),("insurance-pass","Insurance"),
             ("drive-iq-canada","Driving, Canada"),("airwaves-iq","Radio"),("citizen-pass","Citizenship")]
 MESH_Y = [62, 154, 246, 338]
-# hover card per industry row: three plain lines on what the engine does, plus the last-update date and change log link
-# for brands that publish /verification.json (verification_snapshot.json), plus the matching study figure
-FLOW_NOTES = {   # what the engine does for each industry (no counts: partial numbers raised more questions than they answered)
-    "aviator-iq": ["Built on FAA handbooks and testing standards", "Watched for new editions", "Every change approved by a person"],
-    "mariner-iq": ["Built on the Coast Guard exam question pools", "Watched for new editions", "Every change approved by a person"],
-    "dmv-iq": ["Built on each state's official driver handbook", "Watched for new editions", "Every change approved by a person"],
-    "insurance-pass": ["Every answer quotes the state statute behind it", "Watched for new editions", "Every change approved by a person"],
-    "drive-iq-canada": ["Built on each province's official driver handbook", "Watched for new editions", "Every change approved by a person"],
-    "airwaves-iq": ["Built on the official FCC exam question pools", "Watched for new pool editions", "Every change approved by a person"],
-    "citizen-pass": ["Built on each country's official study guide", "Watched for new editions", "Every change approved by a person"],
-}
+# hover card per industry row: the matching study figure, the edition link, and the last-update date + change log link
+# for brands that publish /verification.json (verification_snapshot.json). No counts and no feature lines (owner).
 # "why it matters" line per industry: the matching figure from our AI Licensing Benchmark (published 2026-11-27),
 # worded as in the report. Drive IQ Canada has no edition of its own (the driving edition is US states), so it uses
 # the main report's state-or-provincial-rules figure; Citizen Pass uses the main report's time-sensitive-facts figure.
 R = "/research/"
-FLOW_RESEARCH = {   # after "In our study, six leading AI models missed <figure>"; every figure is from open answers (no choices),
+FLOW_RESEARCH = {   # after "In our study, the AI models behind ChatGPT, Gemini and Claude missed <figure>"; every figure is from open answers (no choices),
                     # which the card's label says: "Why it matters / Without multiple choice"
     "aviator-iq": ("10.9%", "of FAA sample questions.", R + "when-ai-fails-at-pilot-exam-prep/", "Pilot edition"),
     "mariner-iq": ("20.4%", "of official Coast Guard questions.", R + "when-ai-fails-at-coast-guard-exam-prep/", "Coast Guard edition"),
@@ -489,7 +480,7 @@ def flow_facts():
     snap = {b["slug"]: b for b in (verification.load_snapshot() or {}).get("brands", [])}
     out = []
     for (slug, label), (_s, agency, _i) in zip(MESH_OUT, MESH_SRC):
-        f = {"name": BY[slug]["name"], "agency": agency, "label": label, "notes": FLOW_NOTES[slug], "ai": FLOW_RESEARCH[slug]}
+        f = {"name": BY[slug]["name"], "agency": agency, "label": label, "ai": FLOW_RESEARCH[slug]}
         b = snap.get(slug)
         if b:   # brands with a public change log: show its date and link, no counts
             if b.get("lastChange"):

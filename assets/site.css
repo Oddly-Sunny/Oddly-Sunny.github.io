@@ -2125,3 +2125,13 @@ body:has(.story.lg){background:#F6F3EA}
 @media(min-width:701px) and (max-width:960px){.fl-stage{margin:58px 24px 44px}}
 .fl-why-k em{display:block;margin-top:3px;font-style:normal;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:#21342A}
 .fl-why{align-items:center}
+/* hover card, final (2026-11-30): one row, product | why it matters | links */
+@media(min-width:701px){
+  .fl-card{grid-template-columns:minmax(150px,auto) 1fr auto;gap:8px 28px;padding:14px 20px}
+  .fl-why{grid-column:auto;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 22px;margin:0;padding:0 0 0 24px;border-top:0;border-left:1px solid rgba(14,26,20,.08)}
+}
+.fl-card-l{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.fl-card-l>a{font-size:12.5px;font-weight:500;color:#2D6A4F;text-decoration:underline;text-underline-offset:3px;margin:0}
+.fl-card-l span{font-size:11.5px;color:#6B7A72}
+.fl-card-l span a{margin:0;font-weight:500;color:#2D6A4F;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:960px){.fl-why{grid-template-columns:1fr;padding:0;border-left:0}.fl-card-l{align-items:flex-start;text-align:left}}
