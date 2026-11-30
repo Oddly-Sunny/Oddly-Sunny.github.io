@@ -466,13 +466,13 @@ MESH_Y = [62, 154, 246, 338]
 R = "/research/"
 FLOW_RESEARCH = {   # after "In our study, the AI models behind ChatGPT, Gemini and Claude missed <figure>"; every figure is from open answers (no choices),
                     # which the card's label says: "Why it matters / Without multiple choice"
-    "aviator-iq": ("10.9%", "of FAA sample questions.", R + "when-ai-fails-at-pilot-exam-prep/", "Pilot edition"),
-    "mariner-iq": ("20.4%", "of official Coast Guard questions.", R + "when-ai-fails-at-coast-guard-exam-prep/", "Coast Guard edition"),
-    "dmv-iq": ("17.1%", "of official DMV test questions.", R + "when-ai-fails-at-driving-exam-prep/", "Driving edition"),
-    "insurance-pass": ("28.3%", "of insurance questions.", R + "when-ai-fails-at-insurance-exam-prep/", "Insurance edition"),
-    "drive-iq-canada": ("45.1%", "of questions about state and provincial rules.", R + "when-ai-fails-at-exam-prep/", "Full report"),
-    "airwaves-iq": ("15.3%", "of official ham radio exam questions.", R + "when-ai-fails-at-ham-radio-exam-prep/", "Ham radio edition"),
-    "citizen-pass": ("50.0%", "of questions about facts that change, like fees and who holds office.", R + "when-ai-fails-at-exam-prep/", "Full report"),
+    "aviator-iq": ("10.9%", "of FAA sample questions.", R + "when-ai-fails-at-pilot-exam-prep/", "Read the research"),
+    "mariner-iq": ("20.4%", "of official Coast Guard questions.", R + "when-ai-fails-at-coast-guard-exam-prep/", "Read the research"),
+    "dmv-iq": ("17.1%", "of official DMV test questions.", R + "when-ai-fails-at-driving-exam-prep/", "Read the research"),
+    "insurance-pass": ("28.3%", "of insurance questions.", R + "when-ai-fails-at-insurance-exam-prep/", "Read the research"),
+    "drive-iq-canada": ("45.1%", "of questions about state and provincial rules.", R + "when-ai-fails-at-exam-prep/", "Read the research"),
+    "airwaves-iq": ("15.3%", "of official ham radio exam questions.", R + "when-ai-fails-at-ham-radio-exam-prep/", "Read the research"),
+    "citizen-pass": ("50.0%", "of questions about facts that change, like fees and who holds office.", R + "when-ai-fails-at-exam-prep/", "Read the research"),
 }
 
 def flow_facts():
