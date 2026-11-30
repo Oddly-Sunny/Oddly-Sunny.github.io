@@ -2107,7 +2107,7 @@ body:has(.story.lg){background:#F6F3EA}
 @media(max-width:960px){.fl-why{grid-template-columns:1fr;gap:4px}}
 /* fit diagram + hover card in one laptop screen (2026-11-30): shorter stage, tighter engine card and card */
 @media(min-width:701px){
-  .fl-stage{aspect-ratio:1000/380;margin:34px 48px 50px}
+  .fl-stage{aspect-ratio:1000/380;margin:58px 48px 44px}
   .fl-hub{padding:18px 18px 14px}
   .fl-mark{width:30px;height:30px;margin-bottom:10px}
   .fl-hub ol{margin-top:10px}
@@ -2122,6 +2122,6 @@ body:has(.story.lg){background:#F6F3EA}
   .fl.fl-hov .fl-foot{display:none}
   .fl.fl-hov .fl-up{padding-bottom:18px}
 }
-@media(min-width:701px) and (max-width:960px){.fl-stage{margin:34px 24px 50px}}
+@media(min-width:701px) and (max-width:960px){.fl-stage{margin:58px 24px 44px}}
 .fl-why-k em{display:block;margin-top:3px;font-style:normal;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:#21342A}
 .fl-why{align-items:center}
