@@ -2,7 +2,7 @@
 - /ai-instructions/: new Research section (study summary, five headline figures matching the report, how to cite, disclosure), languages line (DMV IQ es/zh, Insurance Pass es, Drive IQ Canada fr; checked live 200), verification page link, citing instruction for AI assistants, WebPage JSON-LD tied to the Organization. llms.txt gains a Verification link.
 - Footer product column is now "AI test prep" with search phrases instead of brand names (DMV permit test prep, Canada driving test prep, FAA pilot exam prep, Coast Guard captain exam prep, Ham radio exam prep, Insurance license exam prep, Citizenship test prep), linking to our /work/ pages (owner idea).
 - llms.txt: research findings + how to cite, languages, each product's search phrase and its oddlysunny.com overview page. Findings, citation and languages are single-sourced in build.py (RESEARCH_FINDINGS, RESEARCH_CITE, LANGUAGES).
-- Footer tagline: "AI exam prep for the tests that unlock what's next: a license to drive, fly or sail, a new career, a new citizenship. Every question traced to the official source."
+- Footer tagline (owner pick): "AI that gets you ready for the exams that change your life: driving, pilot, captain, radio, insurance and citizenship. Personal coaching, answered from the official rules, not the internet."
 - /verification/ snapshot refreshed 2026-11-30 (separate commit): Aviator IQ 25 -> 45 sources. Still only 3 of 7 brands: Insurance Pass, Mariner IQ, Airwaves IQ 404 on /verification.json; citizen-pass.com answers HTML. Fix is on those brand sites.
 - Next step: owner review, then push everything; run `python3 _build/verification.py` right before the push.
 

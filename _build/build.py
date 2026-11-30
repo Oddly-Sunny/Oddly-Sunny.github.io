@@ -390,7 +390,7 @@ def site_footer():
     <div class="sf-top">
       <div class="sf-brand">
         <a href="/" class="sf-logo" aria-label="oddly sunny home">{FOOTER_MARK}<span>oddly <b>sunny</b></span></a>
-        <p class="sf-tag">AI exam prep for the tests that unlock what&rsquo;s next: a license to drive, fly or sail, a new career, a new citizenship. Every question traced to the official source.</p>
+        <p class="sf-tag">AI that gets you ready for the exams that change your life: driving, pilot, captain, radio, insurance and citizenship. Personal coaching, answered from the official rules, not the internet.</p>
         <div class="sf-soc">{soc}</div>
       </div>
       <nav class="sf-cols" aria-label="Footer">{cols}</nav>
