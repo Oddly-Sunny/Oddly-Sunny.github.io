@@ -161,7 +161,8 @@ def page_html(snap):
         day = [c for c in ch if c["date"] == ch[0]["date"]]
         n_all = b.get("changesOnLastDay", len(day)); q = b.get("questionsOnLastDay", sum(c.get("questions") or 0 for c in day))
         if n_all > 1:
-            return f'{fmt_date(ch[0]["date"])}: {n_all} updates covering {q:,} questions. Latest: {esc(ch[0]["summary"])}'
+            cover = f" covering {q:,} question{'s' if q != 1 else ''}" if q else ""
+            return f'{fmt_date(ch[0]["date"])}: {n_all} updates{cover}. Latest: {esc(ch[0]["summary"])}'
         return f'{fmt_date(ch[0]["date"])}: {esc(ch[0]["summary"])}'
     all_rows = [(b["slug"], b["name"], b["host"], notes.get(b["slug"], {}).get("tracks", ""), notes.get(b["slug"], {}).get("lastChecked") or b["updatedAt"], latest(b), f"https://{b['host']}/changes/" if b.get("changesPage", True) else f"https://{b['host']}/") for b in brands]
     all_rows += [(m["slug"], m["name"], m["host"], m["tracks"], m["lastChecked"], latest(m), f"https://{m['host']}/") for m in more]
@@ -171,7 +172,7 @@ def page_html(snap):
         f'<td class="vh-tw-txt">{esc(tracks)}</td><td>{fmt_date(checked)}</td><td class="vh-tw-txt">{upd}</td></tr>'
         for slug, name, host, tracks, checked, upd, href in all_rows)
     def qn(n):
-        if n is None: return ""
+        if not n: return ""   # None or 0 (a study-page update that touched no questions)
         return f'<span>{n:,} question{"s" if n != 1 else ""}</span>'
     items = "".join(
         f'<li class="vh-ch"><div class="vh-meta"><time datetime="{esc(c["date"])}">{fmt_date(c["date"])}</time>'
