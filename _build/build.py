@@ -471,7 +471,7 @@ def flow():
     {svg}
     <div class="fl-cap fl-cap-l">Official sources</div><div class="fl-cap fl-cap-r">Live products</div>
     <ul class="fl-col fl-l">{src}<li class="fl-more"><em>+</em>USCIS, IRCC, FCC and provincial agencies</li></ul>
-    <div class="fl-hub">{mark("fl-mark")}<span class="fl-kick">One engine</span><b>Oddly Sunny Engine</b><ol>{steps}</ol></div>
+    <div class="fl-hub">{mark("fl-mark")}<b>Oddly Sunny Engine</b><ol>{steps}</ol></div>
     <ul class="fl-col fl-r">{out}<li class="fl-more"><em>+</em>Citizen Pass, Drive IQ Canada, Airwaves IQ</li></ul>
   </div>
   <div class="fl-foot"><span>Blind-checked answer keys</span><span>Page-level citations</span><span>Edition monitoring</span></div>
