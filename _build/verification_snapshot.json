@@ -515,6 +515,97 @@
      "site": true
     }
    ]
+  },
+  {
+   "slug": "airwaves-iq",
+   "name": "Airwaves IQ",
+   "host": "airwaves-iq.com",
+   "updatedAt": "2026-11-27",
+   "changesPage": false,
+   "total": 13,
+   "counts": {
+    "weekly": 9,
+    "manual": 4,
+    "blind": 0
+   },
+   "changesTotal": 7,
+   "changes90": 7,
+   "questionsUpdated": 67,
+   "lastChange": "2026-10-15",
+   "changesOnLastDay": 7,
+   "questionsOnLastDay": 67,
+   "changes": [
+    {
+     "date": "2026-10-15",
+     "order": 0,
+     "source": "Technician (Element 2) question pool, 2026-2030",
+     "kind": "correction",
+     "summary": "Rewrote the hints and explanations of 8 Technician questions that use a figure, so they describe what the figure actually shows.",
+     "questions": 8,
+     "href": "https://airwaves-iq.com/exams/technician/",
+     "site": true
+    },
+    {
+     "date": "2026-10-15",
+     "order": 1,
+     "source": "General (Element 3) question pool, 2023-2027",
+     "kind": "correction",
+     "summary": "Rewrote the hints and explanations of 5 General questions that use a figure, so they describe what the figure actually shows.",
+     "questions": 5,
+     "href": "https://airwaves-iq.com/exams/general/",
+     "site": true
+    },
+    {
+     "date": "2026-10-15",
+     "order": 2,
+     "source": "Amateur Extra (Element 4) question pool, 2024-2028",
+     "kind": "correction",
+     "summary": "Rewrote the hints and explanations of 17 Amateur Extra questions that use a figure, so they describe what the figure actually shows.",
+     "questions": 17,
+     "href": "https://airwaves-iq.com/exams/extra/",
+     "site": true
+    },
+    {
+     "date": "2026-10-15",
+     "order": 3,
+     "source": "Commercial Element 3 question pool (General Radiotelephone)",
+     "kind": "correction",
+     "summary": "Rewrote the hints and explanations of 13 Element 3 questions that use a figure, so they describe what the figure actually shows.",
+     "questions": 13,
+     "href": "https://airwaves-iq.com/exams/element-3/",
+     "site": true
+    },
+    {
+     "date": "2026-10-15",
+     "order": 4,
+     "source": "Commercial Element 8 question pool (Ship Radar Techniques)",
+     "kind": "correction",
+     "summary": "Rewrote the hints and explanations of 11 Element 8 questions that use a figure, so they describe what the figure actually shows.",
+     "questions": 11,
+     "href": "https://airwaves-iq.com/exams/element-8/",
+     "site": true
+    },
+    {
+     "date": "2026-10-15",
+     "order": 5,
+     "source": "Commercial Element 3 question pool (General Radiotelephone)",
+     "kind": "correction",
+     "summary": "Removed stray page footer text from the last answer choice of 4 Element 3 questions.",
+     "questions": 4,
+     "href": "https://airwaves-iq.com/exams/element-3/",
+     "site": true
+    },
+    {
+     "date": "2026-10-15",
+     "order": 6,
+     "source": "Commercial Element 8 question pool (Ship Radar Techniques)",
+     "kind": "correction",
+     "summary": "Removed stray page footer text from the last answer choice of 9 Element 8 questions.",
+     "questions": 9,
+     "href": "https://airwaves-iq.com/exams/element-8/",
+     "site": true
+    }
+   ]
   }
  ],
  "excluded": [
@@ -522,11 +613,6 @@
    "name": "Citizen Pass",
    "host": "citizen-pass.com",
    "reason": "not served (answers text/html, not JSON)"
-  },
-  {
-   "name": "Airwaves IQ",
-   "host": "airwaves-iq.com",
-   "reason": "not served (404)"
   }
  ]
 }

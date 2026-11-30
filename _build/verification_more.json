@@ -3,14 +3,6 @@
  "asOf": "2026-11-30",
  "brands": [
   {
-   "slug": "airwaves-iq",
-   "host": "airwaves-iq.com",
-   "tracks": "The official amateur radio question pools (Technician, General, Extra), the FCC commercial exam pools and the FCC radio rules",
-   "lastChecked": "2026-11-27",
-   "from": "airwaves-iq reports/source-registry.md; weekly question pool monitor 2026-11-27 ok, 0 changed",
-   "changes": []
-  },
-  {
    "slug": "citizen-pass",
    "host": "citizen-pass.com",
    "tracks": "Official citizenship tests and study guides for the US, Canada, Australia and the UK, and the office-holders learners are asked to name",
@@ -44,6 +36,11 @@
    "tracks": "Coast Guard exam question pools and reference library, the Navigation Rules and federal maritime regulations",
    "lastChecked": "2026-11-30",
    "from": "mariner-iq.com/verification.json (live 2026-11-30, revision 00097-r5k); monitor run and baseline 2026-11-30, 0 changes"
+  },
+  "airwaves-iq": {
+   "tracks": "The official amateur radio question pools (Technician, General, Extra), the FCC commercial exam pools and the FCC radio rules",
+   "lastChecked": "2026-11-27",
+   "from": "airwaves-iq.com/verification.json (live 2026-11-30, revision 00109-dgz); weekly pool monitor 2026-11-27 ok"
   }
  }
 }
