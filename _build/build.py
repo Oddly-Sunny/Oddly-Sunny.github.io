@@ -291,7 +291,7 @@ def head_html(title, desc, path, og_img, ld=None, robots=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {ld_tag}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=215">
+<link rel="stylesheet" href="/assets/site.css?v=217">
 <link rel="stylesheet" href="/assets/footer.css?v={FOOTER_V}">
 </head>
 """
@@ -403,7 +403,7 @@ def site_footer():
 
 def footer(scheme=None):
     # scheme is ignored: one footer, same look on every page
-    return site_footer() + """<script src="/assets/site.js?v=72"></script>
+    return site_footer() + """<script src="/assets/site.js?v=73"></script>
 </body>
 </html>
 """
@@ -452,6 +452,30 @@ MESH_SRC = [("Pilot rules and handbooks","FAA","plane"),("Mariner licensing rule
 HUB_STEPS = ["Unify sources", "Cross-reference rules", "Verify every answer", "Watch for new editions", "Orchestrate agents"]
 MESH_OUT = [("aviator-iq","Aviation"),("mariner-iq","Maritime"),("dmv-iq","Driving"),("insurance-pass","Insurance")]
 MESH_Y = [62, 154, 246, 338]
+# hover card per industry row: live figures from the brand's public verification file (verification_snapshot.json),
+# or what the engine does for that industry where the brand does not publish one yet (no numbers then)
+FLOW_NOTES = {
+    "mariner-iq": ["Built on the Coast Guard exam question pools", "Watched for new editions", "Every change approved by a person"],
+    "insurance-pass": ["Every answer quotes the state statute behind it", "Watched for new editions", "Every change approved by a person"],
+}
+def flow_facts():
+    import verification
+    snap = {b["slug"]: b for b in (verification.load_snapshot() or {}).get("brands", [])}
+    out = []
+    for (slug, label), (_s, agency, _i) in zip(MESH_OUT, MESH_SRC):
+        b = snap.get(slug)
+        f = {"name": BY[slug]["name"], "agency": agency, "label": label}
+        if b and b.get("changesTotal") is not None:
+            f["stats"] = [[f"{b['total']:,}", "official sources tracked"], [f"{b['counts']['weekly']:,}", "checked every week"],
+                          [f"{b['changes90']:,}", "updates in the last 90 days"]]
+            if b.get("lastChange"):
+                f["last"] = verification.fmt_date(b["lastChange"])
+            f["href"] = f"https://{b['host']}/changes/"
+        else:
+            f["notes"] = FLOW_NOTES[slug]
+        out.append(f)
+    return out
+
 def flow():
     """Platform figure (Oct 2026 brand pass): an editorial diagram on a forest plate. Sources are typeset (agency in
     small caps over a serif title), the engine carries the real brand mark and numbered steps, products sit as app
@@ -463,8 +487,8 @@ def flow():
     # glints: a short bright dash that runs each curve, sources first, then out to the products
     curves += "".join(f'<path class="fl-g in" pathLength="100" style="--i:{i}" d="{din(y)}"/><path class="fl-g out" pathLength="100" style="--i:{i}" d="{dout(y)}"/>' for i, y in enumerate(ys))
     svg = f'<svg class="fl-svg" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">{curves}</svg>'
-    src = "".join(f'<li class="fl-src" style="--y:{y / 4.4}%;--i:{i}"><span class="fl-ag">{esc(a)}</span><b>{esc(s)}</b></li>' for i, ((s, a, _), y) in enumerate(zip(MESH_SRC, ys)))
-    out = "".join(f'<li class="fl-out" style="--y:{y / 4.4}%;--i:{i}"><img src="/assets/img/apps/{slug}.png?v=2" alt="" width="30" height="30"><span><b>{BY[slug]["name"]}</b><span class="fl-ag">{esc(l)}</span></span></li>' for i, ((slug, l), y) in enumerate(zip(MESH_OUT, ys)))
+    src = "".join(f'<li class="fl-src" tabindex="0" data-k="{i}" style="--y:{y / 4.4}%;--i:{i}"><span class="fl-ag">{esc(a)}</span><b>{esc(s)}</b></li>' for i, ((s, a, _), y) in enumerate(zip(MESH_SRC, ys)))
+    out = "".join(f'<li class="fl-out" tabindex="0" data-k="{i}" style="--y:{y / 4.4}%;--i:{i}"><img src="/assets/img/apps/{slug}.png?v=2" alt="" width="30" height="30"><span><b>{BY[slug]["name"]}</b><span class="fl-ag">{esc(l)}</span></span></li>' for i, ((slug, l), y) in enumerate(zip(MESH_OUT, ys)))
     steps = "".join(f'<li style="--i:{i}"><em>0{i + 1}</em>{esc(s)}</li>' for i, s in enumerate(HUB_STEPS))
     return f"""<figure class="fl" aria-label="Official regulations and manuals flow into the Oddly Sunny Engine, which feeds Aviator IQ, Mariner IQ, DMV IQ and Insurance Pass">
   <div class="fl-stage">
@@ -474,6 +498,8 @@ def flow():
     <div class="fl-hub">{mark("fl-mark")}<b>Oddly Sunny Engine</b><ol>{steps}</ol></div>
     <ul class="fl-col fl-r">{out}<li class="fl-more"><em>+</em>Citizen Pass, Drive IQ Canada, Airwaves IQ</li></ul>
   </div>
+  <div class="fl-up" aria-live="polite"><p class="fl-up-hint">Point to an industry to see how the engine keeps it current.</p></div>
+  <script type="application/json" id="fl-facts">{json.dumps(flow_facts())}</script>
   <div class="fl-foot"><span>Blind-checked answer keys</span><span>Page-level citations</span><span>Edition monitoring</span></div>
 </figure>"""
 

@@ -1,3 +1,9 @@
+## 2026-11-30 Home engine diagram: industry hover (committed on main, NOT pushed)
+- Default = the original ambient demo plus a hint line. Hover (or tap / keyboard focus) a source or product row: that industry's path lights, the engine steps tick through, other rows dim, and a card shows live figures from the brand's /verification.json: official sources tracked, checked every week, updates in the last 90 days, last update + change log link. Mariner IQ and Insurance Pass publish no file yet, so their card shows what the engine does (no numbers): FLOW_NOTES in build.py.
+- Data: flow_facts() in build.py reads _build/verification_snapshot.json; verification.py now also stores changesTotal, changes90, lastChange. Refresh with `python3 _build/verification.py` before each push so the numbers stay current. Today every logged change is under 90 days old, so "last 90 days" = total.
+- CSS/JS: end of site.css (?v=217) and site.js (?v=73). Checked desktop hover (left + right), phone tap at 390px.
+- The story-by-story preview (_preview/flow-update.html) was dropped by the owner as too specific; file deleted.
+
 ## 2026-11-30 /ai-instructions + footer copy + verification refresh (committed on main, NOT pushed)
 - /ai-instructions/: new Research section (study summary, five headline figures matching the report, how to cite, disclosure), languages line (DMV IQ es/zh, Insurance Pass es, Drive IQ Canada fr; checked live 200), verification page link, citing instruction for AI assistants, WebPage JSON-LD tied to the Organization. llms.txt gains a Verification link.
 - Footer product column is now "AI test prep" with search phrases instead of brand names (DMV permit test prep, Canada driving test prep, FAA pilot exam prep, Coast Guard captain exam prep, Ham radio exam prep, Insurance license exam prep, Citizenship test prep), linking to our /work/ pages (owner idea).

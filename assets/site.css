@@ -2052,3 +2052,45 @@ body:has(.story.lg){background:#F6F3EA}
 .vh-sum{margin-top:6px;max-width:760px;font-size:15.5px;line-height:1.6;color:var(--muted)}
 .vh-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;font-weight:500;color:var(--deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .vh-link svg{width:13px;height:13px}
+/* engine diagram, industry hover (2026-11-30): pointing at a source or product row lights that industry's path through
+   the engine and shows a card with live figures from its public verification file. Default state = ambient demo above. */
+.fl-src,.fl-out{cursor:pointer;outline:none}
+.fl-src:focus-visible b,.fl-out:focus-visible b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.fl.fl-hov .fl-g{display:none}
+.fl.fl-hov .fl-c{opacity:.22;transition:opacity .35s}
+.fl.fl-hov .fl-c.hot{opacity:1;stroke:#D4A03C;stroke-width:1.6}
+.fl.fl-hov .fl-c.out.hot{stroke:#40916C}
+.fl.fl-hov .fl-src:not(.hot),.fl.fl-hov .fl-out:not(.hot){opacity:.36}
+.fl-src,.fl-out{transition:opacity .35s}
+.fl.fl-hov .fl-src.hot b{color:#8A6514}
+.fl.fl-hov .fl-out.hot img{box-shadow:0 0 0 3px rgba(64,145,108,.3),0 0 16px rgba(64,145,108,.5)}
+.fl.fl-hov .fl-hub li,.fl.fl-hov .fl-hub li em,.fl.fl-hov .fl-hub li::before,.fl.fl-hov .fl-src::after,.fl.fl-hov .fl-out::before,.fl.fl-hov .fl-mark .c3{animation:none!important}
+.fl.fl-hov .fl-hub li{color:#CFDDD4}
+.fl.fl-hov .fl-hub li::before{opacity:0}
+.fl.fl-hov .fl-hub li.on{color:#fff}
+.fl.fl-hov .fl-hub li.on em{position:relative;color:transparent}
+.fl.fl-hov .fl-hub li.on em::after{content:"\2713";position:absolute;left:0;top:-1px;color:#8FD3AE;font-style:normal}
+.fl.fl-hov .fl-hub{box-shadow:0 0 0 1px rgba(212,166,60,.65),0 0 40px -8px rgba(212,166,60,.5),0 34px 60px -30px rgba(14,40,29,.55)}
+.fl-pulse{fill:none;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:6 100;stroke-dashoffset:6}
+.fl-pulse.in{stroke:#D4A03C;filter:drop-shadow(0 0 5px rgba(212,160,60,.95))}
+.fl-pulse.out{stroke:#40916C;filter:drop-shadow(0 0 5px rgba(64,145,108,.9))}
+.fl-pulse.run{animation:flRun .9s cubic-bezier(.45,0,.3,1) forwards}
+@keyframes flRun{from{stroke-dashoffset:6}to{stroke-dashoffset:-100}}
+/* the card under the stage: a hint by default, the industry's figures on hover */
+.fl-up{margin:0 48px;min-height:78px;display:flex;align-items:center;justify-content:center}
+.fl-up-hint{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:9px}
+.fl-up-hint::before{content:"";width:6px;height:6px;border-radius:1.5px;background:var(--gold);transform:rotate(45deg)}
+.fl-card{width:100%;display:grid;grid-template-columns:minmax(150px,auto) 1fr auto;align-items:center;gap:8px 28px;padding:14px 20px;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(14,26,20,.06),0 12px 30px -18px rgba(14,26,20,.35);animation:flCardIn .3s ease-out}
+@keyframes flCardIn{from{opacity:0;transform:translateY(4px)}}
+.fl-card-h b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2;color:#0E1A14}
+.fl-card-h span{display:block;font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#6B7A72;margin-bottom:2px}
+.fl-stats{display:flex;flex-wrap:wrap;gap:6px 30px}
+.fl-stat b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1;color:#1F4D39}
+.fl-stat span{font-size:12px;color:#55665D}
+.fl-notes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px}
+.fl-notes li{display:flex;align-items:center;gap:8px;font-size:13px;color:#21342A}
+.fl-notes li::before{content:"\2713";color:#40916C;font-weight:600}
+.fl-card-l{font-size:12px;color:#6B7A72;text-align:right;white-space:nowrap}
+.fl-card-l a{display:inline-block;margin-top:2px;font-weight:500;color:#2D6A4F;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:960px){.fl-up{margin:0 24px}.fl-card{grid-template-columns:1fr;gap:10px}.fl-card-l{text-align:left}}
+@media(max-width:700px){.fl-up{margin:8px 22px 0;min-height:0}.fl-up-hint{display:none}.fl-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fl-stat b{font-size:21px}.fl-stat span{display:block;font-size:11px;line-height:1.3}}

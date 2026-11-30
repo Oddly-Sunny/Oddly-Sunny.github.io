@@ -78,8 +78,12 @@ def normalize(slug, host, data):
                         "kind": c.get("kind"), "summary": c["summary"], "questions": c.get("questions"),
                         "href": f"https://{host}/changes/{anchor}"})
     changes.sort(key=lambda x: (x["date"], -x["order"]), reverse=True)
+    since = (datetime.date.today() - datetime.timedelta(days=90)).isoformat()
     return {"slug": slug, "name": B.BY[slug]["name"], "host": host, "updatedAt": data.get("updatedAt"),
-            "total": len(sources), "counts": counts, "changes": changes[:LAST_N]}
+            "total": len(sources), "counts": counts,
+            # every logged change entry, and those dated in the 90 days before the fetch (homepage diagram hover card)
+            "changesTotal": len(changes), "changes90": sum(1 for c in changes if c["date"] >= since),
+            "lastChange": changes[0]["date"] if changes else None, "changes": changes[:LAST_N]}
 
 
 def fetch_all():
