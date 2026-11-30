@@ -1251,7 +1251,7 @@ def sunny_page():
 
   <div class="sn-wrap">
     <h2 class="sn-h2">The antidote to AI hallucinations</h2>
-    <p class="sn-sub">General-purpose chatbots learn from a blend of the whole internet. Ask one about a driving rule and it may sound certain while quoting the wrong speed limit, inventing a fee or mixing up California's right-of-way rule with New York's. On a test, a confident wrong answer is worse than no answer. Sunny was designed around that problem from day one.</p>
+    <p class="sn-sub">General-purpose chatbots learn from a blend of the whole internet, and <a href="/research/when-ai-fails-at-exam-prep/">our own research</a> shows what that costs learners. We tested six leading AI models on driving, pilot, Coast Guard, ham radio and citizenship questions. On rules that had recently changed, 63% of their answers were graded incorrect, and nearly three in four wrong answers to official exam questions came with no hedge and no pointer to the handbook. On a test, a confident wrong answer is worse than no answer. Sunny was designed around that problem from day one.</p>
     <div class="vs-table sn-vt">{compare_rows(SUNNY_VS, "A general chatbot", "Sunny")}</div>
   </div>
 

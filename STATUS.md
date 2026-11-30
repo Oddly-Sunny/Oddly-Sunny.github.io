@@ -1,3 +1,7 @@
+## 2026-11-30 /sunny research tie-in (committed on main, NOT pushed; push = deploy)
+- "The antidote to AI hallucinations" intro on /sunny now cites our study: six models, 63% of answers on recently changed rules graded incorrect, nearly three in four wrong answers to official questions with no hedge (72.5%). Links to /research/when-ai-fails-at-exam-prep/. Numbers taken from the published report; no claim that Sunny was tested.
+- Next step: owner review, then `git push` (batch with the next site change if one is coming).
+
 ## 2026-11-27 DEPLOYED (main e272015): /research short URLs + review fixes
 - Report pages moved to /research/<slug>/ (when-ai-fails-at-exam-prep, ...-driving/-pilot/-coast-guard/-ham-radio/-citizenship/-insurance-exam-prep). PDFs, charts and share images keep their paths. Old .html URLs are redirect stubs (canonical + noindex + instant refresh) built by research_redirects() in _build/build.py; sitemap and llms.txt (new ## Research section) list the new URLs.
 - Real 301s need a Cloudflare redirect (owner step): import _build/research-redirects.csv as a Bulk Redirect list.
