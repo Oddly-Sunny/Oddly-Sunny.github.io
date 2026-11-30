@@ -974,7 +974,7 @@
   if (!fig || !data) return;
   var F = JSON.parse(data.textContent), svg = fig.querySelector('.fl-svg'), up = fig.querySelector('.fl-up');
   var hint = up.innerHTML, ins = fig.querySelectorAll('.fl-c.in'), outs = fig.querySelectorAll('.fl-c.out');
-  var steps = fig.querySelectorAll('.fl-hub li'), rows = fig.querySelectorAll('.fl-src,.fl-out');
+  var steps = fig.querySelectorAll('.fl-hub li'), rows = fig.querySelectorAll('.fl-src,.fl-out,.fl-x');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cur = -1, timers = [];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -990,7 +990,8 @@
       ? '<div class="fl-stats">' + f.stats.map(function (s) { return '<div class="fl-stat"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>'
       : '<ul class="fl-notes">' + f.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
     var end = f.href ? '<div class="fl-card-l">' + (f.last ? 'Last update ' + esc(f.last) + '<br>' : '') + '<a href="' + esc(f.href) + '" target="_blank" rel="noopener">See the change log</a></div>' : '<div></div>';
-    return '<div class="fl-card"><div class="fl-card-h"><span>' + esc(f.agency) + ' &rarr; ' + esc(f.label) + '</span><b>' + esc(f.name) + '</b></div>' + mid + end + '</div>';
+    var why = f.ai ? '<div class="fl-why"><span class="fl-why-k">Why it matters</span><p>In our study of six leading AI models, <b>' + esc(f.ai[0]) + '</b> ' + esc(f.ai[1]) + '</p><a href="' + esc(f.ai[2]) + '">' + esc(f.ai[3]) + ' &rarr;</a></div>' : '';
+    return '<div class="fl-card"><div class="fl-card-h"><span>' + esc(f.agency) + ' &rarr; ' + esc(f.label) + '</span><b>' + esc(f.name) + '</b></div>' + mid + end + why + '</div>';
   }
   function show(k) {
     if (k === cur) return; clear(); cur = k;

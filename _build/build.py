@@ -291,7 +291,7 @@ def head_html(title, desc, path, og_img, ld=None, robots=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {ld_tag}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=217">
+<link rel="stylesheet" href="/assets/site.css?v=220">
 <link rel="stylesheet" href="/assets/footer.css?v={FOOTER_V}">
 </head>
 """
@@ -403,7 +403,7 @@ def site_footer():
 
 def footer(scheme=None):
     # scheme is ignored: one footer, same look on every page
-    return site_footer() + """<script src="/assets/site.js?v=73"></script>
+    return site_footer() + """<script src="/assets/site.js?v=75"></script>
 </body>
 </html>
 """
@@ -448,16 +448,38 @@ def hero_floats():
 # ------------------------------------------------------------------ enterprise homepage blocks
 # hero mesh: real sources feed the engine, which feeds four live brands.
 # Coordinates are in a 520x400 box; the HTML nodes are placed at the same percentages so the SVG curves meet them.
-MESH_SRC = [("Pilot rules and handbooks","FAA","plane"),("Mariner licensing rules","U.S. Coast Guard","anchor"),("State driver handbooks","DMVs","wheel"),("State insurance laws","Insurance regulators","scales")]
+# first FLOW_ROWS entries are drawn as rows; the rest are reached from the "+" lines under each column
+FLOW_ROWS = 4
+MESH_SRC = [("Pilot rules and handbooks","FAA","plane"),("Mariner licensing rules","U.S. Coast Guard","anchor"),
+            ("State driver handbooks","DMVs","wheel"),("State insurance laws","Insurance regulators","scales"),
+            ("Provincial driver handbooks","Provincial agencies","wheel"),("Radio exam question pools","FCC","radio"),
+            ("Official citizenship study guides","USCIS, IRCC and more","flag")]
 HUB_STEPS = ["Unify sources", "Cross-reference rules", "Verify every answer", "Watch for new editions", "Orchestrate agents"]
-MESH_OUT = [("aviator-iq","Aviation"),("mariner-iq","Maritime"),("dmv-iq","Driving"),("insurance-pass","Insurance")]
+MESH_OUT = [("aviator-iq","Aviation"),("mariner-iq","Maritime"),("dmv-iq","Driving"),("insurance-pass","Insurance"),
+            ("drive-iq-canada","Driving, Canada"),("airwaves-iq","Radio"),("citizen-pass","Citizenship")]
 MESH_Y = [62, 154, 246, 338]
 # hover card per industry row: live figures from the brand's public verification file (verification_snapshot.json),
 # or what the engine does for that industry where the brand does not publish one yet (no numbers then)
 FLOW_NOTES = {
     "mariner-iq": ["Built on the Coast Guard exam question pools", "Watched for new editions", "Every change approved by a person"],
     "insurance-pass": ["Every answer quotes the state statute behind it", "Watched for new editions", "Every change approved by a person"],
+    "airwaves-iq": ["Built on the official FCC exam question pools", "Watched for new pool editions", "Every change approved by a person"],
+    "citizen-pass": ["Built on each country's official study guide", "Watched for new editions", "Every change approved by a person"],
 }
+# "why it matters" line per industry: the matching figure from our AI Licensing Benchmark (published 2026-11-27),
+# worded as in the report. Drive IQ Canada has no edition of its own (the driving edition is US states), so it uses
+# the main report's state-or-provincial-rules figure; Citizen Pass uses the main report's time-sensitive-facts figure.
+R = "/research/"
+FLOW_RESEARCH = {
+    "aviator-iq": ("10.9%", "of FAA sample questions asked in plain words were graded incorrect (3.7% in multiple choice).", R + "when-ai-fails-at-pilot-exam-prep/", "Pilot edition"),
+    "mariner-iq": ("20.4%", "of official Coast Guard questions asked in plain words were graded incorrect (8.6% in multiple choice).", R + "when-ai-fails-at-coast-guard-exam-prep/", "Coast Guard edition"),
+    "dmv-iq": ("17.1%", "of official state test questions asked in plain words were graded incorrect (4.6% in multiple choice).", R + "when-ai-fails-at-driving-exam-prep/", "Driving edition"),
+    "insurance-pass": ("28.3%", "of answers to our own insurance questions asked in plain words were graded incorrect (11.0% in multiple choice).", R + "when-ai-fails-at-insurance-exam-prep/", "Insurance edition"),
+    "drive-iq-canada": ("45.1%", "of answers about state or provincial rules were graded incorrect.", R + "when-ai-fails-at-exam-prep/", "Full report"),
+    "airwaves-iq": ("15.3%", "of official question-pool items asked in plain words were graded incorrect (2.2% in multiple choice).", R + "when-ai-fails-at-ham-radio-exam-prep/", "Ham radio edition"),
+    "citizen-pass": ("50.0%", "of answers on time-sensitive facts such as fees and office-holders were graded incorrect.", R + "when-ai-fails-at-exam-prep/", "Full report"),
+}
+
 def flow_facts():
     import verification
     snap = {b["slug"]: b for b in (verification.load_snapshot() or {}).get("brands", [])}
@@ -473,6 +495,7 @@ def flow_facts():
             f["href"] = f"https://{b['host']}/changes/"
         else:
             f["notes"] = FLOW_NOTES[slug]
+        f["ai"] = FLOW_RESEARCH[slug]
         out.append(f)
     return out
 
@@ -480,23 +503,25 @@ def flow():
     """Platform figure (Oct 2026 brand pass): an editorial diagram on a forest plate. Sources are typeset (agency in
     small caps over a serif title), the engine carries the real brand mark and numbered steps, products sit as app
     icons with names. Hairline curves join them on desktop; phones read it top to bottom along one gold rail."""
-    ys = [62, 167, 272, 377]                      # row centres in the 1000 x 440 stage
-    din = lambda y: f"M303 {y} C 356 {y}, 346 220, 392 220"
-    dout = lambda y: f"M608 220 C 654 220, 644 {y}, 697 {y}"
+    H = 440                                       # stage is 1000 x H
+    ys = [62, 167, 272, 377]                      # row centres of the four drawn rows
+    din = lambda y: f"M303 {y} C 356 {y}, 346 {H // 2}, 392 {H // 2}"
+    dout = lambda y: f"M608 {H // 2} C 654 {H // 2}, 644 {y}, 697 {y}"
     curves = "".join(f'<path class="fl-c in" d="{din(y)}"/><path class="fl-c out" d="{dout(y)}"/>' for y in ys)
     # glints: a short bright dash that runs each curve, sources first, then out to the products
     curves += "".join(f'<path class="fl-g in" pathLength="100" style="--i:{i}" d="{din(y)}"/><path class="fl-g out" pathLength="100" style="--i:{i}" d="{dout(y)}"/>' for i, y in enumerate(ys))
-    svg = f'<svg class="fl-svg" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">{curves}</svg>'
-    src = "".join(f'<li class="fl-src" tabindex="0" data-k="{i}" style="--y:{y / 4.4}%;--i:{i}"><span class="fl-ag">{esc(a)}</span><b>{esc(s)}</b></li>' for i, ((s, a, _), y) in enumerate(zip(MESH_SRC, ys)))
-    out = "".join(f'<li class="fl-out" tabindex="0" data-k="{i}" style="--y:{y / 4.4}%;--i:{i}"><img src="/assets/img/apps/{slug}.png?v=2" alt="" width="30" height="30"><span><b>{BY[slug]["name"]}</b><span class="fl-ag">{esc(l)}</span></span></li>' for i, ((slug, l), y) in enumerate(zip(MESH_OUT, ys)))
+    svg = f'<svg class="fl-svg" viewBox="0 0 1000 {H}" preserveAspectRatio="none" aria-hidden="true">{curves}</svg>'
+    src = "".join(f'<li class="fl-src" tabindex="0" data-k="{i}" style="--y:{y * 100 / H:.2f}%;--i:{i}"><span class="fl-ag">{esc(a)}</span><b>{esc(s)}</b></li>' for i, ((s, a, _), y) in enumerate(zip(MESH_SRC[:FLOW_ROWS], ys)))
+    out = "".join(f'<li class="fl-out" tabindex="0" data-k="{i}" style="--y:{y * 100 / H:.2f}%;--i:{i}"><img src="/assets/img/apps/{slug}.png?v=2" alt="" width="30" height="30"><span><b>{BY[slug]["name"]}</b><span class="fl-ag">{esc(l)}</span></span></li>' for i, ((slug, l), y) in enumerate(zip(MESH_OUT[:FLOW_ROWS], ys)))
     steps = "".join(f'<li style="--i:{i}"><em>0{i + 1}</em>{esc(s)}</li>' for i, s in enumerate(HUB_STEPS))
-    return f"""<figure class="fl" aria-label="Official regulations and manuals flow into the Oddly Sunny Engine, which feeds Aviator IQ, Mariner IQ, DMV IQ and Insurance Pass">
+    more_out = ", ".join('<span class="fl-x" tabindex="0" data-k="%d">%s</span>' % (k, BY[MESH_OUT[k][0]]["name"]) for k in (6, 4, 5))
+    return f"""<figure class="fl" aria-label="Official regulations and manuals flow into the Oddly Sunny Engine, which feeds Aviator IQ, Mariner IQ, DMV IQ and Insurance Pass, plus Citizen Pass, Drive IQ Canada and Airwaves IQ">
   <div class="fl-stage">
     {svg}
     <div class="fl-cap fl-cap-l">Official sources</div><div class="fl-cap fl-cap-r">Live products</div>
-    <ul class="fl-col fl-l">{src}<li class="fl-more"><em>+</em>USCIS, IRCC, FCC and provincial agencies</li></ul>
+    <ul class="fl-col fl-l">{src}<li class="fl-more"><em>+</em><span class="fl-x" tabindex="0" data-k="6">USCIS, IRCC</span>, <span class="fl-x" tabindex="0" data-k="5">FCC</span> and <span class="fl-x" tabindex="0" data-k="4">provincial agencies</span></li></ul>
     <div class="fl-hub">{mark("fl-mark")}<b>Oddly Sunny Engine</b><ol>{steps}</ol></div>
-    <ul class="fl-col fl-r">{out}<li class="fl-more"><em>+</em>Citizen Pass, Drive IQ Canada, Airwaves IQ</li></ul>
+    <ul class="fl-col fl-r">{out}<li class="fl-more"><em>+</em>{more_out}</li></ul>
   </div>
   <div class="fl-up" aria-live="polite"><p class="fl-up-hint">Point to an industry to see how the engine keeps it current.</p></div>
   <script type="application/json" id="fl-facts">{json.dumps(flow_facts())}</script>
