@@ -1,3 +1,8 @@
+## 2026-11-30 Home: Sunny section sparkle + buttons, diagram off on phones (committed, NOT pushed)
+- Sunny section ("An AI agent built for learners."): the gold sparkle pops in with the heading (spin + spring), then twinkles every ~4 s (off with reduced motion).
+- The three gold card buttons (Ask Sunny, Generate quiz, Build my plan) are now links to /contact/ with a hover lift, lighter gold, glow ring and a sparkle spin.
+- Engine diagram: industry hover cards are desktop/tablet only; at <=700px the list reads on its own (no card, no underline on the + names). CSS ?v=226, JS ?v=82.
+
 ## 2026-11-30 Research: Aviator IQ exam count fixed (committed, NOT pushed)
 - Owner OK: the report's company blurb said "13 FAA knowledge exams"; correct is 15. Fixed at the source (ai-licensing-benchmark runner/brand_copy.py), rebuilt there, copied the main report + pilot edition HTML and both PDFs into research/, reran build.py (site header/footer re-applied). Only that blurb changed.
 - Owner decision: legal pages (privacy, terms, cookie-settings) keep the new site footer.

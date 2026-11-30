@@ -992,7 +992,9 @@
       (f.href ? '<span>' + (f.last ? 'Updated ' + esc(f.last) + ' &middot; ' : '') + '<a href="' + esc(f.href) + '" target="_blank" rel="noopener">Change log</a></span>' : '') + '</div>';
     return '<div class="fl-card"><div class="fl-card-h"><span>' + esc(f.agency) + ' &rarr; ' + esc(f.label) + '</span><b>' + esc(f.name) + '</b></div>' + why + links + '</div>';
   }
+  var phone = window.matchMedia ? window.matchMedia('(max-width: 700px)') : { matches: false };
   function show(k) {
+    if (phone.matches) return;                                     // phones: no industry cards, the list reads on its own
     if (k === cur) return; clear(); cur = k;
     fig.classList.add('fl-hov');
     rows.forEach(function (r) { r.classList.toggle('hot', +r.getAttribute('data-k') === k); });

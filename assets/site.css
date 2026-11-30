@@ -2140,3 +2140,24 @@ body:has(.story.lg){background:#F6F3EA}
   .fl-card{grid-template-columns:minmax(0,190px) minmax(0,1fr) auto}
   .fl-card-h span{line-height:1.45}
 }
+/* phones: no industry hover cards in the engine diagram (owner 2026-11-30) */
+@media(max-width:700px){
+  .fl-up{display:none}
+  .fl-src,.fl-out,.fl-x{cursor:default}
+  .fl-x{border-bottom:0}
+}
+/* Sunny section: the sparkle next to the title pops in with the heading, then twinkles now and then */
+.reveal .ai-spark{opacity:0;transform:scale(0) rotate(-90deg);transform-origin:50% 50%;transition:opacity .4s ease .55s,transform .8s cubic-bezier(.34,1.56,.64,1) .55s}
+.reveal.visible .ai-spark{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+  .reveal.visible .ai-spark svg{animation:aiTwinkle 4.2s ease-in-out 1.6s infinite;transform-origin:50% 50%}
+  @keyframes aiTwinkle{0%,62%,100%{transform:none;filter:none}70%{transform:scale(1.28) rotate(18deg);filter:drop-shadow(0 0 6px rgba(212,166,60,.75))}80%{transform:scale(.92) rotate(-6deg)}88%{transform:scale(1.06)}}
+}
+@media(prefers-reduced-motion:reduce){.reveal .ai-spark{opacity:1;transform:none;transition:none}}
+/* Sunny cards: the gold buttons are links to the contact page */
+a.ai-btn{text-decoration:none;cursor:pointer}
+.ai-card.visible a.ai-btn{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background-color .2s,box-shadow .25s}
+.ai-card.visible a.ai-btn:hover,.ai-card.visible a.ai-btn:focus-visible{transform:translateY(-3px);background:#E3B54F;box-shadow:0 0 0 4px rgba(212,166,60,.28),0 16px 30px -12px rgba(0,0,0,.55);outline:none}
+.ai-card.visible a.ai-btn:hover svg{animation:aiBtnSpin .6s cubic-bezier(.34,1.56,.64,1)}
+.ai-card.visible a.ai-btn:active{transform:translateY(0) scale(.97)}
+@keyframes aiBtnSpin{from{transform:rotate(-90deg) scale(.6)}to{transform:none}}
