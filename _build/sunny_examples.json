@@ -73,11 +73,11 @@
    {
     "label": "Regulations",
     "q": "How much fuel do I need for a VFR flight at night in an airplane?",
-    "a": "You need enough fuel to fly to your first point of intended landing, then **at least 45 minutes more** at normal cruising speed for a night VFR flight in an airplane. Daytime is 30 minutes. Wind and forecast weather also count. (14 CFR § 91.151(a)(1) and (2))\n\nFor a rotorcraft, the figure is 20 minutes after reaching the first landing point (14 CFR § 91.151(b)).\n\nWant a quick quiz on fuel and reserve rules?",
+    "a": "You need enough fuel to fly to your first point of intended landing, then **at least 45 minutes more** at normal cruising speed for a night VFR flight in an airplane. Daytime is 30 minutes. Wind and forecast weather also count.\n\nFor a rotorcraft, the figure is 20 minutes after reaching the first landing point.\n\nWant a quick quiz on fuel and reserve rules?",
     "cites": [
      {
       "title": "Federal regulation",
-      "locator": "14 CFR § 91.151"
+      "locator": "Fuel requirements"
      }
     ],
     "choices": [
@@ -90,11 +90,11 @@
    {
     "label": "Pilot currency",
     "q": "When is my flight review due, and what does it include?",
-    "a": "A flight review isn't described as \"due\" on a set schedule in the rule. Instead, under 14 CFR § 61.56(c), you can't act as pilot in command unless, since the beginning of the 24th calendar month before the month you fly, you've completed a flight review in an aircraft you're rated for, with an authorized instructor.\n\n**What it includes (14 CFR § 61.56):**\n- At least 1 hour of flight training and 1 hour of ground training.\n- A review of the current general operating and flight rules of part 91.\n- A review of the maneuvers and procedures the instructor decides are needed to show you can safely exercise your pilot certificate privileges.\n\nI don't have your last flight review date saved, so I can't tell you your exact cutoff. If you tell me when your last one was, I can work out when the 24-month window ends.",
+    "a": "A flight review isn't described as \"due\" on a set schedule in the rule. Instead, under the federal rules, you can't act as pilot in command unless, since the beginning of the 24th calendar month before the month you fly, you've completed a flight review in an aircraft you're rated for, with an authorized instructor.\n\n**What it includes:**\n- At least 1 hour of flight training and 1 hour of ground training.\n- A review of the current general operating and flight rules of part 91.\n- A review of the maneuvers and procedures the instructor decides are needed to show you can safely exercise your pilot certificate privileges.\n\nI don't have your last flight review date saved, so I can't tell you your exact cutoff. If you tell me when your last one was, I can work out when the 24-month window ends.",
     "cites": [
      {
       "title": "Federal regulation",
-      "locator": "14 CFR § 61.56"
+      "locator": "Flight review"
      }
     ],
     "choices": [
@@ -113,11 +113,11 @@
    {
     "label": "Operating rules",
     "q": "How often do I have to give my call sign?",
-    "a": "You must give your call sign at the end of each communication, and at least every 10 minutes during a communication (47 CFR § 97.119(a)). The rule covers each amateur station, except space stations and telecommand stations.\n\nFor voice (phone) transmissions, the call sign must be given in English (47 CFR § 97.119(b)(2)).\n\nWant a 5-question quiz on station identification?",
+    "a": "You must give your call sign at the end of each communication, and at least every 10 minutes during a communication. The rule covers each amateur station, except space stations and telecommand stations.\n\nFor voice (phone) transmissions, the call sign must be given in English.\n\nWant a 5-question quiz on station identification?",
     "cites": [
      {
       "title": "Federal regulation",
-      "locator": "47 CFR § 97.119"
+      "locator": "Station identification"
      }
     ],
     "choices": [
@@ -130,11 +130,11 @@
    {
     "label": "Power limits",
     "q": "What's the most power a Technician can use on 10 meters?",
-    "a": "For a Technician on 10 meters, the most power is **200 W PEP** on the 28.0-28.5 MHz segment, when the control operator is a Technician Class operator (47 CFR § 97.313(c)(2)).\n\nThe general limit for all stations is 1.5 kW PEP (47 CFR § 97.313(b)), but the Technician 200 W limit applies to that 28.0-28.5 MHz segment. The rules I searched don't say what Technician power applies above 28.5 MHz, so check the full text on that point.",
+    "a": "For a Technician on 10 meters, the most power is **200 W PEP** on the 28.0-28.5 MHz segment, when the control operator is a Technician Class operator.\n\nThe general limit for all stations is 1.5 kW PEP, but the Technician 200 W limit applies to that 28.0-28.5 MHz segment. The rules I searched don't say what Technician power applies above 28.5 MHz, so check the full text on that point.",
     "cites": [
      {
       "title": "Federal regulation",
-      "locator": "47 CFR § 97.313"
+      "locator": "Power limits"
      }
     ],
     "choices": [
@@ -154,11 +154,11 @@
    {
     "label": "Navigation lights",
     "q": "What lights does a power-driven vessel underway show at night?",
-    "a": "A power-driven vessel underway shows these lights (33 CFR § 83.23 (Power-driven vessels underway (Rule 23))):\n\n- **A masthead light forward.**\n- **A second masthead light**, abaft of and higher than the forward one. A vessel under 50 meters in length does not have to show this light, but may.\n- **Sidelights.**\n- **A sternlight.**\n\nTwo exceptions from the same rule:\n- A power-driven vessel under 12 meters may show an all-round white light and sidelights instead.\n- On the Great Lakes, an all-round white light may replace the second masthead light and sternlight.\n\nWant a quick 5-question quiz on navigation lights?",
+    "a": "A power-driven vessel underway shows these lights:\n\n- **A masthead light forward.**\n- **A second masthead light**, abaft of and higher than the forward one. A vessel under 50 meters in length does not have to show this light, but may.\n- **Sidelights.**\n- **A sternlight.**\n\nTwo exceptions from the same rule:\n- A power-driven vessel under 12 meters may show an all-round white light and sidelights instead.\n- On the Great Lakes, an all-round white light may replace the second masthead light and sternlight.\n\nWant a quick 5-question quiz on navigation lights?",
     "cites": [
      {
       "title": "Federal regulation",
-      "locator": "33 CFR § 83.23"
+      "locator": "Navigation lights"
      }
     ],
     "choices": [
@@ -171,15 +171,15 @@
    {
     "label": "Sound signals",
     "q": "What sound signal does a power-driven vessel make in fog?",
-    "a": "A power-driven vessel making way through the water in restricted visibility, such as fog, sounds **one prolonged blast at intervals of not more than 2 minutes** (33 CFR § 83.35 (Sound signals in restricted visibility (Rule 35))).\n\nA prolonged blast lasts from 4 to 6 seconds (33 CFR § 83.32 (Definitions (Rule 32))).\n\n**If the vessel is underway but stopped and making no way through the water**, it sounds **two prolonged blasts in succession, about 2 seconds apart, at intervals of not more than 2 minutes** (33 CFR § 83.35 (Sound signals in restricted visibility (Rule 35))).",
+    "a": "A power-driven vessel making way through the water in restricted visibility, such as fog, sounds **one prolonged blast at intervals of not more than 2 minutes**.\n\nA prolonged blast lasts from 4 to 6 seconds.\n\n**If the vessel is underway but stopped and making no way through the water**, it sounds **two prolonged blasts in succession, about 2 seconds apart, at intervals of not more than 2 minutes**.",
     "cites": [
      {
       "title": "Federal regulation",
-      "locator": "33 CFR § 83.35"
+      "locator": "Sound signals in fog"
      },
      {
       "title": "Federal regulation",
-      "locator": "33 CFR § 83.32"
+      "locator": "Whistle blast lengths"
      }
     ],
     "choices": [
