@@ -1,28 +1,78 @@
 {
- "fetchedAt": "2026-11-30",
+ "fetchedAt": "2026-12-18",
  "brands": [
   {
    "slug": "dmv-iq",
    "name": "DMV IQ",
    "host": "dmv-iq.com",
-   "updatedAt": "2026-11-27",
+   "updatedAt": "2026-12-18",
    "changesPage": true,
-   "total": 192,
+   "total": 194,
    "counts": {
-    "weekly": 137,
-    "manual": 43,
-    "blind": 12
+    "weekly": 138,
+    "manual": 45,
+    "blind": 11
    },
-   "changesTotal": 69,
-   "changes90": 69,
+   "changesTotal": 74,
+   "changes90": 74,
    "questionsUpdated": 201,
-   "lastChange": "2026-11-27",
-   "changesOnLastDay": 40,
-   "questionsOnLastDay": 56,
+   "lastChange": "2026-12-18",
+   "changesOnLastDay": 2,
+   "questionsOnLastDay": 0,
    "changes": [
     {
-     "date": "2026-11-27",
+     "date": "2026-12-18",
      "order": 0,
+     "source": "Idaho Driver's Handbook",
+     "kind": "source-update",
+     "summary": "Idaho re-issued its driver handbook (July 2026); no question changed",
+     "questions": null,
+     "href": "https://dmv-iq.com/changes/#2026-12-18-ID-car-en-source-update",
+     "site": false
+    },
+    {
+     "date": "2026-12-18",
+     "order": 1,
+     "source": "North Carolina Commercial Driver License Manual",
+     "kind": "source-update",
+     "summary": "North Carolina refreshed its CDL manual (layout and hotline details only)",
+     "questions": null,
+     "href": "https://dmv-iq.com/changes/#2026-12-18-NC-cdl-en-source-update",
+     "site": false
+    },
+    {
+     "date": "2026-12-11",
+     "order": 2,
+     "source": "Mississippi Driver's Manual",
+     "kind": "source-update",
+     "summary": "Mississippi reissued its Driver's Manual (December 2026); no question changed",
+     "questions": null,
+     "href": "https://dmv-iq.com/changes/#2026-12-11-MS-car-en-source-update",
+     "site": false
+    },
+    {
+     "date": "2026-12-11",
+     "order": 3,
+     "source": "Mississippi Commercial Driver License Manual",
+     "kind": "source-update",
+     "summary": "Mississippi's CDL page now links the March 2025 CDL manual; no question changed",
+     "questions": null,
+     "href": "https://dmv-iq.com/changes/#2026-12-11-MS-cdl-en-source-update",
+     "site": false
+    },
+    {
+     "date": "2026-12-11",
+     "order": 4,
+     "source": "New York State Commercial Driver's Manual (CDL-10)",
+     "kind": "source-update",
+     "summary": "New York CDL manual is now the full CDL-10 (12/26) edition; no question changed",
+     "questions": null,
+     "href": "https://dmv-iq.com/changes/#2026-12-11-NY-cdl-en-source-update",
+     "site": false
+    },
+    {
+     "date": "2026-11-27",
+     "order": 5,
      "source": "Alaska Commercial Driver License Manual",
      "kind": "correction",
      "summary": "Fixed an air brake explanation to match the manual's 55 psi warning level",
@@ -32,7 +82,7 @@
     },
     {
      "date": "2026-11-27",
-     "order": 1,
+     "order": 6,
      "source": "Alabama Commercial Driver License Manual",
      "kind": "correction",
      "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
@@ -42,7 +92,7 @@
     },
     {
      "date": "2026-11-27",
-     "order": 2,
+     "order": 7,
      "source": "Arizona Commercial Driver License Manual",
      "kind": "correction",
      "summary": "Corrected the low air pressure warning answer to 55 psi, the test-day figure",
@@ -52,7 +102,7 @@
     },
     {
      "date": "2026-11-27",
-     "order": 3,
+     "order": 8,
      "source": "California Commercial Driver Handbook (DL 650)",
      "kind": "correction",
      "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
@@ -62,62 +112,12 @@
     },
     {
      "date": "2026-11-27",
-     "order": 4,
+     "order": 9,
      "source": "Connecticut Commercial Driver License Manual",
      "kind": "correction",
      "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
      "questions": 1,
      "href": "https://dmv-iq.com/changes/#2026-11-27-CT-cdl-en-correction",
-     "site": false
-    },
-    {
-     "date": "2026-11-27",
-     "order": 5,
-     "source": "Delaware Commercial Driver License Manual",
-     "kind": "correction",
-     "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
-     "questions": 1,
-     "href": "https://dmv-iq.com/changes/#2026-11-27-DE-cdl-en-correction",
-     "site": false
-    },
-    {
-     "date": "2026-11-27",
-     "order": 6,
-     "source": "Florida CDL Handbook",
-     "kind": "correction",
-     "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
-     "questions": 1,
-     "href": "https://dmv-iq.com/changes/#2026-11-27-FL-cdl-en-correction",
-     "site": false
-    },
-    {
-     "date": "2026-11-27",
-     "order": 7,
-     "source": "Georgia Commercial Driver's Manual",
-     "kind": "correction",
-     "summary": "Corrected the low air pressure warning answer to 55 psi, the test-day figure",
-     "questions": 1,
-     "href": "https://dmv-iq.com/changes/#2026-11-27-GA-cdl-en-correction",
-     "site": false
-    },
-    {
-     "date": "2026-11-27",
-     "order": 8,
-     "source": "Hawaii Commercial Driver License Manual",
-     "kind": "correction",
-     "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
-     "questions": 1,
-     "href": "https://dmv-iq.com/changes/#2026-11-27-HI-cdl-en-correction",
-     "site": false
-    },
-    {
-     "date": "2026-11-27",
-     "order": 9,
-     "source": "Iowa Commercial Driver's License Manual",
-     "kind": "correction",
-     "summary": "Corrected the low air pressure warning answer to 55 psi, as the manual states",
-     "questions": 1,
-     "href": "https://dmv-iq.com/changes/#2026-11-27-IA-cdl-en-correction",
      "site": false
     }
    ]
@@ -126,24 +126,54 @@
    "slug": "drive-iq-canada",
    "name": "Drive IQ Canada",
    "host": "driveiqcanada.com",
-   "updatedAt": "2026-11-13",
+   "updatedAt": "2026-12-11",
    "changesPage": true,
-   "total": 85,
+   "total": 77,
    "counts": {
-    "weekly": 61,
+    "weekly": 63,
     "manual": 7,
-    "blind": 17
+    "blind": 7
    },
-   "changesTotal": 11,
-   "changes90": 11,
-   "questionsUpdated": 45,
-   "lastChange": "2026-11-13",
-   "changesOnLastDay": 6,
-   "questionsOnLastDay": 25,
+   "changesTotal": 14,
+   "changes90": 14,
+   "questionsUpdated": 177,
+   "lastChange": "2026-12-07",
+   "changesOnLastDay": 3,
+   "questionsOnLastDay": 132,
    "changes": [
     {
-     "date": "2026-11-13",
+     "date": "2026-12-07",
      "order": 0,
+     "source": "Trucking Rules & Regulations Guidebook (Professional Driver's Edition)",
+     "kind": "correction",
+     "summary": "Nova Scotia commercial: 27 questions updated to the 2026 handbook",
+     "questions": 27,
+     "href": "https://driveiqcanada.com/changes/",
+     "site": false
+    },
+    {
+     "date": "2026-12-07",
+     "order": 1,
+     "source": "State law",
+     "kind": "source-update",
+     "summary": "Nova Scotia's new handbook: 51 motorcycle questions updated",
+     "questions": 51,
+     "href": "https://driveiqcanada.com/changes/",
+     "site": false
+    },
+    {
+     "date": "2026-12-07",
+     "order": 2,
+     "source": "Nova Scotia Driver's Handbook",
+     "kind": "source-update",
+     "summary": "Nova Scotia reissued its Driver's Handbook: 54 car questions updated",
+     "questions": 54,
+     "href": "https://driveiqcanada.com/changes/",
+     "site": false
+    },
+    {
+     "date": "2026-11-13",
+     "order": 3,
      "source": "Driving Commercial Vehicles",
      "kind": "source-update",
      "summary": "ICBC reissued Driving Commercial Vehicles: 5 questions added, none changed",
@@ -153,7 +183,7 @@
     },
     {
      "date": "2026-11-13",
-     "order": 1,
+     "order": 4,
      "source": "Learn to Ride Smart",
      "kind": "source-update",
      "summary": "ICBC reissued Learn to Ride Smart: 1 question added, none changed",
@@ -163,7 +193,7 @@
     },
     {
      "date": "2026-11-13",
-     "order": 2,
+     "order": 5,
      "source": "Learn to Drive Smart",
      "kind": "source-update",
      "summary": "ICBC reissued Learn to Drive Smart: new graduated licensing rules",
@@ -173,7 +203,7 @@
     },
     {
      "date": "2026-11-13",
-     "order": 3,
+     "order": 6,
      "source": "Professional Driver's Manual",
      "kind": "source-update",
      "summary": "Manitoba reissued its Professional Driver's Handbook, no answers changed",
@@ -183,7 +213,7 @@
     },
     {
      "date": "2026-11-13",
-     "order": 4,
+     "order": 7,
      "source": "Motorcycle Handbook",
      "kind": "source-update",
      "summary": "Manitoba reissued its Motorcycle Handbook, 2 questions revised",
@@ -193,7 +223,7 @@
     },
     {
      "date": "2026-11-13",
-     "order": 5,
+     "order": 8,
      "source": "Driver's Handbook",
      "kind": "source-update",
      "summary": "Manitoba reissued its Driver's Handbook, 1 question revised",
@@ -203,41 +233,11 @@
     },
     {
      "date": "2026-10-19",
-     "order": 6,
+     "order": 9,
      "source": "Air Brake Manual",
      "kind": "source-update",
      "summary": "Manitoba reissued its Air Brake Manual, no answers changed",
      "questions": 0,
-     "href": "https://driveiqcanada.com/changes/",
-     "site": false
-    },
-    {
-     "date": "2026-10-19",
-     "order": 7,
-     "source": "Trucking Rules & Regulations Guidebook (Professional Driver's Edition)",
-     "kind": "retired",
-     "summary": "Retired 2 Nova Scotia questions the reissued guide dropped",
-     "questions": 2,
-     "href": "https://driveiqcanada.com/changes/",
-     "site": false
-    },
-    {
-     "date": "2026-10-19",
-     "order": 8,
-     "source": "Trucking Rules & Regulations Guidebook (Professional Driver's Edition)",
-     "kind": "source-update",
-     "summary": "Nova Scotia reissued its Trucking Rules guide",
-     "questions": 11,
-     "href": "https://driveiqcanada.com/changes/",
-     "site": false
-    },
-    {
-     "date": "2026-10-18",
-     "order": 9,
-     "source": "Part 8: What every motorcyclist must know",
-     "kind": "correction",
-     "summary": "Corrected 6 New Brunswick motorcycle answer keys",
-     "questions": 6,
      "href": "https://driveiqcanada.com/changes/",
      "site": false
     }
@@ -247,24 +247,34 @@
    "slug": "aviator-iq",
    "name": "Aviator IQ",
    "host": "aviator-iq.com",
-   "updatedAt": "2026-11-08",
+   "updatedAt": "2026-12-04",
    "changesPage": true,
    "total": 45,
    "counts": {
-    "weekly": 28,
-    "manual": 17,
+    "weekly": 41,
+    "manual": 4,
     "blind": 0
    },
-   "changesTotal": 3,
-   "changes90": 3,
-   "questionsUpdated": 51,
-   "lastChange": "2026-10-01",
+   "changesTotal": 4,
+   "changes90": 4,
+   "questionsUpdated": 54,
+   "lastChange": "2026-11-30",
    "changesOnLastDay": 1,
-   "questionsOnLastDay": 4380,
+   "questionsOnLastDay": 3,
    "changes": [
     {
-     "date": "2026-10-01",
+     "date": "2026-11-30",
      "order": 0,
+     "source": "Federal rules",
+     "kind": "source-update",
+     "summary": "Reviewed questions citing the 14 CFR Part 91 inspection and maintenance rules after the FAA amended Part 91; three explanations were reworded so they read correctly before and after the change takes effect on January 11, 2027.",
+     "questions": 3,
+     "href": "https://aviator-iq.com/changes/#2026-11-30-part91-inspection-rule",
+     "site": false
+    },
+    {
+     "date": "2026-10-01",
+     "order": 1,
      "source": "Question pools for 9 exams",
      "kind": "retired",
      "summary": "Narrowed 9 exam question pools to about 15 times the real sitting size. The questions taken out of the live pools are hidden, not deleted.",
@@ -274,7 +284,7 @@
     },
     {
      "date": "2026-09-24",
-     "order": 1,
+     "order": 2,
      "source": "Question pools for 2 exams",
      "kind": "retired",
      "summary": "Retired 3 scenario questions that could not be fixed: one with an ungroundable airline takeover, one near-duplicate, and one outside its exam's scope.",
@@ -284,7 +294,7 @@
     },
     {
      "date": "2026-09-23",
-     "order": 2,
+     "order": 3,
      "source": "Question pools for 2 exams",
      "kind": "correction",
      "summary": "Corrected 51 scenario questions after an audit: one answer key changed, and the rest had an unsafe premise, a false distractor explanation or a wrong ACS code fixed.",
@@ -298,24 +308,74 @@
    "slug": "insurance-pass",
    "name": "Insurance Pass",
    "host": "insurance-pass.com",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-18",
    "changesPage": false,
    "total": 845,
    "counts": {
-    "weekly": 722,
+    "weekly": 718,
     "manual": 1,
-    "blind": 122
+    "blind": 126
    },
-   "changesTotal": 12,
-   "changes90": 12,
+   "changesTotal": 17,
+   "changes90": 17,
    "questionsUpdated": 37,
-   "lastChange": "2026-11-20",
+   "lastChange": "2026-12-18",
    "changesOnLastDay": 4,
-   "questionsOnLastDay": 24,
+   "questionsOnLastDay": 0,
    "changes": [
     {
-     "date": "2026-11-20",
+     "date": "2026-12-18",
      "order": 0,
+     "source": "California law",
+     "kind": "source-update",
+     "summary": "California now lets accident and health agents sell 24-hour care coverage under their license. Our source copy is updated. No practice question changed.",
+     "questions": 0,
+     "href": "https://insurance-pass.com/california-life-health-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-12-18",
+     "order": 1,
+     "source": "La. R.S. 22:1964: Methods, acts, and practices defined as unfair or deceptive",
+     "kind": "source-update",
+     "summary": "Louisiana added one more item to its list of unfair practices in insurance: violations of its rules on repairing or replacing vehicle glass. Our source copy is updated. No practice question changed.",
+     "questions": 0,
+     "href": "https://insurance-pass.com/louisiana-property-casualty-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-12-18",
+     "order": 2,
+     "source": "North Carolina law",
+     "kind": "source-update",
+     "summary": "North Carolina changed how long a vehicle owner has to answer a lapse in insurance notice, from 10 days to 30 days. Our source copy is updated. No practice question changed.",
+     "questions": 0,
+     "href": "https://insurance-pass.com/north-carolina-property-casualty-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-12-18",
+     "order": 3,
+     "source": "Nebraska Producer's Examination Content Outline: Personal Lines Insurance Series 13-21",
+     "kind": "source-update",
+     "summary": "Nebraska's Personal Lines exam outline now weights Insurance Regulation at 15%, up from 12%. Our source copy is updated. No practice question changed.",
+     "questions": 0,
+     "href": "https://insurance-pass.com/nebraska-personal-lines-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-12-04",
+     "order": 4,
+     "source": "Texas Insurance Content Outlines",
+     "kind": "source-update",
+     "summary": "Updated our Texas exam guides for the December 2026 content outlines: the Life Agent exam's Texas law section now has 35 scored questions, up from 30.",
+     "questions": 0,
+     "href": "https://insurance-pass.com/texas-life-health-insurance-practice-test/",
+     "site": true
+    },
+    {
+     "date": "2026-11-20",
+     "order": 5,
      "source": "Kansas law",
      "kind": "source-update",
      "summary": "Updated the quoted law on 3 Kansas questions after Kansas amended its unfair trade practices law. No answers changed.",
@@ -325,7 +385,7 @@
     },
     {
      "date": "2026-11-20",
-     "order": 1,
+     "order": 6,
      "source": "Kansas law",
      "kind": "source-update",
      "summary": "Updated 8 Kansas questions to the amended agent licensing law, including the new 14 calendar day deadline to answer a complaint inquiry.",
@@ -335,7 +395,7 @@
     },
     {
      "date": "2026-11-20",
-     "order": 2,
+     "order": 7,
      "source": "Kansas law",
      "kind": "added",
      "summary": "Added a question on the new Kansas ban on signing home insurance claim benefits over to a contractor.",
@@ -345,7 +405,7 @@
     },
     {
      "date": "2026-11-20",
-     "order": 3,
+     "order": 8,
      "source": "Nevada Insurance Content Outlines",
      "kind": "source-update",
      "summary": "Moved 12 Nevada questions to the exam outline that took effect November 14, 2026. No wording or answers changed.",
@@ -355,62 +415,12 @@
     },
     {
      "date": "2026-11-13",
-     "order": 4,
+     "order": 9,
      "source": "Alaska law",
      "kind": "correction",
      "summary": "Corrected an Alaska health policy explanation: notice that a policy will not be renewed must go out at least 45 days before the premium is due, not 30.",
      "questions": 1,
      "href": "https://insurance-pass.com/alaska-life-health-insurance-practice-test/",
-     "site": true
-    },
-    {
-     "date": "2026-11-13",
-     "order": 5,
-     "source": "Alaska law",
-     "kind": "correction",
-     "summary": "Rewrote an Alaska group life question to match the current law on when the director must approve a group.",
-     "questions": 1,
-     "href": "https://insurance-pass.com/alaska-life-health-insurance-practice-test/",
-     "site": true
-    },
-    {
-     "date": "2026-11-13",
-     "order": 6,
-     "source": "Alaska law",
-     "kind": "correction",
-     "summary": "Updated 4 Alaska licensing questions to quote the current law. No answers changed.",
-     "questions": 4,
-     "href": "https://insurance-pass.com/alaska-life-health-insurance-practice-test/",
-     "site": true
-    },
-    {
-     "date": "2026-11-13",
-     "order": 7,
-     "source": "Alaska law",
-     "kind": "retired",
-     "summary": "Removed an Alaska question on keeping a place of business open to the public; that section is no longer in Alaska law.",
-     "questions": 1,
-     "href": "https://insurance-pass.com/alaska-life-health-insurance-practice-test/",
-     "site": true
-    },
-    {
-     "date": "2026-11-13",
-     "order": 8,
-     "source": "Minnesota law",
-     "kind": "added",
-     "summary": "Added a Minnesota question on untrue or misleading insurance advertising, including online ads.",
-     "questions": 1,
-     "href": "https://insurance-pass.com/minnesota-life-health-insurance-practice-test/",
-     "site": true
-    },
-    {
-     "date": "2026-11-13",
-     "order": 9,
-     "source": "Minnesota law",
-     "kind": "source-update",
-     "summary": "Updated a Minnesota advertising question: the law now names email, online ads and electronic posts. The answer did not change.",
-     "questions": 1,
-     "href": "https://insurance-pass.com/minnesota-life-health-insurance-practice-test/",
      "site": true
     }
    ]
@@ -419,24 +429,34 @@
    "slug": "citizen-pass",
    "name": "Citizen Pass",
    "host": "citizen-pass.com",
-   "updatedAt": "2026-11-27",
+   "updatedAt": "2026-12-18",
    "changesPage": true,
    "total": 18,
    "counts": {
-    "weekly": 13,
+    "weekly": 14,
     "manual": 4,
-    "blind": 1
+    "blind": 0
    },
-   "changesTotal": 13,
-   "changes90": 13,
+   "changesTotal": 14,
+   "changes90": 14,
    "questionsUpdated": 11,
-   "lastChange": "2026-11-09",
-   "changesOnLastDay": 5,
-   "questionsOnLastDay": 5,
+   "lastChange": "2026-12-18",
+   "changesOnLastDay": 1,
+   "questionsOnLastDay": 0,
    "changes": [
     {
-     "date": "2026-11-09",
+     "date": "2026-12-18",
      "order": 0,
+     "source": "Several sources",
+     "kind": "correction",
+     "summary": "Updated the N-400 good moral character post to the new form's Part 11 numbering and added a guide to the new 01/30/26 edition",
+     "questions": 0,
+     "href": "https://citizen-pass.com/changes/#2026-12-18-n-400-edition-01-30-26",
+     "site": false
+    },
+    {
+     "date": "2026-11-09",
+     "order": 1,
      "source": "Several sources",
      "kind": "correction",
      "summary": "Checked 11 New Zealand sample questions against official sources and reworded 5 to match them",
@@ -446,7 +466,7 @@
     },
     {
      "date": "2026-11-09",
-     "order": 1,
+     "order": 2,
      "source": "Citizenship test (govt.nz)",
      "kind": "source-update",
      "summary": "Updated the New Zealand pages to the govt.nz citizenship test page of 7 October 2026",
@@ -456,7 +476,7 @@
     },
     {
      "date": "2026-11-09",
-     "order": 2,
+     "order": 3,
      "source": "Life in the UK Test (GOV.UK)",
      "kind": "correction",
      "summary": "Matched the UK test pages to GOV.UK on ID, booking and resits, and removed two unsupported claims",
@@ -466,7 +486,7 @@
     },
     {
      "date": "2026-11-09",
-     "order": 3,
+     "order": 4,
      "source": "Our Common Bond (testable section)",
      "kind": "correction",
      "summary": "Made clear that the 5 Australian Values questions are part of the 20 test questions, not extra ones",
@@ -476,7 +496,7 @@
     },
     {
      "date": "2026-11-09",
-     "order": 4,
+     "order": 5,
      "source": "Discover Canada: The Rights and Responsibilities of Citizenship",
      "kind": "correction",
      "summary": "The Canada study sheet now flags four places where Discover Canada is out of date",
@@ -486,7 +506,7 @@
     },
     {
      "date": "2026-10-15",
-     "order": 5,
+     "order": 6,
      "source": "U.S. Senators by state",
      "kind": "source-update",
      "summary": "Updated one of Oklahoma's U.S. Senators from Markwayne Mullin to Alan Armstrong",
@@ -496,7 +516,7 @@
     },
     {
      "date": "2026-10-15",
-     "order": 6,
+     "order": 7,
      "source": "USCIS civics test study materials",
      "kind": "correction",
      "summary": "Fixed an explanation that put the Speaker of the House third in line for the presidency",
@@ -506,7 +526,7 @@
     },
     {
      "date": "2026-10-15",
-     "order": 7,
+     "order": 8,
      "source": "Premiers of the 13 provinces and territories",
      "kind": "source-update",
      "summary": "Updated Quebec's Premier to Paul St-Pierre Plamondon of the Parti Québécois",
@@ -516,22 +536,12 @@
     },
     {
      "date": "2026-10-15",
-     "order": 8,
+     "order": 9,
      "source": "Lieutenant Governors and territorial Commissioners",
      "kind": "source-update",
      "summary": "Updated Nunavut's Commissioner and gave British Columbia's Lieutenant Governor her full name",
      "questions": 1,
      "href": "https://citizen-pass.com/changes/#2026-10-15-ca-lieutenant-governors",
-     "site": false
-    },
-    {
-     "date": "2026-10-15",
-     "order": 9,
-     "source": "Several sources",
-     "kind": "correction",
-     "summary": "Corrected what happens if you fail the Canadian citizenship test: up to 3 tries, then a hearing",
-     "questions": 0,
-     "href": "https://citizen-pass.com/changes/#2026-10-15-ca-retake-rule",
      "site": false
     }
    ]
@@ -540,24 +550,44 @@
    "slug": "mariner-iq",
    "name": "Mariner IQ",
    "host": "mariner-iq.com",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-18",
    "changesPage": false,
    "total": 429,
    "counts": {
-    "weekly": 153,
-    "manual": 276,
+    "weekly": 286,
+    "manual": 143,
     "blind": 0
    },
-   "changesTotal": 8,
-   "changes90": 8,
-   "questionsUpdated": 24,
-   "lastChange": "2026-11-30",
-   "changesOnLastDay": 4,
+   "changesTotal": 10,
+   "changes90": 10,
+   "questionsUpdated": 63,
+   "lastChange": "2026-12-18",
+   "changesOnLastDay": 1,
    "questionsOnLastDay": 0,
    "changes": [
     {
-     "date": "2026-11-30",
+     "date": "2026-12-18",
      "order": 0,
+     "source": "Several sources",
+     "kind": "source-update",
+     "summary": "The Coast Guard renamed Lake Ontario to Lake America in six parts of its rules. We re-read them. No question changed.",
+     "questions": 0,
+     "href": "https://mariner-iq.com/exams/",
+     "site": true
+    },
+    {
+     "date": "2026-11-30",
+     "order": 1,
+     "source": "Question pools for 3 exams",
+     "kind": "correction",
+     "summary": "Replaced commercial textbook source labels on 39 official Coast Guard questions with their official sources. No answers changed.",
+     "questions": 39,
+     "href": "https://mariner-iq.com/exams/",
+     "site": true
+    },
+    {
+     "date": "2026-11-30",
+     "order": 2,
      "source": "Federal rules",
      "kind": "source-update",
      "summary": "Checked the federal rule change on passenger ship training that took effect on October 26, 2026. No question relied on the changed text.",
@@ -567,7 +597,7 @@
     },
     {
      "date": "2026-11-30",
-     "order": 1,
+     "order": 3,
      "source": "Federal rules",
      "kind": "source-update",
      "summary": "Checked the same October 26, 2026 rule change for ratings. No question relied on the changed text.",
@@ -577,7 +607,7 @@
     },
     {
      "date": "2026-11-30",
-     "order": 2,
+     "order": 4,
      "source": "Federal rules",
      "kind": "source-update",
      "summary": "Checked the January 2025 federal rule change on certificates of discharge. Our questions already follow the current rule.",
@@ -587,7 +617,7 @@
     },
     {
      "date": "2026-11-30",
-     "order": 3,
+     "order": 5,
      "source": "Deck Reference Library",
      "kind": "source-update",
      "summary": "The Coast Guard posted an October 2026 edition of its exam reference book list. We checked it; no question depends on it.",
@@ -597,7 +627,7 @@
     },
     {
      "date": "2026-11-13",
-     "order": 4,
+     "order": 6,
      "source": "Question pools for 21 exams",
      "kind": "added",
      "summary": "Added 882 official questions from the Coast Guard's August 2026 sample exams, word for word with the official answer keys, after a blind check of each.",
@@ -607,7 +637,7 @@
     },
     {
      "date": "2026-11-13",
-     "order": 5,
+     "order": 7,
      "source": "Federal rules",
      "kind": "correction",
      "summary": "Fixed the source label on 24 small passenger vessel questions: it named the wrong part of the federal maritime rules. The quoted rule text and the answers did not change.",
@@ -617,7 +647,7 @@
     },
     {
      "date": "2026-10-31",
-     "order": 6,
+     "order": 8,
      "source": "Question pools for 7 exams",
      "kind": "retired",
      "summary": "Removed 4 questions that asked the same fact as another question in the same exam, after each pair was read in full.",
@@ -627,7 +657,7 @@
     },
     {
      "date": "2026-10-27",
-     "order": 7,
+     "order": 9,
      "source": "Question pools for 11 exams",
      "kind": "retired",
      "summary": "Removed 111 duplicate copies of questions that were filed twice within the same exam. No question left the bank.",
@@ -641,7 +671,7 @@
    "slug": "airwaves-iq",
    "name": "Airwaves IQ",
    "host": "airwaves-iq.com",
-   "updatedAt": "2026-11-27",
+   "updatedAt": "2026-12-04",
    "changesPage": false,
    "total": 13,
    "counts": {
@@ -669,7 +699,7 @@
     {
      "date": "2026-10-15",
      "order": 1,
-     "source": "General (Element 3) question pool, 2023-2027",
+     "source": "General (Amateur Element 3) question pool, 2023-2027",
      "kind": "correction",
      "summary": "Rewrote the hints and explanations of 5 General questions that use a figure, so they describe what the figure actually shows.",
      "questions": 5,
