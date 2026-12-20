@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-18",
+ "fetchedAt": "2026-12-20",
  "brands": [
   {
    "slug": "dmv-iq",
@@ -126,7 +126,7 @@
    "slug": "drive-iq-canada",
    "name": "Drive IQ Canada",
    "host": "driveiqcanada.com",
-   "updatedAt": "2026-12-11",
+   "updatedAt": "2026-12-18",
    "changesPage": true,
    "total": 77,
    "counts": {
@@ -134,16 +134,36 @@
     "manual": 7,
     "blind": 7
    },
-   "changesTotal": 14,
-   "changes90": 14,
+   "changesTotal": 16,
+   "changes90": 16,
    "questionsUpdated": 177,
-   "lastChange": "2026-12-07",
-   "changesOnLastDay": 3,
-   "questionsOnLastDay": 132,
+   "lastChange": "2026-12-18",
+   "changesOnLastDay": 2,
+   "questionsOnLastDay": 0,
    "changes": [
     {
-     "date": "2026-12-07",
+     "date": "2026-12-18",
      "order": 0,
+     "source": "Licence exchange",
+     "kind": "added",
+     "summary": "Added licence exchange pages for Ukraine and South Korea",
+     "questions": null,
+     "href": "https://driveiqcanada.com/changes/",
+     "site": false
+    },
+    {
+     "date": "2026-12-18",
+     "order": 1,
+     "source": "Licence exchange",
+     "kind": "correction",
+     "summary": "Quebec licence exchange now follows the SAAQ's list of 12 jurisdictions",
+     "questions": null,
+     "href": "https://driveiqcanada.com/changes/",
+     "site": false
+    },
+    {
+     "date": "2026-12-07",
+     "order": 2,
      "source": "Trucking Rules & Regulations Guidebook (Professional Driver's Edition)",
      "kind": "correction",
      "summary": "Nova Scotia commercial: 27 questions updated to the 2026 handbook",
@@ -153,7 +173,7 @@
     },
     {
      "date": "2026-12-07",
-     "order": 1,
+     "order": 3,
      "source": "State law",
      "kind": "source-update",
      "summary": "Nova Scotia's new handbook: 51 motorcycle questions updated",
@@ -163,7 +183,7 @@
     },
     {
      "date": "2026-12-07",
-     "order": 2,
+     "order": 4,
      "source": "Nova Scotia Driver's Handbook",
      "kind": "source-update",
      "summary": "Nova Scotia reissued its Driver's Handbook: 54 car questions updated",
@@ -173,7 +193,7 @@
     },
     {
      "date": "2026-11-13",
-     "order": 3,
+     "order": 5,
      "source": "Driving Commercial Vehicles",
      "kind": "source-update",
      "summary": "ICBC reissued Driving Commercial Vehicles: 5 questions added, none changed",
@@ -183,7 +203,7 @@
     },
     {
      "date": "2026-11-13",
-     "order": 4,
+     "order": 6,
      "source": "Learn to Ride Smart",
      "kind": "source-update",
      "summary": "ICBC reissued Learn to Ride Smart: 1 question added, none changed",
@@ -193,7 +213,7 @@
     },
     {
      "date": "2026-11-13",
-     "order": 5,
+     "order": 7,
      "source": "Learn to Drive Smart",
      "kind": "source-update",
      "summary": "ICBC reissued Learn to Drive Smart: new graduated licensing rules",
@@ -203,7 +223,7 @@
     },
     {
      "date": "2026-11-13",
-     "order": 6,
+     "order": 8,
      "source": "Professional Driver's Manual",
      "kind": "source-update",
      "summary": "Manitoba reissued its Professional Driver's Handbook, no answers changed",
@@ -213,31 +233,11 @@
     },
     {
      "date": "2026-11-13",
-     "order": 7,
+     "order": 9,
      "source": "Motorcycle Handbook",
      "kind": "source-update",
      "summary": "Manitoba reissued its Motorcycle Handbook, 2 questions revised",
      "questions": 2,
-     "href": "https://driveiqcanada.com/changes/",
-     "site": false
-    },
-    {
-     "date": "2026-11-13",
-     "order": 8,
-     "source": "Driver's Handbook",
-     "kind": "source-update",
-     "summary": "Manitoba reissued its Driver's Handbook, 1 question revised",
-     "questions": 1,
-     "href": "https://driveiqcanada.com/changes/",
-     "site": false
-    },
-    {
-     "date": "2026-10-19",
-     "order": 9,
-     "source": "Air Brake Manual",
-     "kind": "source-update",
-     "summary": "Manitoba reissued its Air Brake Manual, no answers changed",
-     "questions": 0,
      "href": "https://driveiqcanada.com/changes/",
      "site": false
     }
